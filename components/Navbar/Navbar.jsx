@@ -13,6 +13,7 @@ import {
   HiOutlineUserGroup,
   HiOutlineUsers,
 } from 'react-icons/hi';
+import { FaInstagram, FaLinkedinIn } from 'react-icons/fa';
 import s from './Navbar.module.css';
 
 const CLOSE_MS = 380; // matches the closing animation in Navbar.module.css
@@ -50,8 +51,8 @@ const OFFICES = [
 ];
 
 const SOCIAL = [
-  { label: 'LinkedIn', href: 'https://linkedin.com/company/paul-usoro-&-co' },
-  { label: 'Instagram', href: 'https://instagram.com/paulusoroandco?igsh=MTJrcGswZNn2cHB2bg==' },
+  { label: 'LinkedIn', icon: FaLinkedinIn, href: 'https://linkedin.com/company/paul-usoro-&-co' },
+  { label: 'Instagram', icon: FaInstagram, href: 'https://instagram.com/paulusoroandco?igsh=MTJrcGswZNn2cHB2bg==' },
 ];
 
 const isWithin = (pathname, path) =>
@@ -232,9 +233,14 @@ export default function NavBar({ practices = [] }) {
         </div>
         <div className={s.foot}>
           <span>{NAME}</span>
-          {SOCIAL.map((x) => (
-            <a key={x.label} href={x.href} target="_blank" rel="noreferrer">{x.label}</a>
-          ))}
+          <div className={s.social}>
+            {SOCIAL.map(({ label, href, icon: Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}>
+                <Icon className={s.socialIcon} aria-hidden="true" />
+                <span className={s.socialName}>{label}</span>
+              </a>
+            ))}
+          </div>
         </div>
       </dialog>
     </>

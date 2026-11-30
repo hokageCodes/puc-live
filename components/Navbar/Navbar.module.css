@@ -36,7 +36,9 @@
 .pair { padding: 12px 0; line-height: 1.5; }
 .pair h3 { font-size: 24px; margin-bottom: 4px; }
 .foot { justify-content: flex-start; gap: 28px; font-size: 15px; }
-.foot span { margin-right: auto; }
+.foot > span { margin-right: auto; }
+.social { display: flex; gap: 28px; }
+.socialIcon { display: none; }
 
 /* Wide screens with a pointer: the highlighted item's panel fills the right column. */
 @media (min-width: 900px) and (hover: hover) {
@@ -54,6 +56,23 @@
 /* Short laptop screens: tighten the list so all practice areas fit without scrolling. */
 @media (min-width: 900px) and (hover: hover) and (max-height: 760px) {
   .practices a { padding: 5px 0; font-size: 16px; line-height: 1.4; }
+}
+.foot { align-items: center; }
+/* Wide screens: two large icons joined as one block at the bottom right. */
+@media (min-width: 900px) and (hover: hover) {
+  .social { gap: 0; overflow: hidden; border-radius: 16px; background: #01553d; color: #fff; box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.55); }
+  .social a { display: grid; place-items: center; width: 84px; height: 76px; transition: background 0.25s; }
+  .social a:hover, .social a:focus-visible { background: #013d2d; }
+  .social a:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+  .socialIcon { display: block; width: 38px; height: 38px; transition: scale 0.25s; }
+  .social a:hover .socialIcon { scale: 1.14; }
+  .socialName { display: none; }
+}
+@media (min-width: 900px) and (hover: hover) and (max-height: 700px) {
+  .social a { width: 68px; height: 56px; }
+  .socialIcon { width: 28px; height: 28px; }
+  .body { min-height: 400px; }
+  .foot { padding-block: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .overlay[open], .row, .panel { animation: none !important; }
