@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import NavBar from './Navbar/Navbar';
 import Footer from './footer/Footer';
 
-export default function AdminWrapper({ children }) {
+export default function AdminWrapper({ children, practices }) {
   const pathname = usePathname();
   const isAdminRoute = pathname?.startsWith('/admin');
   const isLeaveRoute = pathname?.startsWith('/leave');
@@ -19,7 +19,7 @@ export default function AdminWrapper({ children }) {
 
   return (
     <>
-      <NavBar />
+      <NavBar practices={practices} />
       {children}
       <Footer />
     </>

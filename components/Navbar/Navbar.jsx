@@ -1,130 +1,242 @@
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
-import Image from "next/image";
-import Link from "next/link";
-import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
-  HiOutlineHome,
-  HiOutlineOfficeBuilding,
   HiOutlineBriefcase,
-  HiOutlineUsers,
-  HiOutlineUserGroup,
+  HiOutlineHome,
   HiOutlineMail,
   HiOutlineNewspaper,
-} from "react-icons/hi";
+  HiOutlineOfficeBuilding,
+  HiOutlineUserGroup,
+  HiOutlineUsers,
+} from 'react-icons/hi';
+import s from './Navbar.module.css';
 
-const navItems = [
-  { path: "/", label: "Home", icon: HiOutlineHome },
-  { path: "/firm", label: "The Firm", icon: HiOutlineOfficeBuilding },
-  { path: "/expertise", label: "Expertise", icon: HiOutlineBriefcase },
-  { path: "/people", label: "People", icon: HiOutlineUsers },
-  { path: "/careers", label: "Careers", icon: HiOutlineUserGroup },
-  { path: "/news", label: "News", icon: HiOutlineNewspaper },
-  { path: "/contact", label: "Contact", icon: HiOutlineMail },
+const CLOSE_MS = 380; // matches the closing animation in Navbar.module.css
+const LOGO = '/assets/img/puc-logo.webp';
+const NAME = 'Paul Usoro & Co';
+
+// Only pages that open on a dark image can carry the transparent bar.
+const DARK_TOP = ['/'];
+
+const PAGES = [
+  {
+    path: '/',
+    label: 'Home',
+    icon: HiOutlineHome,
+    image: '/assets/img/Careers1.webp',
+    line: 'A leading full-service law firm, providing top-notch legal services to both local and international clients.',
+  },
+  { path: '/firm', label: 'The Firm', icon: HiOutlineOfficeBuilding },
+  { path: '/expertise', label: 'Expertise', icon: HiOutlineBriefcase, expandable: true },
+  { path: '/people', label: 'People', icon: HiOutlineUsers, line: 'Meet the exceptional legal minds who drive our success.' },
+  { path: '/careers', label: 'Careers', icon: HiOutlineUserGroup, line: 'Interested in Joining?' },
+  { path: '/news', label: 'News', icon: HiOutlineNewspaper, line: 'Insights, updates, and thought leadership from our team' },
+  { path: '/contact', label: 'Contact', icon: HiOutlineMail, expandable: true },
 ];
 
-export default function NavBar() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+const FIRM = [
+  { title: 'Our Vision', text: 'Our vision is to be the foremost legal firm in Africa.' },
+  { title: 'Our Mission', text: 'To contribute to societal growth through unparalleled legal services.' },
+];
+
+const OFFICES = [
+  { city: 'Lagos', address: 'PUC Tower, Plot 999C, 7th floor, Danmole Street, P O Box 71605, Victoria Island, Lagos, Nigeria.', phone: '234 (01) 2714842-5' },
+  { city: 'Abuja', address: 'Abia House Central Business District, Abuja, Nigeria.', phone: '+234 (09) 623 2182' },
+  { city: 'Uyo', address: '1st Floor, Left Wing, APICO House, Abak Road, P. O. Box 2212, Uyo, Akwa Ibom State, Nigeria.', phone: '+234 85 203690' },
+];
+
+const SOCIAL = [
+  { label: 'LinkedIn', href: 'https://linkedin.com/company/paul-usoro-&-co' },
+  { label: 'Instagram', href: 'https://instagram.com/paulusoroandco?igsh=MTJrcGswZNn2cHB2bg==' },
+];
+
+const isWithin = (pathname, path) =>
+  path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(`${path}/`);
+
+function Panel({ page, practices, onNavigate, showImage }) {
+  if (page.path === '/expertise') {
+    return (
+      <ul className={s.practices}>
+        {practices.map((p) => (
+          <li key={p.id}>
+            <Link href={`/expertise#${p.id}`} onClick={onNavigate}>{p.title}</Link>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  if (page.path === '/firm') {
+    return FIRM.map((f) => (
+      <div key={f.title} className={s.pair}>
+        <h3>{f.title}</h3>
+        <p>{f.text}</p>
+      </div>
+    ));
+  }
+  if (page.path === '/contact') {
+    return OFFICES.map((o) => (
+      <div key={o.city} className={s.pair}>
+        <h3>{o.city}</h3>
+        <p>{o.address}</p>
+        <p>{o.phone}</p>
+      </div>
+    ));
+  }
+  return (
+    <>
+      {showImage && page.image && (
+        <Image src={page.image} alt="" width={1114} height={738} sizes="(min-width: 900px) 40vw, 1px" />
+      )}
+      <p className={s.line}>{page.line}</p>
+    </>
+  );
+}
+
+export default function NavBar({ practices = [] }) {
   const pathname = usePathname();
-  const router = useRouter();
+  const dialog = useRef(null);
+  const timer = useRef(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const [active, setActive] = useState('/');
+  const [expanded, setExpanded] = useState(null);
+  // The photo is only fetched once someone has actually opened the menu.
+  const [hasOpened, setHasOpened] = useState(false);
+
+  const current = PAGES.find((p) => isWithin(pathname, p.path))?.path;
+  const solid = scrolled || !DARK_TOP.includes(pathname);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const read = () => setScrolled(window.scrollY > 24);
+    read();
+    window.addEventListener('scroll', read, { passive: true });
+    return () => window.removeEventListener('scroll', read);
+  }, [pathname]);
+
+  const close = useCallback(() => {
+    const d = dialog.current;
+    if (!d?.open) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      d.close();
+      return;
+    }
+    setClosing(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => d.close(), CLOSE_MS);
   }, []);
 
-  const handleNavClick = (e, path) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setMenuOpen(false);
-    setTimeout(() => router.push(path), 100);
+  // Covers browser back and forward while the menu is open.
+  useEffect(() => {
+    close();
+  }, [pathname, close]);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const open = () => {
+    clearTimeout(timer.current);
+    setClosing(false);
+    setActive(current ?? '/');
+    setExpanded(null);
+    setHasOpened(true);
+    dialog.current.showModal();
   };
 
-  const handleLogoClick = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setMenuOpen(false);
-    router.push("/");
+  // Opening a link in a new tab should leave the menu as it is.
+  const onNavigate = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    close();
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow transition-all">
-      <nav
-        className={`flex items-center justify-between px-2 py-2 md:px-8 lg:px-12 transition-all duration-300 ${
-          scrolled ? "shadow-md bg-white/95 backdrop-blur" : ""
-        }`}
-      >
-        {/* Logo */}
-        <div
-          onClick={handleLogoClick}
-          role="button"
-          tabIndex={0}
-          className="cursor-pointer focus:outline-none"
-        >
-          <Image
-            src="/assets/img/puc-logo.webp"
-            alt="Paul Usoro & Co Logo"
-            width={100}
-            height={100} // keep width & height equal
-            style={{ width: "auto", height: "auto" }} // ✅ fix: maintain aspect ratio
-            className="object-contain"
-            priority // ✅ fix: LCP optimization
-          />
-        </div>
-
-        {/* Hamburger (mobile) */}
-        <button
-          className="block md:hidden"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <AiOutlineClose size={26} /> : <AiOutlineMenu size={26} />}
+    <>
+      <header className={s.bar} data-solid={solid}>
+        <Link href="/" aria-label={NAME}>
+          <Image src={LOGO} alt="" width={74} height={52} priority />
+        </Link>
+        <button type="button" aria-haspopup="dialog" onClick={open} data-menu-button>
+          Menu <i aria-hidden="true" />
         </button>
+        {/* Without JavaScript the button cannot work, so show plain links instead. */}
+        <noscript>
+          <style>{'[data-menu-button]{display:none!important}'}</style>
+          <nav className={s.fallback} aria-label="Main">
+            {PAGES.map((p) => <a key={p.path} href={p.path}>{p.label}</a>)}
+          </nav>
+        </noscript>
+      </header>
 
-        {/* Desktop nav */}
-        <ul className="hidden md:flex items-center gap-6">
-          {navItems.map(({ path, label, icon: Icon }) => (
-            <li key={path}>
-              <Link
-                href={path}
-                className={`text-lg group flex items-center gap-2 py-2 px-3 transition-all duration-200 border-b-2 ${
-                  pathname === path
-                    ? "border-green-700 text-green-700"
-                    : "border-transparent text-gray-700 hover:text-green-700 hover:border-green-700"
-                }`}
-              >
-                <Icon className="w-5 h-5" />
-                <span>{label}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      {/* Mobile menu */}
-      {menuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-lg border-t">
-          <ul className="flex flex-col divide-y divide-gray-100">
-            {navItems.map(({ path, label, icon: Icon }) => (
-              <li key={path}>
-                <button
-                  onClick={(e) => handleNavClick(e, path)}
-                  className={`flex items-center w-full px-6 py-4 gap-3 text-left text-gray-800 hover:bg-green-50 ${
-                    pathname === path ? "bg-green-100 text-green-800" : ""
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span>{label}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+      <dialog
+        ref={dialog}
+        className={s.overlay}
+        data-closing={closing}
+        aria-label="Menu"
+        onCancel={(e) => {
+          e.preventDefault();
+          close();
+        }}
+        onClose={() => setClosing(false)}
+      >
+        <div className={s.top}>
+          <Image src={LOGO} alt="" width={74} height={52} />
+          <button type="button" onClick={close}>Close</button>
         </div>
-      )}
-    </header>
+        <div className={s.body}>
+          <nav aria-label="Main">
+            <ul>
+              {PAGES.map((p, i) => {
+                const Icon = p.icon;
+                const isActive = active === p.path;
+                const isExpanded = expanded === p.path;
+                return (
+                  <li key={p.path}>
+                    <div className={s.row} style={{ '--i': i }}>
+                      <Link
+                        href={p.path}
+                        className={s.link}
+                        aria-current={current === p.path ? 'page' : undefined}
+                        data-active={isActive}
+                        onClick={onNavigate}
+                        onMouseEnter={() => setActive(p.path)}
+                        onFocus={() => setActive(p.path)}
+                      >
+                        <Icon className={s.icon} aria-hidden="true" />
+                        {p.label}
+                      </Link>
+                      {p.expandable && (
+                        <button
+                          type="button"
+                          className={s.expand}
+                          aria-label={p.label}
+                          aria-expanded={isExpanded}
+                          onClick={() => setExpanded(isExpanded ? null : p.path)}
+                        >
+                          {isExpanded ? '−' : '+'}
+                        </button>
+                      )}
+                    </div>
+                    {/* Sits right after its link so Tab moves from the item into its panel. */}
+                    {(isActive || isExpanded) && (
+                      <div className={s.panel} data-active={isActive} data-expanded={isExpanded}>
+                        <Panel page={p} practices={practices} onNavigate={onNavigate} showImage={hasOpened} />
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+        <div className={s.foot}>
+          <span>{NAME}</span>
+          {SOCIAL.map((x) => (
+            <a key={x.label} href={x.href} target="_blank" rel="noreferrer">{x.label}</a>
+          ))}
+        </div>
+      </dialog>
+    </>
   );
 }

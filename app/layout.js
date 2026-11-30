@@ -1,7 +1,8 @@
 import './globals.css';
 import Footer from '../components/footer/Footer';
 import { Analytics } from '@vercel/analytics/next';
-import NavBar from '../components/Navbar/Navbar';
+import expertise from '../data/expertise';
+import { practiceId } from '../data/practiceId';
 import AdminWrapper from '../components/AdminWrapper';
 import ToastProvider from '../components/ToastProvider';
 
@@ -91,6 +92,12 @@ const organisationSchema = {
     "Nigeria's leading litigation and corporate law firm providing top-tier legal services to clients across banking, oil & gas, telecoms, and more.",
 };
 
+// Built on the server so the navigation does not ship all of the expertise text to the browser.
+const practices = Object.entries(expertise).map(([key, area]) => ({
+  id: practiceId(key),
+  title: area.title,
+}));
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
@@ -100,7 +107,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationSchema) }}
         />
         <ToastProvider />
-        <AdminWrapper>{children}</AdminWrapper>
+        <AdminWrapper practices={practices}>{children}</AdminWrapper>
         <Analytics />
       </body>
     </html>
