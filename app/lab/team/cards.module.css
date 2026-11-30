@@ -1,0 +1,5 @@
+/* Shared layout: three above two on wide screens, one column on phones. */
+.section { padding: clamp(72px, 12vh, 140px) 0; overflow-x: clip; color: #01553d; }
+.grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 44px 36px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.grid > li { width: min(100%, 310px); aspect-ratio: 3 / 4.35; perspective: 1100px; }
+.card { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 12px; border-radius: 14px; background: #fff; }

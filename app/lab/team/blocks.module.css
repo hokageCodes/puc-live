@@ -1,0 +1,8 @@
+/* A solid slab: a front face with a real side and base, standing at an angle. */
+.block { --d: 34px; display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateY(24deg) rotateX(5deg); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.face { border-radius: 0; background: #fff; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06); transform: translateZ(0); }
+.side { position: absolute; top: 0; bottom: 0; left: 0; width: var(--d); background: #01553d; transform-origin: left center; transform: rotateY(90deg); }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; height: var(--d); background: #012f22; transform-origin: center bottom; transform: rotateX(90deg); }
+.block::after { content: ''; position: absolute; left: 4%; right: 4%; bottom: -26px; height: 30px; background: rgb(0 0 0 / 0.28); filter: blur(18px); transform: translateZ(-40px); }
+.block:hover, .block:focus-visible { transform: rotateY(0deg) rotateX(0deg) translateY(-12px); }
+@media (prefers-reduced-motion: reduce) { .block { transition: none; } }

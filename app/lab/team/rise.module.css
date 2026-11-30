@@ -1,0 +1,5 @@
+/* Cards lie back like folders on a table, then stand up as you reach them. */
+.card { transform-origin: center bottom; box-shadow: 0 6px 0 -1px #d7e2de, 0 12px 0 -3px #bfd0ca, 0 34px 44px -18px rgb(0 0 0 / 0.38); transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s; }
+.item[data-live] .card { --up: clamp(0, var(--p, 1) * 1.5 - var(--i) * 0.08, 1); transform: rotateX(calc((1 - var(--up)) * 68deg)) scale(calc(0.9 + 0.1 * var(--up))); }
+.card:hover, .card:focus-visible { translate: 0 -14px; box-shadow: 0 6px 0 -1px #d7e2de, 0 12px 0 -3px #bfd0ca, 0 56px 56px -26px rgb(0 0 0 / 0.5); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }

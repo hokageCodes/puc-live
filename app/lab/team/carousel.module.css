@@ -1,0 +1,9 @@
+.scene { --w: min(60vw, 300px, 36vh); --r: calc(var(--w) * 0.92); height: calc(var(--w) * 1.45 + 40px); perspective: 1400px; touch-action: pan-y; user-select: none; }
+.ring { position: relative; width: var(--w); height: calc(var(--w) * 1.45); margin: 0 auto; transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)) rotateY(calc(var(--turn) * -360deg / var(--n))); transition: transform 0.8s cubic-bezier(0.3, 0.8, 0.2, 1); }
+.ring li { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--r)); transition: opacity 0.5s; opacity: 0.55; }
+.ring li[data-front='true'] { opacity: 1; }
+.card { box-shadow: 0 24px 40px -18px rgb(0 0 0 / 0.45); }
+.arrows { display: flex; justify-content: center; gap: 12px; }
+.arrows button { width: 56px; height: 56px; border-radius: 50%; background: rgb(1 85 61 / 0.07); font-size: 22px; cursor: pointer; }
+.arrows button:hover { background: #01553d; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .ring, .ring li { transition: none; } }
