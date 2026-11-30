@@ -1,0 +1,18 @@
+.section { padding: clamp(72px, 12vh, 140px) 0; }
+.panels { display: flex; flex-direction: column; gap: 4px; }
+.panels li { position: relative; height: 150px; overflow: hidden; }
+.panels a { position: absolute; inset: 0; color: #fff; }
+.panels img { object-fit: cover; transition: scale 0.8s ease; }
+.panels a::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.46); transition: background 0.4s; }
+.panels span { text-shadow: 0 1px 14px rgb(0 0 0 / 0.85); position: absolute; z-index: 1; left: 20px; bottom: 18px; font-size: 24px; line-height: 1.15; }
+@media (min-width: 900px) {
+  .panels { flex-direction: row; height: min(70vh, 640px); min-height: 440px; }
+  .panels li { flex: 1 1 0; min-width: 0; height: auto; transition: flex-grow 0.7s cubic-bezier(0.6, 0, 0.2, 1); }
+  .panels li[data-on='true'] { flex-grow: 3.6; }
+  .panels [data-on='true'] a::after { background: rgb(0 0 0 / 0.28); }
+  .panels [data-on='true'] img { scale: 1.05; }
+  /* Closed panels read upwards, like a spine. */
+  .panels span { left: 50%; bottom: 24px; translate: -50% 0; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; font-size: clamp(16px, 1.5vw, 24px); }
+  .panels [data-on='true'] span { left: 32px; translate: none; writing-mode: horizontal-tb; rotate: none; white-space: normal; max-width: 90%; font-size: clamp(28px, 3vw, 48px); }
+}
+@media (prefers-reduced-motion: reduce) { .panels li, .panels img, .panels a::after { transition: none; } }
