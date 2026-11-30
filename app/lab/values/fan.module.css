@@ -1,0 +1,22 @@
+.section { padding: clamp(72px, 12vh, 140px) 0; overflow-x: clip; color: #01553d; }
+.title { margin-bottom: 56px; text-align: center; font-size: 15px; letter-spacing: 0.24em; }
+/* Small screens: a swipeable row of cards. */
+.hand { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 20px 24px; }
+.hand li { position: relative; flex: none; width: 78vw; max-width: 320px; min-height: 420px; display: flex; flex-direction: column; gap: 18px; padding: 32px 24px; background: #fff; border-radius: 6px; box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.22); scroll-snap-align: center; }
+.hand button { position: absolute; inset: 0; z-index: 1; cursor: pointer; border-radius: 6px; }
+.art { width: 72px; height: 72px; --weight: 0.9; }
+.hand h3 { font-size: 22px; line-height: 1.15; }
+.hand p { font-size: 16px; line-height: 1.55; color: #374151; }
+/* Wide screens: a hand of cards that fans open as it scrolls into view. */
+@media (min-width: 900px) {
+  .hand { --w: min(23vw, 290px); position: relative; display: block; height: 520px; padding: 0; overflow: visible; }
+  .hand li { position: absolute; left: 50%; top: 40px; width: var(--w); height: 430px; min-height: 0; margin-left: calc(var(--w) / -2); padding: 30px 22px; transform-origin: 50% 120%; --k: calc(var(--i) - 2);
+    transform: translateX(calc(var(--k) * min(18vw, 235px) * var(--p, 1))) translateY(calc(var(--k) * var(--k) * 9px)) rotate(calc(var(--k) * 4deg * var(--p, 1)));
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s, color 0.35s; }
+  .hand li[data-on='true'] { z-index: 2; transform: translateX(calc(var(--k) * min(18vw, 235px) * var(--p, 1))) translateY(-30px); background: #01553d; color: #fff; }
+  .hand p { opacity: 0; transition: opacity 0.3s; }
+  .hand [data-on='true'] p { opacity: 1; color: #fff; }
+  .hand h3 { font-size: clamp(16px, 1.6vw, 22px); }
+  .hand p { font-size: clamp(14px, 1.25vw, 16px); }
+}
+@media (prefers-reduced-motion: reduce) { .hand li, .hand p { transition: none; } }

@@ -1,0 +1,15 @@
+.section { padding: clamp(72px, 12vh, 140px) clamp(16px, 3vw, 48px); color: #01553d; }
+.title { margin-bottom: 40px; font-size: 15px; letter-spacing: 0.24em; }
+.steps { display: flex; flex-direction: column; gap: 32px; }
+.art { width: 72px; height: 72px; margin-bottom: 18px; --weight: 0.9; }
+.step { padding: 22px 18px; background: rgb(1 85 61 / 0.06); }
+.step h3 { font-size: clamp(17px, 1.5vw, 24px); line-height: 1.15; overflow-wrap: anywhere; }
+.step p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #374151; }
+/* Wide screens: each step stands higher than the last, rising in turn. */
+@media (min-width: 900px) {
+  .steps { flex-direction: row; align-items: flex-end; gap: 6px; }
+  .steps li { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column;
+    --rise: clamp(0, var(--p, 1) * 2.2 - var(--i) * 0.28, 1); opacity: var(--rise); translate: 0 calc((1 - var(--rise)) * 80px); --draw: var(--rise); }
+  .step { min-height: calc(270px + var(--i) * 70px); background: rgb(1 85 61 / calc(0.05 + var(--i) * 0.02)); }
+  .art { width: clamp(56px, 6vw, 96px); height: clamp(56px, 6vw, 96px); }
+}

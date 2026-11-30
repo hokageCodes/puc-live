@@ -1,0 +1,16 @@
+.section { padding: clamp(72px, 12vh, 140px) clamp(16px, 3vw, 48px); color: #01553d; }
+.title { margin-bottom: 48px; text-align: center; font-size: 15px; letter-spacing: 0.24em; }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.cards li { position: relative; flex: 1 1 200px; max-width: 320px; height: 380px; perspective: 1200px; }
+.card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.6, 0, 0.2, 1); }
+.front, .back { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px 20px; text-align: center; border-radius: 6px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.front { background: rgb(1 85 61 / 0.055); }
+.front h3 { font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; }
+.plus { position: absolute; bottom: 18px; font-size: 24px; }
+.back { background: #01553d; color: #fff; transform: rotateY(180deg); font-size: 16px; line-height: 1.55; }
+.art { width: 104px; height: 104px; --weight: 0.8; }
+.cards button { position: absolute; inset: 0; cursor: pointer; border-radius: 6px; }
+.cards li[data-turned='true'] .card, .cards li:has(button:focus-visible) .card { transform: rotateY(180deg); }
+@media (hover: hover) { .cards li:hover .card { transform: rotateY(180deg); } }
+@media (max-width: 599px) { .cards li { flex-basis: 100%; height: 300px; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
