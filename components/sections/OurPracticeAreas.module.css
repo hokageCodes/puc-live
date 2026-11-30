@@ -14,7 +14,7 @@
 .arrows button:hover { background: #01553d; color: #fff; }
 @media (min-width: 900px) {
   .layout { flex-direction: row; align-items: center; gap: 7vw; }
-  .deck { flex: 0 0 48%; aspect-ratio: 4 / 4.2; margin-bottom: 0; }
+  .deck { flex: 0 0 clamp(300px, calc(100vh - 430px), 48%); aspect-ratio: 4 / 4.2; margin-bottom: 0; }
   .side { flex: 1; }
   .side ol { display: block; margin-bottom: 28px; }
   .side ol button { padding: 9px 0; text-align: left; font-size: clamp(20px, 2.1vw, 30px); opacity: 0.76; transition: opacity 0.3s, translate 0.3s; }
