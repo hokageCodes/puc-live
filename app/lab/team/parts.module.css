@@ -1,9 +1,0 @@
-.head { padding: 0 20px 56px; text-align: center; font-size: clamp(28px, 4.6vw, 68px); line-height: 1.1; color: #01553d; }
-.all { padding-top: 56px; text-align: center; }
-.all a { display: inline-flex; gap: 12px; padding: 15px 28px; background: #01553d; color: #fff; font-size: 17px; }
-.all a:hover { background: #014634; }
-.photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
-.portrait { display: block; flex: 1; min-height: 0; overflow: hidden; border-radius: 8px; background: #223; }
-.plate { display: block; padding: 14px 6px 4px; text-align: center; color: #01553d; }
-.name { display: block; font-size: 20px; line-height: 1.2; }
-.role { display: block; margin-top: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #4b5563; }
