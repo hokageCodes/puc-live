@@ -1,3 +1,0 @@
-.section { padding: clamp(72px, 12vh, 140px) 0; color: #01553d; }
-.grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 32px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-.grid > li { width: min(100%, 320px); height: 400px; perspective: 1200px; }
