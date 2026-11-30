@@ -1,9 +1,9 @@
-.section { display: flex; flex-direction: column; padding: 97px clamp(12px, 2.5vw, 40px) 40px; color: #01553d; }
+.section { display: flex; flex-direction: column; font-weight: 400; padding: 97px clamp(12px, 2.5vw, 40px) 40px; color: #01553d; }
 .hero { position: relative; height: 54svh; min-height: 340px; }
 .photo { position: absolute; inset: 0; overflow: hidden; border-radius: 24px; }
 .photo img { object-fit: cover; object-position: 50% 30%; animation: settle 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 @keyframes settle { from { scale: 1.12; } }
-.tab { position: absolute; left: 0; bottom: 0; max-width: 88%; padding: 24px 36px 4px 0; background: #fff; border-top-right-radius: 28px; font-size: clamp(32px, 5.4vw, 82px); line-height: 1.05; }
+.tab { position: absolute; left: 0; bottom: 0; max-width: 88%; margin: 0; padding: 24px 36px 4px 0; background: #fff; border-top-right-radius: 28px; font-size: clamp(32px, 5.4vw, 82px); line-height: 1.05; }
 .tab::before, .tab::after { content: ''; position: absolute; width: 28px; height: 28px; background: radial-gradient(circle at 100% 0, transparent 28px, #fff 28.5px); }
 .tab::before { left: 0; bottom: 100%; }
 .tab::after { left: 100%; bottom: 0; }

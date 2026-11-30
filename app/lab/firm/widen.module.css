@@ -1,9 +1,0 @@
-.section { padding-top: 140px; text-align: center; color: #01553d; }
-.section h1 { max-width: 14ch; margin: 0 auto; padding: 0 20px; font-size: clamp(44px, 8vw, 128px); line-height: 1.02; }
-.copy { display: grid; gap: 18px; max-width: 1200px; margin: 32px auto 48px; padding: 0 20px; text-align: left; font-size: 16px; line-height: 1.65; color: #374151; }
-@media (min-width: 900px) { .copy { grid-template-columns: 1.25fr 1fr 1fr; gap: 40px; } }
-/* A window onto the building that widens to the full page as you scroll. */
-.window { position: relative; height: 82svh; min-height: 420px; overflow: hidden; }
-.window img { object-fit: cover; object-position: 50% 30%; }
-.window[data-live] { clip-path: inset(0 calc((1 - var(--p, 0)) * 22%) 0 round calc((1 - var(--p, 0)) * 28px)); }
-.window[data-live] img { scale: calc(1.18 - var(--p, 0) * 0.18); }

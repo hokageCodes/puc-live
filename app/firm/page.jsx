@@ -5,29 +5,13 @@ import Skeleton from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
 import TimelineSection from '../../components/TimelineSection';
 import Locations from '../../components/OurLocations';
+import FirmHero from '../../components/firm/FirmHero';
 
 const AboutUsIntro = () => {
   return (
     <section className="bg-custom-color1 font-satoshi">
-      <div className="max-w-7xl px-2 pb-8 pt-[100px] mx-auto text-black lg:pt-[130px]">
-
-        {/* Page Heading */}
-        <div className="text-[35px] md:text-[36px] lg:text-[44px] xl:text-[60px] leading-[45px] md:leading-[52px] lg:leading-[67px] text-black">
-          <h1 className="text-primary">About Paul Usoro & Co.</h1>
-        </div>
-
-        {/* Introductory Text */}
-        <div className="my-6 text-lg leading-8 md:text-xl md:leading-9 lg:leading-10 text-justify">
-          <p className="mb-4">
-            Paul Usoro & Co. ("PUC") is a leading full-service law firm, providing top-notch legal services to both local and international clients.
-          </p>
-          <p className="mb-4">
-            We hold our clients in high esteem, providing them with sound legal advice and innovative business solutions. Strategically located in Lagos, Abuja, and Uyo, PUC has developed a reputation for solving complex legal and commercial issues across borders.
-          </p>
-          <p>
-            In furtherance of our drive to deliver first-in-class services to our clients, our team of lawyers, well versed in existing and emerging areas of law, current global trends, regulatory and operational frameworks for businesses are ready to be deployed for the attainment of our clients’ goals.
-          </p>
-        </div>
+      <FirmHero />
+      <div className="max-w-7xl px-2 pb-8 pt-8 mx-auto text-black">
 
         {/* Firm Image */}
         <div className="mb-8">
