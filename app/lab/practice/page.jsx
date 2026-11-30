@@ -1,21 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Showcase from './Showcase';
-import Panels from './Panels';
+import Screen from './Screen';
+import Honeycomb from './Honeycomb';
 import Filmstrip from './Filmstrip';
-import Emblems from './Emblems';
-import Premiere from './Premiere';
+import Deck from './Deck';
+import Split from './Split';
 import s from './lab.module.css';
 
 const CONCEPTS = [
-  { name: 'Showcase', Component: Showcase },
-  { name: 'Panels', Component: Panels },
+  { name: 'Screen', Component: Screen },
+  { name: 'Honeycomb', Component: Honeycomb },
   { name: 'Filmstrip', Component: Filmstrip },
-  { name: 'Emblems', Component: Emblems },
-  { name: 'Premiere', Component: Premiere },
+  { name: 'Deck', Component: Deck },
+  { name: 'Split', Component: Split },
 ];
-const PICK_KEY = 'puc-practice-pick';
+const PICK_KEY = 'puc-practice-pick-round2';
 
 export default function PracticeLab() {
   const [index, setIndex] = useState(0);

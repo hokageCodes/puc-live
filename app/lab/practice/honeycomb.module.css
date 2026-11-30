@@ -1,0 +1,30 @@
+.section { padding: clamp(72px, 12vh, 140px) 0; color: #01553d; }
+/* Phones: rows of two and one, nested. Wide screens: two offset rows of three. */
+.comb { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 1100px; margin: 0 auto; padding: 0 10px; }
+.comb li { grid-column: span 2; aspect-ratio: 0.866; padding: 4px; margin-bottom: -12%; }
+.comb li:nth-child(1), .comb li:nth-child(4) { grid-column: 1 / 3; }
+.comb li:nth-child(2), .comb li:nth-child(5) { grid-column: 3 / 5; }
+.comb li:nth-child(3), .comb li:nth-child(6) { grid-column: 2 / 4; }
+.comb li:last-child { margin-bottom: 0; }
+.comb a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; height: 100%; padding: 0 10%; text-align: center; background: rgb(1 85 61 / 0.08); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: color 0.35s; }
+.comb img { object-fit: cover; opacity: 0; scale: 1.15; transition: opacity 0.45s, scale 0.8s ease; }
+.comb a::after { content: ''; position: absolute; inset: 0; background: #01553d; opacity: 0; transition: opacity 0.45s; }
+.comb svg { position: relative; z-index: 1; width: clamp(40px, 6vw, 76px); height: clamp(40px, 6vw, 76px); stroke-width: 1; }
+.comb svg path { stroke-width: 1; }
+.comb span { position: relative; z-index: 1; font-size: clamp(14px, 1.7vw, 23px); line-height: 1.2; }
+.comb a:hover, .comb a:focus-visible { color: #fff; }
+.comb a:hover img, .comb a:focus-visible img { opacity: 1; scale: 1; }
+.comb a:hover::after, .comb a:focus-visible::after { opacity: 0.62; }
+@media (min-width: 900px) {
+  .comb { grid-template-columns: repeat(7, 1fr); }
+  .comb li { margin: 0; }
+  .comb li:nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
+  .comb li:nth-child(2) { grid-area: 1 / 3 / 2 / 5; }
+  .comb li:nth-child(3) { grid-area: 1 / 5 / 2 / 7; }
+  /* Second row nests half a cell across and a quarter up. */
+  .comb li:nth-child(4) { grid-area: 2 / 2 / 3 / 4; }
+  .comb li:nth-child(5) { grid-area: 2 / 4 / 3 / 6; }
+  .comb li:nth-child(6) { grid-area: 2 / 6 / 3 / 8; }
+  .comb li:nth-child(n + 4) { margin-top: -25%; }
+}
+@media (prefers-reduced-motion: reduce) { .comb a, .comb img, .comb a::after { transition: none; } }
