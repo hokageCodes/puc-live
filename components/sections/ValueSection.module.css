@@ -5,7 +5,7 @@
 .row[data-side='right'] { flex-direction: row-reverse; text-align: right; }
 .words { min-width: 0; }
 /* The icon fills the open half and draws itself as its row arrives. */
-.art { flex: none; width: min(22vw, 300px); height: min(22vw, 300px); margin-inline: 3vw; --weight: 0.5; }
+.art { display: block; flex: none; width: min(22vw, 300px); height: min(22vw, 300px); margin-inline: 3vw; --weight: 0.5; }
 .row[data-live] .art { --draw: clamp(0, (var(--p, 1) - 0.2) * 1.5, 1); }
 .row h3 { font-size: clamp(30px, 6vw, 112px); line-height: 1.05; }
 .row p { display: inline-block; max-width: 38ch; margin-top: 16px; text-align: left; font-size: clamp(18px, 1.8vw, 26px); line-height: 1.55; color: #1f2937; }
@@ -17,3 +17,7 @@
   .row[data-side='right'] { align-items: flex-end; }
   .art { width: 88px; height: 88px; margin: 0; --weight: 0.9; }
 }
+
+/* The icon's line weight and how much of it has been drawn. */
+.art svg { width: 100%; height: 100%; overflow: visible; }
+.art svg path { stroke-width: var(--weight, 0.9); stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--draw, 1)); }

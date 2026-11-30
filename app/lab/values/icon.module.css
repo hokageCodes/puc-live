@@ -1,3 +1,0 @@
-.icon { display: block; }
-.icon svg { width: 100%; height: 100%; overflow: visible; }
-.icon svg path, .icon svg circle { stroke-width: var(--weight, 0.9); stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--draw, 1)); }
