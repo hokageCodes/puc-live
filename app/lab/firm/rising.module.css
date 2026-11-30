@@ -1,0 +1,13 @@
+/* Full screen; the heading rises word by word over a slowly settling photograph. */
+.section { position: relative; display: flex; align-items: flex-end; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; }
+.photo { object-fit: cover; object-position: 50% 30%; animation: settle 3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes settle { from { scale: 1.2; } }
+.section::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.48); }
+.words { position: relative; z-index: 1; padding: 0 clamp(20px, 6vw, 96px) clamp(96px, 13vh, 130px); }
+.words h1 { max-width: 12ch; font-size: clamp(46px, 8.4vw, 140px); line-height: 1.04; }
+.words h1 span { display: inline-block; overflow: hidden; vertical-align: top; white-space: pre; }
+.words h1 b { display: inline-block; font-weight: 400; animation: up 1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.25s + var(--i) * 0.09s) both; }
+@keyframes up { from { translate: 0 105%; } }
+.words p { margin-top: 24px; max-width: 52ch; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.55; animation: fade 1.2s ease 0.9s both; }
+@keyframes fade { from { opacity: 0; translate: 0 16px; } }
+@media (prefers-reduced-motion: reduce) { .photo, .words h1 b, .words p { animation: none; } }

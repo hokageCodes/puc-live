@@ -1,0 +1,8 @@
+.section { padding-top: 140px; text-align: center; color: #01553d; }
+.section h1 { max-width: 14ch; margin: 0 auto; padding: 0 20px; font-size: clamp(44px, 8vw, 128px); line-height: 1.02; }
+.section p { max-width: 52ch; margin: 28px auto 48px; padding: 0 20px; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.55; color: #374151; }
+/* A window onto the building that widens to the full page as you scroll. */
+.window { position: relative; height: 82svh; min-height: 420px; overflow: hidden; }
+.window img { object-fit: cover; object-position: 50% 30%; }
+.window[data-live] { clip-path: inset(0 calc((1 - var(--p, 0)) * 22%) 0 round calc((1 - var(--p, 0)) * 28px)); }
+.window[data-live] img { scale: calc(1.18 - var(--p, 0) * 0.18); }
