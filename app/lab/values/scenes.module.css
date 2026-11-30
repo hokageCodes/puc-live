@@ -1,0 +1,22 @@
+.pin { padding: clamp(72px, 12vh, 140px) clamp(20px, 6vw, 112px); color: #01553d; }
+.title { font-size: 15px; letter-spacing: 0.24em; }
+.scenes li { padding-top: 56px; }
+.scenes h3 { font-size: clamp(30px, 8.2vw, 150px); line-height: 1.05; }
+.scenes p { margin-top: 20px; max-width: 36ch; font-size: clamp(18px, 2.2vw, 32px); line-height: 1.5; color: #1f2937; }
+.count { display: none; }
+
+/* Live: each value takes the whole screen, pushing towards the viewer as it leaves. */
+.stage[data-live] { height: 520vh; }
+.stage[data-live] .pin { position: sticky; top: 73px; height: calc(100svh - 73px); padding-block: 5vh; overflow: hidden; text-align: center; }
+.stage[data-live] .scenes { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 20px; }
+.stage[data-live] .scenes li { grid-area: 1 / 1; padding: 0;
+  /* t runs from -0.5 (arriving) to 0.5 (leaving) across this value's share of the scroll */
+  --t: calc(var(--p, 0) * 5 - var(--i) - 0.5);
+  --show: clamp(0, (0.5 - max(var(--t), -1 * var(--t))) * 9, 1);
+  opacity: var(--show); scale: calc(1 + var(--t) * 0.22); }
+/* The first and last values hold at the ends instead of fading in or out. */
+.stage[data-live] .scenes li:first-child { --show: clamp(0, (0.5 - var(--t)) * 9, 1); }
+.stage[data-live] .scenes li:last-child { --show: clamp(0, (0.5 + var(--t)) * 9, 1); }
+.stage[data-live] .scenes p { margin-inline: auto; }
+.stage[data-live] .count { position: absolute; left: 0; right: 0; bottom: 11vh; display: flex; justify-content: center; gap: 12px; }
+.count span { width: 8px; height: 8px; border-radius: 50%; background: currentColor; --on: clamp(0, (var(--p, 0) * 5 - var(--i)) * 100, 1); opacity: calc(0.2 + 0.8 * var(--on)); }
