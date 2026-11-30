@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { BUILDING, LEAD, TITLE } from './content';
+import { BUILDING, TITLE, PARAGRAPHS } from './content';
 import s from './slats.module.css';
 
 const SLATS = 6;
@@ -9,7 +9,7 @@ export default function Slats() {
     <section className={s.section}>
       <div className={s.words}>
         <h1>{TITLE}</h1>
-        <p>{LEAD}</p>
+        <div className={s.copy}>{PARAGRAPHS.map((p) => <p key={p}>{p}</p>)}</div>
       </div>
       {/* One photograph shared between six columns that rise into place. */}
       <div className={s.slats} aria-hidden="true">

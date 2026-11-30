@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { BUILDING, LEAD, TITLE } from './content';
+import { BUILDING, TITLE, PARAGRAPHS } from './content';
 import s from './rising.module.css';
 
 export default function Rising() {
@@ -12,7 +12,7 @@ export default function Rising() {
             <span key={i} aria-hidden="true"><b style={{ '--i': i }}>{w}</b> </span>
           ))}
         </h1>
-        <p>{LEAD}</p>
+        <div className={s.copy}>{PARAGRAPHS.map((p) => <p key={p}>{p}</p>)}</div>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { BUILDING, LEAD, TITLE } from './content';
+import { BUILDING, TITLE, PARAGRAPHS } from './content';
 import s from './notch.module.css';
 
 export default function Notch() {
@@ -9,7 +9,7 @@ export default function Notch() {
         <div className={s.photo}><Image src={BUILDING} alt="" fill priority sizes="100vw" /></div>
         <h1 className={s.tab}>{TITLE}</h1>
       </div>
-      <p className={s.lead}>{LEAD}</p>
+      <div className={s.copy}>{PARAGRAPHS.map((p) => <p key={p}>{p}</p>)}</div>
     </section>
   );
 }
