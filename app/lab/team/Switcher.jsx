@@ -1,21 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Gallery from './Gallery';
-import Honeycomb from './Honeycomb';
-import RollCall from './RollCall';
-import Portraits from './Portraits';
-import Circle from './Circle';
+import Assemble from './Assemble';
+import Introductions from './Introductions';
+import Coverflow from './Coverflow';
+import Follow from './Follow';
+import Blinds from './Blinds';
 import s from './lab.module.css';
 
 const CONCEPTS = [
-  { name: 'Gallery', Component: Gallery },
-  { name: 'Honeycomb', Component: Honeycomb },
-  { name: 'Roll Call', Component: RollCall },
-  { name: 'Portraits', Component: Portraits },
-  { name: 'Circle', Component: Circle },
+  { name: 'Assemble', Component: Assemble },
+  { name: 'Introductions', Component: Introductions },
+  { name: 'Coverflow', Component: Coverflow },
+  { name: 'Follow', Component: Follow },
+  { name: 'Blinds', Component: Blinds },
 ];
-const PICK_KEY = 'puc-team-pick';
+const PICK_KEY = 'puc-team-pick-round2';
 
 export default function Switcher({ people }) {
   const [index, setIndex] = useState(0);
