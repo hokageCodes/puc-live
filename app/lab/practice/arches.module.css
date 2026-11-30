@@ -1,0 +1,14 @@
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 12px; max-width: 1360px; margin: 0 auto; padding: 0 18px; text-align: center; }
+.row a { display: block; }
+/* Tall arched windows, like a colonnade, at alternating heights. */
+.arch { display: block; position: relative; aspect-ratio: 3 / 5; overflow: hidden; border-radius: 999px 999px 14px 14px; box-shadow: 0 30px 40px -26px rgb(0 0 0 / 0.5); transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.arch img { transition: scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.row a:hover .arch, .row a:focus-visible .arch { translate: 0 -14px; }
+.row a:hover img, .row a:focus-visible img { scale: 1.1; }
+.name { display: block; margin-top: 16px; font-size: clamp(16px, 1.5vw, 21px); line-height: 1.2; }
+.row li:nth-child(even) { translate: 0 28px; }
+@media (min-width: 900px) {
+  .row { grid-template-columns: repeat(6, 1fr); gap: 16px; padding-bottom: 48px; }
+  .row li:nth-child(even) { translate: 0 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .arch, .arch img { transition: none; } }
