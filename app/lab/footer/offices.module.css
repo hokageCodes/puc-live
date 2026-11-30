@@ -1,0 +1,15 @@
+.footer { padding: 80px clamp(16px, 4vw, 64px) 100px; background: linear-gradient(#fff 220px, #01553d 220px); color: #fff; }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+.cards li { width: min(100%, 360px); perspective: 1000px; }
+.card { height: 100%; padding: 12px 12px 22px; border-radius: 14px; background: #fff; color: #01553d; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: 0 30px 50px -22px rgb(0 0 0 / 0.55); transition: transform 0.2s ease-out, translate 0.3s; }
+.cards li:hover .card { translate: 0 -8px; }
+.photo { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; transform: translateZ(30px); }
+.photo img { object-fit: cover; }
+.card h2 { margin: 18px 8px 8px; font-size: 28px; }
+.card address { margin: 0 8px 12px; font-style: normal; font-size: 15px; line-height: 1.55; color: #374151; }
+.card p { margin: 0 8px; font-size: 16px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; margin-top: 72px; }
+.brand { display: flex; align-items: center; gap: 14px; font-size: 22px; }
+.bar nav ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.legal { margin-top: 36px; text-align: center; opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) { .card { transform: none; transition: none; } }

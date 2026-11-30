@@ -1,0 +1,12 @@
+.inner { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 56px clamp(20px, 5vw, 80px) 100px; background: #01553d; color: #fff; }
+.brand { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: clamp(36px, 6vw, 88px); line-height: 1.05; }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px; }
+.columns h2 { margin-bottom: 14px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.18em; opacity: 0.75; }
+.columns nav a { font-size: 26px; line-height: 1.35; }
+.columns a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.links a { display: inline-block; padding: 4px 0; font-size: 18px; }
+/* Only where the whole footer fits on screen; otherwise it scrolls normally. */
+@media (min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .wrap { position: relative; height: 620px; clip-path: inset(0); }
+  .inner { position: fixed; left: 0; right: 0; bottom: 0; height: 620px; }
+}
