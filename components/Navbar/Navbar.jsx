@@ -237,7 +237,6 @@ export default function NavBar({ practices = [] }) {
             {SOCIAL.map(({ label, href, icon: Icon }) => (
               <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}>
                 <Icon className={s.socialIcon} aria-hidden="true" />
-                <span className={s.socialName}>{label}</span>
               </a>
             ))}
           </div>
