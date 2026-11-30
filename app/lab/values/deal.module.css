@@ -1,0 +1,16 @@
+.table { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; max-width: 1100px; margin: 0 auto; padding: 0 20px; perspective: 1600px; }
+.table li { display: flex; flex-direction: column; align-items: center; gap: 18px; width: min(100%, 320px); min-height: 400px; padding: 36px 24px; border-radius: 18px; background: #fff; text-align: center; box-shadow: 0 5px 0 -1px #cfddd8, 0 34px 46px -22px rgb(0 0 0 / 0.38); transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.35s, color 0.35s; }
+.table li:hover { translate: 0 -14px; background: #01553d; color: #fff; }
+.table h3 { font-size: 22px; line-height: 1.2; }
+.table p { font-size: 16px; line-height: 1.55; }
+/* The cards start as one pile in the middle and are dealt into place. */
+.table[data-live] li { --left: calc(1 - clamp(0, var(--p, 1) * 1.35 - var(--i) * 0.07, 1));
+  /* distance of each card's slot from the centre of a three-over-two layout */
+  --x: 0px; --y: 0px;
+  transform: translate3d(calc(var(--x) * var(--left)), calc(var(--y) * var(--left)), calc(var(--left) * (4 - var(--i)) * 14px)) rotateX(calc(var(--left) * 34deg)) rotateZ(calc(var(--left) * (var(--i) - 2) * 5deg)); }
+.table[data-live] li:nth-child(1) { --x: 352px; --y: 216px; }
+.table[data-live] li:nth-child(2) { --x: 0px; --y: 216px; }
+.table[data-live] li:nth-child(3) { --x: -352px; --y: 216px; }
+.table[data-live] li:nth-child(4) { --x: 176px; --y: -216px; }
+.table[data-live] li:nth-child(5) { --x: -176px; --y: -216px; }
+@media (prefers-reduced-motion: reduce) { .table li { transition: none; } }

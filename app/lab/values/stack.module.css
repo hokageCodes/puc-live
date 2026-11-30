@@ -1,0 +1,10 @@
+/* Thick cards pile up one on another as you scroll. */
+.list { max-width: 900px; margin: 0 auto; padding: 0 16px 8vh; }
+.card { position: sticky; top: calc(96px + var(--i) * 18px); display: flex; flex-direction: column; justify-content: center; gap: 28px; min-height: 340px; margin-bottom: 18vh; padding: 36px 28px; border-radius: 18px; background: #fff; box-shadow: 0 -2px 6px rgb(0 0 0 / 0.04), 0 8px 0 -2px #cfddd8, 0 36px 50px -24px rgb(0 0 0 / 0.38); }
+.card:last-child { margin-bottom: 0; }
+.card:nth-child(odd) { background: #01553d; color: #fff; box-shadow: 0 8px 0 -2px #012f22, 0 36px 50px -24px rgb(0 0 0 / 0.45); }
+.card h3 { font-size: clamp(26px, 3.4vw, 48px); line-height: 1.1; }
+.card p { margin-top: 14px; max-width: 46ch; font-size: 18px; line-height: 1.6; }
+.art { width: 120px; height: 120px; }
+@media (min-width: 900px) { .card { flex-direction: row; align-items: center; gap: 56px; padding: 56px 64px; } }
+@media (max-height: 620px) { .card { position: static; margin-bottom: 28px; } }
