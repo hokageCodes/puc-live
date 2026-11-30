@@ -1,8 +1,0 @@
-.footer { display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 72px 16px 100px; background: #fff; color: #01553d; text-align: center; }
-.dock { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 6px; padding: 12px; border-radius: 22px; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.07), 0 26px 44px -20px rgb(0 0 0 / 0.35); }
-.dock a { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 84px; padding: 14px 4px 10px; border-radius: 14px; transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.25s, background 0.25s, color 0.25s; }
-.dock svg { width: 28px; height: 28px; }
-.dock span { font-size: 13px; }
-.dock a:hover, .dock a:focus-visible { translate: 0 -12px; scale: 1.12; background: #01553d; color: #fff; }
-.row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px; }
-@media (prefers-reduced-motion: reduce) { .dock a { transition: none; } }
