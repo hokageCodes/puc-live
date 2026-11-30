@@ -1,0 +1,15 @@
+/* Two solid cards stand in front of the library, rising as you arrive. */
+.section { padding: clamp(64px, 10vh, 120px) 0; color: #01553d; text-align: center; }
+.band { position: relative; height: 56svh; min-height: 340px; }
+.section ul { position: relative; display: grid; gap: 24px; max-width: 940px; margin: -110px auto 0; padding: 0 20px; }
+.section li { padding: 40px 32px; border-radius: 20px; background: #fff; box-shadow: 0 7px 0 -1px #cfddd8, 0 14px 0 -4px #bfd0ca, 0 44px 60px -28px rgb(0 0 0 / 0.45); transition: translate 0.35s, background 0.35s, color 0.35s; }
+.section li:nth-child(2) { background: #01553d; color: #fff; box-shadow: 0 7px 0 -1px #013d2d, 0 14px 0 -4px #012f22, 0 44px 60px -28px rgb(0 0 0 / 0.45); }
+.section li:hover { translate: 0 -10px; }
+.section li span { display: inline-flex; margin-bottom: 18px; }
+.section li svg { width: 64px; height: 64px; }
+.section li svg path { stroke-width: 1; }
+.section li h2 { font-size: 32px; }
+.section li p { margin-top: 12px; font-size: 19px; line-height: 1.6; }
+.section[data-live] li { transform: translateY(calc((1 - clamp(0, var(--p, 1) * 1.6 - var(--i) * 0.2, 1)) * 90px)); }
+@media (min-width: 760px) { .section ul { grid-template-columns: 1fr 1fr; margin-top: -150px; } }
+@media (prefers-reduced-motion: reduce) { .section li { transition: none; } }
