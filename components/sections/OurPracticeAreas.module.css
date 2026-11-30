@@ -1,34 +1,27 @@
-.section { padding: clamp(72px, 12vh, 140px) 0; overflow-x: clip; color: #01553d; }
-.layout { display: flex; flex-direction: column; gap: 36px; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-.deck { position: relative; width: calc(100% - 40px); aspect-ratio: 4 / 5; margin-top: 56px; touch-action: pan-y; user-select: none; }
-.deck li { position: absolute; inset: 0; transform: translate(calc(var(--d) * 8px), calc(var(--d) * -11px)) scale(calc(1 - var(--d) * 0.022)); transform-origin: top right; transition: transform 0.55s cubic-bezier(0.3, 0.8, 0.2, 1); }
-.deck a { position: absolute; inset: 0; overflow: hidden; border-radius: 6px; background: #111; color: #fff; box-shadow: 0 16px 36px -14px rgb(0 0 0 / 0.5); }
-.deck img { object-fit: cover; }
-.deck a::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.4); }
-.deck span { position: absolute; z-index: 1; left: 24px; right: 20px; bottom: 24px; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.1; text-shadow: 0 1px 14px rgb(0 0 0 / 0.75); }
-.deck b { font-weight: 400; }
-.side ol { display: none; }
-.side button { cursor: pointer; }
-.arrows { display: flex; justify-content: center; gap: 12px; }
-.arrows button { width: 56px; height: 56px; border-radius: 50%; background: rgb(1 85 61 / 0.07); font-size: 22px; }
-.arrows button:hover { background: #01553d; color: #fff; }
-@media (min-width: 900px) {
-  .layout { flex-direction: row; align-items: center; gap: 7vw; }
-  .deck { flex: 0 0 clamp(300px, calc(100vh - 430px), 48%); aspect-ratio: 4 / 4.2; margin-bottom: 0; }
-  .side { flex: 1; }
-  .side ol { display: block; margin-bottom: 28px; }
-  .side ol button { padding: 9px 0; text-align: left; font-size: clamp(20px, 2.1vw, 30px); opacity: 0.76; transition: opacity 0.3s, translate 0.3s; }
-  .side ol button[aria-pressed='true'] { translate: 14px 0; }
-  .side ol button[aria-pressed='true'], .side ol button:hover { opacity: 1; }
-  .arrows { justify-content: flex-start; }
-}
-@media (prefers-reduced-motion: reduce) { .deck li { transition: none; } }
-
-/* Heading and button */
-.head { padding: 0 clamp(20px, 5vw, 80px) 40px; text-align: center; color: #01553d; }
+.section { padding: clamp(72px, 12vh, 140px) 0; color: #01553d; }
+.head { padding: 0 20px 48px; text-align: center; }
 .head h2 { font-size: clamp(32px, 5vw, 72px); line-height: 1.05; }
 .head p { margin: 14px auto 0; max-width: 56ch; font-size: 17px; color: #4b5563; }
-.all { padding-top: 40px; text-align: center; }
+
+.grid { display: grid; gap: 28px 24px; grid-template-columns: 1fr; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+@media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* The same cut-out name tab as the leadership cards. */
+.card { display: block; position: relative; aspect-ratio: 5 / 4; }
+.photo { position: absolute; inset: 0; overflow: hidden; border-radius: 18px; background: #e8ecea; }
+.photo img { object-fit: cover; transition: scale 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.card:hover img, .card:focus-visible img { scale: 1.07; }
+.tab { position: absolute; left: 0; bottom: 0; max-width: 82%; padding: 14px 20px 6px 0; background: #fff; border-top-right-radius: 20px; }
+.tab::before, .tab::after { content: ''; position: absolute; width: 20px; height: 20px; background: radial-gradient(circle at 100% 0, transparent 20px, #fff 20.5px); }
+.tab::before { left: 0; bottom: 100%; }
+.tab::after { left: 100%; bottom: 0; }
+.name { font-size: 21px; line-height: 1.45; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.card:hover .name, .card:focus-visible .name { text-decoration-thickness: 2px; }
+.go { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; font-size: 20px; transition: background 0.3s, color 0.3s, rotate 0.3s; }
+.card:hover .go, .card:focus-visible .go { background: #01553d; color: #fff; rotate: -45deg; }
+
+.all { padding-top: 56px; text-align: center; }
 .all a { display: inline-flex; gap: 12px; padding: 15px 28px; background: #01553d; color: #fff; font-size: 17px; }
 .all a:hover { background: #014634; }
-.plain { padding: 24px 20px 0; text-align: center; line-height: 2; }
+@media (prefers-reduced-motion: reduce) { .photo img, .go { transition: none; } }

@@ -1,4 +1,0 @@
-.section { padding: clamp(72px, 12vh, 140px) 0; overflow-x: clip; color: #01553d; }
-.grid { display: grid; gap: 28px 24px; max-width: 1140px; margin: 0 auto; padding: 0 20px; grid-template-columns: 1fr; }
-@media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 960px) { .grid { grid-template-columns: repeat(3, 1fr); } }
