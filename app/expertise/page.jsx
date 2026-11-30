@@ -3,15 +3,17 @@
 import Image from 'next/image';
 import { useRef } from 'react';
 import expertiseData from '../../data/expertise';
+import { practiceId } from '../../data/practiceId';
 
 // Convert expertiseData object to array
 const practiceAreas = Object.entries(expertiseData).map(([key, value]) => ({
+  id: practiceId(key),
   title: value.title,
   image: value.image,
   description: Array.isArray(value.description)
     ? value.description[0]
     : value.description,
-  link: `/expertise/${key.replace(/([A-Z])/g, '-$1').toLowerCase()}`,
+  link: `/expertise/${practiceId(key)}`,
 }));
 
 export default function OurExpertise() {
@@ -34,7 +36,8 @@ export default function OurExpertise() {
         {practiceAreas.map((area, index) => (
           <div
             key={index}
-            className="flex flex-col md:flex-row gap-8 border-b border-gray-200 pb-12 group"
+            id={area.id}
+            className="scroll-mt-28 flex flex-col md:flex-row gap-8 border-b border-gray-200 pb-12 group"
           >
             {/* Image */}
             <div className="md:w-1/3 w-full h-64 overflow-hidden rounded-lg shadow-md">

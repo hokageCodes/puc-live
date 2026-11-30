@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'react-toastify';
+import { apiConfig } from '../utils/api';
 
 const questions = [
   { id: 1, label: "What's your name?", field: 'name' },
@@ -31,15 +32,23 @@ const ContactModal = ({ closeModal }) => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleNextStep = () => {
-    if (step < questions.length - 1) setStep(step + 1);
-  };
+  // Native form validation runs before this, so each step is non-empty.
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (step < questions.length - 1) {
+      setStep(step + 1);
+      return;
+    }
 
-  const handleSubmit = async () => {
     setLoading(true);
     try {
-      // Placeholder logic (firebase removed)
-      // console.log('Form submitted:', formData);
+      const base = apiConfig.baseUrl.replace(/\/$/, '');
+      const res = await fetch(`${base}/api/public/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      if (!res.ok) throw new Error(`Enquiry failed: ${res.status}`);
 
       toast.success('Your message has been submitted successfully!');
       closeModal();
@@ -78,8 +87,9 @@ const ContactModal = ({ closeModal }) => {
           </button>
 
           {step < questions.length ? (
-            <motion.div
+            <motion.form
               key={step}
+              onSubmit={handleSubmit}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5 }}
@@ -88,20 +98,23 @@ const ContactModal = ({ closeModal }) => {
                 {questions[step].label.replace('{name}', formData.name || '')}
               </label>
               <input
-                type="text"
+                type={questions[step].field === 'email' ? 'email' : 'text'}
+                required
+                pattern={questions[step].field === 'email' ? undefined : '.*\\S.*'}
+                maxLength={{ name: 120, concern: 3000, email: 254 }[questions[step].field]}
                 name={questions[step].field}
                 value={formData[questions[step].field]}
                 onChange={handleChange}
                 className="w-full p-2 border rounded mb-4 text-[#01553d] text-xl"
               />
               <button
-                onClick={step < questions.length - 1 ? handleNextStep : handleSubmit}
+                type="submit"
                 className={`bg-[#01553d] text-white text-xl px-8 py-2 ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
                 disabled={loading}
               >
                 {loading ? 'Submitting...' : step < questions.length - 1 ? 'Next' : 'Submit'}
               </button>
-            </motion.div>
+            </motion.form>
           ) : (
             <div className="text-center">
               <p className="text-lg mb-4">

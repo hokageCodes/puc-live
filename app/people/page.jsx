@@ -225,7 +225,7 @@ export default function PeopleTeamPage() {
                 Get in Touch
               </a>
               <a
-                href="/practice-areas"
+                href="/expertise"
                 className="inline-block px-8 py-3 rounded-full text-[#014634] bg-transparent border-2 border-[#014634] hover:bg-[#014634] hover:text-white transition duration-300"
               >
                 Our Services

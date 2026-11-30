@@ -1,0 +1,82 @@
+.bar { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 16px clamp(16px, 3vw, 48px); color: #fff; transition: background 0.3s, padding 0.3s, color 0.3s; }
+.bar[data-solid='true'] { background: #fff; color: #01553d; padding-block: 10px; border-bottom: 1px solid rgb(1 85 61 / 0.2); }
+.bar img { height: 52px; width: auto; }
+.bar a { flex: none; }
+.bar button, .top button { display: flex; align-items: center; gap: 14px; font-size: 19px; cursor: pointer; padding: 10px 0; }
+.bar i { width: 34px; height: 7px; border-block: 1px solid currentColor; }
+/* Only restyle <noscript> when scripting is off; otherwise its raw source would show. */
+@media (scripting: none) { .bar noscript { display: contents; } }
+.fallback { display: flex; flex-wrap: wrap; gap: 4px 22px; width: 100%; margin-top: 10px; padding: 10px 14px; background: #fff; color: #01553d; }
+
+.overlay { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0 clamp(16px, 3vw, 48px); background: #fff; color: #01553d; overflow-y: auto; }
+.overlay[open] { display: flex; flex-direction: column; animation: wipe-in 0.6s cubic-bezier(0.7, 0, 0.2, 1); }
+.overlay[data-closing='true'] { animation: wipe-out 0.38s cubic-bezier(0.7, 0, 0.2, 1) forwards; pointer-events: none; }
+@keyframes wipe-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes wipe-out { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); } }
+.top, .foot { display: flex; flex: none; align-items: center; justify-content: space-between; padding-block: 16px; }
+.top img { height: 52px; width: auto; }
+
+.body { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+.row { display: flex; align-items: center; justify-content: space-between; overflow: hidden; animation: up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.18s + var(--i) * 45ms) both; }
+@keyframes up { from { translate: 0 100%; opacity: 0; } }
+.link { display: inline-flex; align-items: center; font-size: clamp(36px, 7.4vh, 60px); line-height: 1.15; }
+.icon { flex: none; width: 0.55em; height: 0.55em; margin-right: 0.4em; }
+/* Current page: a small dot, so it does not compete with the highlighted item. */
+.link[aria-current]::after { content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 14px; border-radius: 50%; background: currentColor; }
+.expand { width: 52px; height: 52px; flex: none; font-size: 30px; cursor: pointer; }
+
+/* Touch and small screens: a panel appears under its item when expanded. */
+.panel { display: none; }
+.panel[data-expanded='true'] { display: block; padding: 4px 0 18px; animation: fade 0.3s ease; }
+.panel[data-expanded='true'] img { display: none; }
+@keyframes fade { from { opacity: 0; } }
+.line { font-size: clamp(20px, 2vw, 30px); line-height: 1.35; }
+.practices a { display: block; padding: clamp(7px, 1vh, 10px) 0; font-size: 19px; }
+.practices a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.pair { padding: 12px 0; line-height: 1.5; }
+.pair h3 { font-size: 24px; margin-bottom: 4px; }
+.foot { justify-content: flex-start; gap: 28px; font-size: 15px; }
+.foot > span { margin-right: auto; }
+/* Two large icons joined as one block at the bottom right, on every screen size. */
+.social { display: flex; flex: none; overflow: hidden; border-radius: 16px; background: #01553d; color: #fff; box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.55); }
+.social a { display: grid; place-items: center; width: 72px; height: 64px; transition: background 0.25s; }
+.social a:hover, .social a:focus-visible { background: #013d2d; }
+.social a:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+.socialIcon { width: 34px; height: 34px; transition: scale 0.25s; }
+.social a:hover .socialIcon { scale: 1.14; }
+
+/* Wide screens with a pointer: the highlighted item's panel fills the right column. */
+@media (min-width: 900px) and (hover: hover) {
+  .body { flex: 1 1 0; min-height: 440px; }
+  .body nav { width: 50%; }
+  .row { justify-content: flex-start; }
+  .link { font-size: clamp(38px, 9vh, 92px); line-height: 1.12; opacity: 0.62; transition: opacity 0.2s; }
+  .link[data-active='true'], .link:hover, .link:focus-visible { opacity: 1; }
+  .expand { display: none; }
+  .panel[data-expanded='true'] { display: none; }
+  .panel[data-active='true'] { position: absolute; top: 0; bottom: 0; right: 0; display: flex; flex-direction: column; justify-content: safe center; width: 44%; max-width: 560px; padding: 0 0 0 3vw; overflow-y: auto; animation: fade 0.4s ease; }
+  .panel[data-active='true'] > * { flex: none; }
+  .panel[data-active='true'] img { display: block; width: 100%; max-height: 50%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 20px; }
+}
+/* Short laptop screens: tighten the list so all practice areas fit without scrolling. */
+@media (min-width: 900px) and (hover: hover) and (max-height: 760px) {
+  .practices a { padding: 5px 0; font-size: 16px; line-height: 1.4; }
+}
+.foot { align-items: center; }
+/* Larger still where there is room, smaller on short desktop screens. */
+@media (min-width: 900px) and (hover: hover) {
+  .social a { width: 84px; height: 76px; }
+  .socialIcon { width: 38px; height: 38px; }
+}
+@media (min-width: 900px) and (hover: hover) and (max-height: 700px) {
+  .social a { width: 68px; height: 56px; }
+  .socialIcon { width: 28px; height: 28px; }
+  .body { min-height: 400px; }
+  .foot { padding-block: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay[open], .row, .panel { animation: none !important; }
+  .bar, .link { transition: none; }
+}
+/* Lock page scroll while the menu is open. */
+:global(html):has(.overlay[open]) { overflow: hidden; }

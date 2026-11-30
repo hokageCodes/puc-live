@@ -47,7 +47,7 @@ const ContactPage = () => {
         </div>
       </TextSection>
 
-      <ParallaxSection imageUrl="/assets/img/contact3.jpg" />
+      <ParallaxSection imageUrl="/assets/img/Contact3.webp" />
 
       <TextSection>
         <div className="flex flex-col items-center text-center -mb-24 bg-white">
