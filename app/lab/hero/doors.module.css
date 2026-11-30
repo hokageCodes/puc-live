@@ -1,0 +1,13 @@
+.stage { position: relative; display: flex; align-items: flex-end; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; }
+.photo { object-fit: cover; object-position: 50% 30%; animation: push 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes push { from { scale: 1.25; } }
+.stage::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.45); }
+.words { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: 0 clamp(20px, 6vw, 96px) clamp(96px, 14vh, 140px); }
+.words h1 { max-width: 8ch; font-size: clamp(52px, 10vw, 168px); line-height: 0.98; text-transform: uppercase; }
+.words p { max-width: 44ch; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.5; }
+.door { position: absolute; z-index: 3; top: 0; bottom: 0; width: 50.2%; background: #01553d; box-shadow: 0 0 60px rgb(0 0 0 / 0.5); animation: 1.4s cubic-bezier(0.77, 0, 0.18, 1) 0.5s both; }
+.left { left: 0; animation-name: open-left; }
+.right { right: 0; animation-name: open-right; }
+@keyframes open-left { to { translate: -101% 0; visibility: hidden; } }
+@keyframes open-right { to { translate: 101% 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .door { display: none; } .photo { animation: none; } }

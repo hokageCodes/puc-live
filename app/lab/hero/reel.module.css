@@ -1,0 +1,21 @@
+/* A slow film of the firm's own photographs, with pause. */
+.stage { position: relative; display: flex; align-items: center; height: 100svh; min-height: 560px; overflow: hidden; background: #111; color: #fff; }
+.shot { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+.shot[data-on='true'] { opacity: 1; }
+.shot img { object-fit: cover; }
+.stage[data-playing='true'] .shot[data-on='true'] img { animation: drift 7s linear both; }
+@keyframes drift { from { scale: 1; } to { scale: 1.12; } }
+.shot::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.5); }
+.words { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding: 40px clamp(20px, 7vw, 120px) 0; }
+.words h1 { font-size: clamp(42px, 8vw, 132px); line-height: 1.02; text-transform: uppercase; }
+.words p { max-width: 42ch; font-size: clamp(17px, 1.7vw, 23px); line-height: 1.5; }
+.controls { position: absolute; z-index: 2; left: clamp(20px, 7vw, 120px); bottom: 96px; display: flex; align-items: center; gap: 10px; }
+.bar { width: 56px; height: 28px; display: flex; align-items: center; cursor: pointer; }
+.bar::before { content: ''; position: absolute; width: 56px; height: 3px; background: rgb(255 255 255 / 0.35); }
+.bar { position: relative; }
+.bar span { position: relative; display: block; width: 100%; height: 3px; background: #fff; transform: scaleX(0); transform-origin: left; }
+.bar[aria-pressed='true'] span { transform: scaleX(1); }
+.stage[data-playing='true'] .bar[aria-pressed='true'] span { animation: fill 5.5s linear both; }
+@keyframes fill { from { transform: scaleX(0); } }
+.pause { width: 40px; height: 40px; margin-left: 8px; font-size: 13px; cursor: pointer; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7); }
+@media (prefers-reduced-motion: reduce) { .shot { transition: none; } }
