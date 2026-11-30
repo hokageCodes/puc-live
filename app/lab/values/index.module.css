@@ -1,9 +1,0 @@
-.section { padding: clamp(80px, 14vh, 170px) clamp(20px, 6vw, 112px); color: #01553d; }
-.title { margin-bottom: 40px; font-size: 15px; letter-spacing: 0.24em; }
-.list button { text-align: left; font-size: clamp(28px, 6.4vw, 112px); line-height: 1.14; opacity: 0.24; cursor: pointer; transition: opacity 0.4s, translate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.list [data-on='true'] button { opacity: 1; translate: 1.5vw 0; }
-.body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s cubic-bezier(0.7, 0, 0.2, 1); }
-.body p { overflow: hidden; max-width: 46ch; margin-left: 1.5vw; font-size: clamp(17px, 1.8vw, 26px); line-height: 1.55; color: #1f2937; opacity: 0; transition: opacity 0.4s; }
-[data-on='true'] .body { grid-template-rows: 1fr; }
-[data-on='true'] .body p { opacity: 1; padding: 12px 0 28px; }
-@media (prefers-reduced-motion: reduce) { .list button, .body, .body p { transition: none; } }

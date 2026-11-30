@@ -1,21 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Scenes from './Scenes';
-import Index from './Index';
-import Wheel from './Wheel';
-import Layers from './Layers';
+import Drawn from './Drawn';
+import Orbit from './Orbit';
+import Columns from './Columns';
+import Interlock from './Interlock';
 import Crossing from './Crossing';
 import s from './lab.module.css';
 
 const CONCEPTS = [
-  { name: 'Scenes', Component: Scenes },
-  { name: 'Index', Component: Index },
-  { name: 'Wheel', Component: Wheel },
-  { name: 'Layers', Component: Layers },
+  { name: 'Drawn', Component: Drawn },
+  { name: 'Orbit', Component: Orbit },
+  { name: 'Columns', Component: Columns },
+  { name: 'Interlock', Component: Interlock },
   { name: 'Crossing', Component: Crossing },
 ];
-const PICK_KEY = 'puc-values-pick';
+const PICK_KEY = 'puc-values-pick-round2';
 
 export default function ValuesLab() {
   const [index, setIndex] = useState(0);
