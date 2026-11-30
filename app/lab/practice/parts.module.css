@@ -1,6 +1,0 @@
-.head { padding: 0 clamp(20px, 5vw, 80px) 40px; text-align: center; color: #01553d; }
-.head h2 { font-size: clamp(32px, 5vw, 72px); line-height: 1.05; }
-.head p { margin: 14px auto 0; max-width: 56ch; font-size: 17px; color: #4b5563; }
-.all { padding-top: 40px; text-align: center; }
-.all a { display: inline-flex; gap: 12px; padding: 15px 28px; background: #01553d; color: #fff; font-size: 17px; }
-.all a:hover { background: #014634; }

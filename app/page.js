@@ -5,8 +5,8 @@ import { Suspense } from "react";
 import HeroSection from "../components/sections/HeroSection";
 import AboutSection from "../components/sections/AboutSection";
 import ValuesSection from "../components/sections/ValueSection";
+import PracticeAreasSection from "../components/sections/OurPracticeAreas";
 
-const PracticeAreasSection = dynamic(() => import("../components/sections/OurPracticeAreas"), { ssr: false });
 const TeamSection = dynamic(() => import("../components/sections/TeamSection"), { ssr: false });
 
 export default function Home() {
@@ -18,9 +18,7 @@ export default function Home() {
 
       <ValuesSection />
 
-      <Suspense fallback={<div className="text-center py-20 text-gray-500">Loading Practice Areas...</div>}>
-        <PracticeAreasSection />
-      </Suspense>
+      <PracticeAreasSection />
 
       <Suspense fallback={<div className="text-center py-20 text-gray-500">Loading Team...</div>}>
         <TeamSection />
