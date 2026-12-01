@@ -1,21 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Atlas from './Atlas';
-import Pins from './Pins';
-import Postcards from './Postcards';
-import FlyTo from './FlyTo';
-import Relief from './Relief';
+import Notch from './Notch';
+import Panels from './Panels';
+import Cinema from './Cinema';
+import Flip from './Flip';
+import Stack from './Stack';
 import s from './lab.module.css';
 
 const CONCEPTS = [
-  { name: 'Atlas', Component: Atlas },
-  { name: 'Pins', Component: Pins },
-  { name: 'Postcards', Component: Postcards },
-  { name: 'Fly To', Component: FlyTo },
-  { name: 'Relief', Component: Relief },
+  { name: 'Notch', Component: Notch },
+  { name: 'Panels', Component: Panels },
+  { name: 'Cinema', Component: Cinema },
+  { name: 'Flip', Component: Flip },
+  { name: 'Stack', Component: Stack },
 ];
-const PICK_KEY = 'puc-firm-locations-pick';
+const PICK_KEY = 'puc-firm-locations-pick2';
 
 export default function FirmLocationsLab() {
   const [index, setIndex] = useState(0);

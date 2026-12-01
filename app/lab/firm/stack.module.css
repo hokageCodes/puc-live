@@ -1,0 +1,15 @@
+/* Large cards that pile up on one another as you scroll. */
+.stack { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.stack li { position: sticky; top: calc(93px + var(--i) * 20px); display: flex; flex-direction: column; margin-bottom: 14vh; overflow: hidden; border-radius: 22px; background: #fff; box-shadow: 0 -4px 20px -6px rgb(0 0 0 / 0.16), 0 8px 0 -2px #cfddd8, 0 40px 56px -26px rgb(0 0 0 / 0.45); }
+.stack li:last-child { margin-bottom: 0; }
+.photo { position: relative; height: 230px; }
+.photo img { object-fit: cover; }
+.text { padding: 28px 26px 34px; }
+@media (min-width: 900px) {
+  .stack li { flex-direction: row; min-height: 440px; }
+  .photo { flex: 0 0 60%; height: auto; }
+  .text { display: flex; flex-direction: column; justify-content: center; padding: 44px; }
+  .stack li:nth-child(2) { flex-direction: row-reverse; background: #01553d; color: #fff; }
+}
+:global(body):has(.stack) { overflow-x: clip; overflow-y: visible; }
+@media (max-height: 640px) { .stack li { position: static; margin-bottom: 28px; } }
