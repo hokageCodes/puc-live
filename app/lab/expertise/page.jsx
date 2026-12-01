@@ -1,21 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Widen from './Widen';
-import Depth from './Depth';
+import Stamp from './Stamp';
+import Flap from './Flap';
 import Volumes from './Volumes';
-import Diagonal from './Diagonal';
-import Bands from './Bands';
+import Lens from './Lens';
+import Tunnel from './Tunnel';
 import s from './lab.module.css';
 
 const CONCEPTS = [
-  { name: 'Widen', Component: Widen },
-  { name: 'Depth', Component: Depth },
+  { name: 'Stamp', Component: Stamp },
+  { name: 'Flap', Component: Flap },
   { name: 'Volumes', Component: Volumes },
-  { name: 'Diagonal', Component: Diagonal },
-  { name: 'Bands', Component: Bands },
+  { name: 'Lens', Component: Lens },
+  { name: 'Tunnel', Component: Tunnel },
 ];
-const PICK_KEY = 'puc-expertise-hero-pick2';
+const PICK_KEY = 'puc-expertise-hero-pick3';
 
 export default function ExpertiseHeroLab() {
   const [index, setIndex] = useState(0);

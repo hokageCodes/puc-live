@@ -1,7 +1,0 @@
-/* The title above a window onto the building, which opens to the full width as you scroll. */
-.section { padding-top: 124px; text-align: center; color: #01553d; }
-.section h1 { padding: 0 16px 36px; font-weight: 400; font-size: clamp(44px, 9vw, 150px); line-height: 1; }
-.window { position: relative; height: 62svh; min-height: 340px; overflow: hidden; }
-.window img { object-fit: cover; object-position: 50% 30%; }
-.window[data-live] { clip-path: inset(0 calc((1 - var(--p, 0)) * 24%) 0 round calc((1 - var(--p, 0)) * 30px)); }
-.window[data-live] img { scale: calc(1.2 - var(--p, 0) * 0.2); }

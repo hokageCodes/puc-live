@@ -1,0 +1,12 @@
+/* Without motion: one calm screen with a few photographs resting around the title. */
+.stage { color: #fff; background: #01553d; }
+.pin { position: relative; display: grid; place-items: center; height: calc(100svh - 0px); min-height: 520px; padding-top: 97px; overflow: hidden; }
+.world { position: absolute; inset: 0; perspective: 1000px; perspective-origin: 50% 50%; }
+.world span { position: absolute; left: 50%; top: 50%; width: var(--w); aspect-ratio: 4 / 3; margin: calc(var(--w) * -0.375) 0 0 calc(var(--w) * -0.5); overflow: hidden; border-radius: 14px; box-shadow: 0 40px 60px -30px rgb(0 0 0 / 0.6); --z: var(--z0); transform: translate3d(var(--x), var(--y), calc(var(--z) * 1px)); opacity: calc((930 - var(--z)) / 250); }
+.world img { object-fit: cover; }
+.pin h1 { position: relative; z-index: 2; padding: 0 16px; text-align: center; font-weight: 400; font-size: min(12vw, 22svh); line-height: 1; text-shadow: 0 4px 34px rgb(0 0 0 / 0.6); }
+/* Live: you travel forward; each photograph rushes past and is gone, leaving the title. */
+.stage[data-live] { height: 280vh; }
+.stage[data-live] .pin { position: sticky; top: 73px; height: calc(100svh - 73px); padding-top: 0; }
+.stage[data-live] .world span { --z: calc(var(--z0) + var(--p, 0) * 3900); }
+@media (max-width: 700px) { .world span { --w: 58vw !important; } }

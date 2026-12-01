@@ -1,0 +1,9 @@
+/* A mechanical split-flap board that spells the title; pass over a tile to flip it again. */
+.section { display: grid; place-items: center; min-height: 86svh; padding: 112px 12px 72px; overflow: hidden; }
+.board { display: grid; justify-items: center; gap: 0.2em; font-weight: 400; font-size: min(12.4vw, 15svh); }
+.row { display: flex; gap: 0.08em; }
+.tile { position: relative; display: grid; place-items: center; width: 0.74em; height: 1.12em; border-radius: 0.1em; background: #01553d; color: #fff; font-size: 1em; line-height: 1; box-shadow: 0 0.04em 0 #013d2d, 0 0.12em 0 #012f22, 0 0.5em 0.5em -0.3em rgb(0 0 0 / 0.5); overflow: hidden; }
+.tile::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 0.02em; background: rgb(0 0 0 / 0.55); box-shadow: 0 0.01em 0 rgb(255 255 255 / 0.18); z-index: 1; }
+.tile b { font-weight: 400; transform-origin: 50% 0; animation: flip 0.085s ease-out both; }
+@keyframes flip { from { transform: rotateX(80deg) scaleY(0.4); filter: brightness(0.6); } }
+@media (prefers-reduced-motion: reduce) { .tile b { animation: none; } }
