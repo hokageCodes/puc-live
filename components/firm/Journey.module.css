@@ -1,0 +1,25 @@
+.section { padding: clamp(72px, 12vh, 140px) clamp(20px, 5vw, 80px); color: #01553d; }
+.section h2 { font-size: clamp(34px, 5vw, 72px); font-weight: 400; margin-bottom: 40px; }
+.counter { display: none; }
+.layout ol { display: grid; gap: 36px; }
+/* A thick card: stacked edges beneath it and a long shadow. */
+.card { padding: 30px 26px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1px rgb(1 85 61 / 0.1), 0 6px 0 #cfddd8, 0 12px 0 #b3c8c0, 0 38px 50px -22px rgb(0 0 0 / 0.42); }
+.card h3 { font-size: 56px; font-weight: 400; line-height: 1; margin-bottom: 14px; text-shadow: 1px 1px 0 #7fa497, 2px 2px 0 #7fa497, 3px 3px 0 #7fa497; }
+.card p { font-size: 18px; line-height: 1.65; color: #1f2937; }
+@media (min-width: 900px) {
+  .layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5vw; }
+  .counter { display: block; position: sticky; top: calc(50vh - 9vw); align-self: start; height: 18vw; overflow: hidden; font-size: 16.5vw; line-height: 1; }
+  .counter div { translate: 0 calc(var(--a) * -18vw); transition: translate 0.8s cubic-bezier(0.7, 0, 0.2, 1); }
+  /* Extruded lettering, so the year stands out from the page. */
+  .counter span { display: block; height: 18vw; padding-top: 0.04em; font-variant-numeric: tabular-nums; text-shadow: 1px 1px 0 #013d2d, 2px 2px 0 #013d2d, 3px 3px 0 #013d2d, 4px 4px 0 #013d2d, 5px 5px 0 #012f22, 6px 6px 0 #012f22, 7px 7px 0 #012f22, 8px 8px 0 #012f22, 9px 9px 0 #012f22, 10px 10px 0 #012f22, 16px 22px 26px rgb(0 0 0 / 0.3); }
+  .layout ol { gap: 0; perspective: 1600px; }
+  .layout li { display: flex; align-items: center; min-height: 62vh; }
+  .card { width: 100%; padding: 52px 46px; transform-origin: left center; transform: rotateY(-16deg) scale(0.92); transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.4s, color 0.4s, box-shadow 0.6s; }
+  .card h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .card p { font-size: clamp(21px, 1.9vw, 28px); line-height: 1.55; transition: color 0.4s; }
+  /* The card being read swings forward, turns green and lifts. */
+  .layout li[data-on='true'] .card { transform: translate(-14px, -10px); background: #01553d; box-shadow: 0 8px 0 #013d2d, 0 16px 0 #012f22, 0 60px 70px -28px rgb(0 0 0 / 0.55); }
+  .layout li[data-on='true'] p { color: #fff; }
+}
+:global(body):has(.section) { overflow-x: clip; overflow-y: visible; }
+@media (prefers-reduced-motion: reduce) { .counter div, .card, .card p { transition: none; } }
