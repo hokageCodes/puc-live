@@ -1,0 +1,19 @@
+.section { padding: clamp(72px, 12vh, 140px) clamp(20px, 5vw, 80px); color: #01553d; }
+.section h2 { font-size: clamp(34px, 5vw, 72px); font-weight: 400; text-align: center; margin-bottom: 32px; }
+.layout { display: flex; flex-direction: column; gap: 24px; max-width: 1200px; margin: 0 auto; }
+.layout svg { width: 100%; max-height: 460px; border-radius: 24px; background: rgb(1 85 61 / 0.05); }
+.layout line { stroke: #01553d; stroke-width: 2; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.9s ease, opacity 0.3s; }
+.layout line[data-on='true'] { stroke-dashoffset: 0; opacity: 1; }
+.layout g { opacity: 0; transition: opacity 0.5s; fill: #01553d; }
+.layout g[data-on='true'] { opacity: 1; }
+.halo { fill: none; stroke: #01553d; opacity: 0; }
+.layout g[data-lit='true'] .halo { opacity: 0.5; }
+.layout text { font-size: 19px; }
+.layout li { margin-bottom: 8px; border-radius: 14px; transition: background 0.3s; }
+.layout li[data-on='true'] { background: #01553d; color: #fff; }
+.layout button { width: 100%; padding: 16px 22px; text-align: left; font-size: 30px; cursor: pointer; }
+.layout p { padding: 0 22px 20px; font-size: 17px; line-height: 1.6; }
+/* Collapsed entries stay in the page for search engines, just hidden from view. */
+.layout li[data-on='false'] p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
+@media (min-width: 900px) { .layout { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 4vw; } .layout svg { max-height: 540px; } }
+@media (prefers-reduced-motion: reduce) { .layout line, .layout g, .layout li { transition: none; } }

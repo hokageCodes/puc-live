@@ -1,0 +1,18 @@
+.section { padding: clamp(72px, 12vh, 140px) clamp(20px, 5vw, 80px); color: #01553d; }
+.section h2 { font-size: clamp(34px, 5vw, 72px); font-weight: 400; margin-bottom: 40px; }
+.counter { display: none; }
+.layout li { padding: 28px 0; }
+.layout h3 { font-size: 56px; font-weight: 400; line-height: 1; }
+.layout p { margin-top: 12px; max-width: 40ch; font-size: 18px; line-height: 1.65; color: #1f2937; }
+@media (min-width: 900px) {
+  .layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5vw; }
+  .counter { display: block; position: sticky; top: calc(50vh - 8.5vw); align-self: start; height: 17vw; overflow: hidden; font-size: 17vw; line-height: 1; }
+  .counter div { translate: 0 calc(var(--a) * -17vw); transition: translate 0.8s cubic-bezier(0.7, 0, 0.2, 1); }
+  .counter span { display: block; height: 17vw; font-variant-numeric: tabular-nums; }
+  .layout li { display: flex; flex-direction: column; justify-content: center; min-height: 60vh; padding: 0; transition: opacity 0.4s; }
+  .layout li[data-on='false'] { opacity: 0.62; }
+  .layout h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .layout p { font-size: clamp(22px, 2vw, 30px); line-height: 1.55; }
+}
+:global(body):has(.section) { overflow-x: clip; overflow-y: visible; }
+@media (prefers-reduced-motion: reduce) { .counter div, .layout li { transition: none; } }

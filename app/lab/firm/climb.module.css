@@ -1,0 +1,15 @@
+.section { padding: clamp(72px, 12vh, 140px) clamp(16px, 3vw, 48px); color: #01553d; }
+.section h2 { font-size: clamp(34px, 5vw, 72px); font-weight: 400; margin-bottom: 40px; }
+.section ol { display: flex; flex-direction: column; gap: 14px; }
+.section li { padding: 28px 24px; border-radius: 18px; color: #fff; background: #01553d; box-shadow: 0 30px 40px -26px rgb(0 0 0 / 0.5); }
+.section li:nth-child(1) { background: #e3ece8; color: #01553d; }
+.section li:nth-child(2) { background: #b9cfc6; color: #013d2d; }
+.section li:nth-child(3) { background: #2d7360; }
+.section li h3 { font-size: clamp(44px, 5vw, 76px); font-weight: 400; line-height: 1; }
+.section li p { margin-top: 16px; font-size: 17px; line-height: 1.6; }
+/* Wide screens: each year stands taller than the last, growing as you arrive. */
+@media (min-width: 900px) {
+  .section ol { flex-direction: row; align-items: flex-end; gap: 12px; }
+  .section li { flex: 1 1 0; min-width: 0; min-height: calc(320px + var(--i) * 70px); transform-origin: bottom; }
+  .section[data-live] li { --up: clamp(0, var(--p, 0) * 2 - var(--i) * 0.28, 1); transform: translateY(calc((1 - var(--up)) * 160px)); opacity: var(--up); }
+}
