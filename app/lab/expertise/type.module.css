@@ -1,7 +1,0 @@
-/* The title alone, set as solid standing letters that rise into line. */
-.section { display: grid; place-items: center; min-height: 78svh; padding: 112px 16px 56px; overflow: hidden; color: #01553d; }
-.section h1 { font-weight: 400; font-size: min(17vw, 27svh); line-height: 0.98; letter-spacing: -0.01em; text-align: center; }
-.section h1 span { display: block; overflow: hidden; padding: 0.04em 0.06em 0.12em; }
-.section h1 b { display: inline-block; font-weight: 400; text-shadow: 0.008em 0.008em 0 #013d2d, 0.016em 0.016em 0 #013d2d, 0.024em 0.024em 0 #013d2d, 0.032em 0.032em 0 #013d2d, 0.040em 0.040em 0 #012f22, 0.048em 0.048em 0 #012f22, 0.056em 0.056em 0 #012f22, 0.064em 0.064em 0 #012f22, 0.07em 0.1em 0.12em rgb(0 0 0 / 0.26); animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 55ms) both; }
-@keyframes rise { from { translate: 0 110%; } }
-@media (prefers-reduced-motion: reduce) { .section h1 b { animation: none; } }

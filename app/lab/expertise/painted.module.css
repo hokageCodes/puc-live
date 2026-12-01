@@ -1,9 +1,0 @@
-/* The firm's law library shows through the letters, drifting slowly. */
-.section { display: grid; place-items: center; min-height: 78svh; padding: 112px 16px 56px; text-align: center; }
-.section h1 { font-weight: 400; font-size: min(19vw, 30svh); line-height: 1; color: #01553d; }
-@supports (background-clip: text) {
-  .section h1 { color: transparent; background: #6b1f14 url('/_next/image?url=%2Fassets%2Fimg%2Ffirm.webp&w=1920&q=75') center / cover; background-clip: text; -webkit-text-stroke: 0.012em #3a0e08; animation: drift 16s ease-in-out infinite alternate; }
-}
-@keyframes drift { from { background-position: 50% 30%; } to { background-position: 50% 85%; } }
-@media (prefers-reduced-motion: reduce) { .section h1 { animation: none; } }
-@media (forced-colors: active) { .section h1 { color: CanvasText; background: none; } }

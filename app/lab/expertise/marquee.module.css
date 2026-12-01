@@ -1,8 +1,0 @@
-.section { display: flex; flex-direction: column; justify-content: flex-end; min-height: 84svh; padding-top: 112px; overflow: hidden; color: #01553d; }
-.name { padding: 0 clamp(16px, 4vw, 64px) 28px; font-weight: 400; font-size: clamp(40px, 6.5vw, 100px); line-height: 1.05; }
-.band { position: relative; height: 46svh; min-height: 280px; overflow: hidden; display: flex; align-items: center; }
-.band img { object-fit: cover; object-position: 50% 30%; }
-.band::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.5); }
-.track { position: relative; z-index: 1; display: flex; flex: none; width: max-content; color: #fff; font-size: clamp(64px, 13vw, 210px); line-height: 1; white-space: nowrap; animation: slide 38s linear infinite; }
-@keyframes slide { to { translate: -50% 0; } }
-@media (prefers-reduced-motion: reduce) { .track { animation: none; } }

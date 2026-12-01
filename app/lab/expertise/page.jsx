@@ -1,21 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Type from './Type';
-import Painted from './Painted';
+import Widen from './Widen';
+import Depth from './Depth';
 import Volumes from './Volumes';
-import Floating from './Floating';
-import Marquee from './Marquee';
+import Diagonal from './Diagonal';
+import Bands from './Bands';
 import s from './lab.module.css';
 
 const CONCEPTS = [
-  { name: 'Type', Component: Type },
-  { name: 'Painted', Component: Painted },
+  { name: 'Widen', Component: Widen },
+  { name: 'Depth', Component: Depth },
   { name: 'Volumes', Component: Volumes },
-  { name: 'Floating', Component: Floating },
-  { name: 'Marquee', Component: Marquee },
+  { name: 'Diagonal', Component: Diagonal },
+  { name: 'Bands', Component: Bands },
 ];
-const PICK_KEY = 'puc-expertise-hero-pick';
+const PICK_KEY = 'puc-expertise-hero-pick2';
 
 export default function ExpertiseHeroLab() {
   const [index, setIndex] = useState(0);

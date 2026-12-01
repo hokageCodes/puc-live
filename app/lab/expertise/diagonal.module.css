@@ -1,0 +1,14 @@
+/* The screen is cut on a slant: white and the title on one side, the building on the other. */
+.section { position: relative; display: flex; flex-direction: column; min-height: 86svh; overflow: hidden; color: #01553d; }
+.section h1 { position: relative; z-index: 1; padding: 128px clamp(20px, 5vw, 80px) 24px; font-weight: 400; font-size: clamp(44px, 8vw, 128px); line-height: 1; }
+.photo { position: relative; flex: 1; min-height: 340px; filter: drop-shadow(-18px 0 26px rgb(0 0 0 / 0.28)); }
+.photo div { position: absolute; inset: 0; clip-path: polygon(0 14%, 100% 0, 100% 100%, 0 100%); }
+.photo img { object-fit: cover; object-position: 50% 30%; animation: settle 2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes settle { from { scale: 1.14; } }
+@media (min-width: 900px) {
+  .section { flex-direction: row; align-items: center; }
+  .section h1 { flex: 0 0 46%; padding: 112px 0 0 clamp(24px, 5vw, 80px); }
+  .photo { position: absolute; right: 0; top: 0; bottom: 0; width: 66%; flex: none; }
+  .photo div { clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .photo img { animation: none; } }
