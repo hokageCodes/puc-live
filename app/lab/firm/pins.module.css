@@ -1,0 +1,13 @@
+.layout { display: grid; gap: 32px; max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+.board { padding: 24px 18px; border-radius: 24px; background: #01553d; box-shadow: 0 40px 56px -28px rgb(0 0 0 / 0.55); }
+.map { --ink: #fff; --land: rgb(255 255 255 / 0.06); }
+.pin { position: absolute; width: 0; height: 0; cursor: pointer; }
+.pin i { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgb(255 255 255 / 0.3); transition: box-shadow 0.35s, scale 0.35s; }
+.pin span { position: absolute; left: 22px; top: -17px; padding: 6px 12px; border-radius: 9px; background: #fff; color: #01553d; font-size: 17px; white-space: nowrap; transition: translate 0.35s; }
+.pin[aria-pressed='true'] i { scale: 1.2; box-shadow: 0 0 0 12px rgb(255 255 255 / 0.28); }
+.pin[aria-pressed='true'] span { translate: 6px -6px; }
+.cards { display: grid; }
+.cards > div { grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden; translate: 30px 0; transition: opacity 0.4s, translate 0.45s, visibility 0.45s; }
+.cards > div[data-on='true'] { opacity: 1; visibility: visible; translate: 0 0; }
+@media (min-width: 900px) { .layout { grid-template-columns: 1.5fr 1fr; align-items: center; gap: 48px; } }
+@media (prefers-reduced-motion: reduce) { .cards > div, .pin i, .pin span { transition: none; } }

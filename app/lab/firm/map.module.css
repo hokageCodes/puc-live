@@ -1,0 +1,11 @@
+/* aspect matches the viewBox, so percentage positions land on the right places */
+.map { position: relative; aspect-ratio: 921 / 753; color: #01553d; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
+.land { fill: var(--land, rgb(1 85 61 / 0.06)); }
+.hatch { stroke: var(--ink, currentColor); stroke-width: 1; opacity: 0.13; }
+.line, .second { stroke: var(--ink, currentColor); stroke-linecap: round; stroke-linejoin: round; }
+.line { stroke-width: 3.2; }
+.second { stroke-width: 1.4; opacity: 0.6; }
+.river { stroke: var(--ink, currentColor); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0.55; }
+.map[data-armed] .line, .map[data-armed] .second { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s ease; }
+.map[data-drawn] .line, .map[data-drawn] .second { stroke-dashoffset: 0; }

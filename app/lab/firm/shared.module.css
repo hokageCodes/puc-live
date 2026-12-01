@@ -1,0 +1,4 @@
+.section { padding: clamp(72px, 12vh, 140px) 0; overflow-x: clip; color: #01553d; }
+.card { padding: 12px 14px 18px; border-radius: 18px; background: #fff; color: #01553d; box-shadow: 0 6px 0 #cfddd8, 0 36px 50px -22px rgb(0 0 0 / 0.42); }
+.dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #01553d; box-shadow: 0 0 0 5px #fff, 0 0 0 7px #01553d; }
+.label { position: absolute; left: 20px; top: -6px; padding: 4px 10px; border-radius: 8px; background: #fff; color: #01553d; font-size: 15px; white-space: nowrap; box-shadow: 0 8px 14px -8px rgb(0 0 0 / 0.4); }

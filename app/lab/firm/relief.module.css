@@ -1,0 +1,11 @@
+.scene { max-width: 900px; margin: 0 auto; padding: 0 28px; perspective: 1400px; }
+.slab { position: relative; transform: rotateX(44deg); transform-style: preserve-3d; }
+.under { position: absolute; inset: 0; transform: translateZ(calc(var(--z) * -9px)); }
+.under > div { --land: #9dbcb0; --ink: #6c9586; }
+.top { --land: #e6efec; transform-style: preserve-3d; }
+.pin { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.pin::before { content: ''; position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: #01553d; }
+.pin b { position: absolute; left: 0; bottom: 34px; translate: -50% 0; transform: rotateX(-44deg); transform-origin: 50% 100%; padding: 8px 16px; border-radius: 10px; background: #01553d; color: #fff; font-size: clamp(14px, 1.8vw, 24px); font-weight: 400; white-space: nowrap; box-shadow: 0 20px 26px -10px rgb(0 0 0 / 0.5); }
+.pin b::after { content: ''; position: absolute; left: 50%; top: 100%; width: 3px; height: 34px; margin-left: -1.5px; background: #01553d; }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 24px; max-width: 1140px; margin: 0 auto; padding: 24px 20px 0; }
+.cards li { width: min(100%, 340px); }
