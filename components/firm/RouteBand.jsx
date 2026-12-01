@@ -1,8 +1,7 @@
 'use client';
 
-import { useRef } from 'react';
-import { useProgress } from './useProgress';
-import s from './routeband.module.css';
+import { useEffect, useRef } from 'react';
+import s from './RouteBand.module.css';
 
 // Placed by real longitude and latitude, as percentages of the map.
 const CITIES = [
@@ -20,7 +19,38 @@ const LEGS = [
 
 export default function RouteBand() {
   const ref = useRef(null);
-  useProgress(ref, { mode: 'enter' });
+
+  // Writes how far the band has risen into view as --p. data-live is only set when
+  // motion is welcome, so otherwise the whole route is simply shown.
+  useEffect(() => {
+    const el = ref.current;
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    let frame = 0;
+    const write = () => {
+      frame = 0;
+      if (!motion.matches) return;
+      const vh = window.innerHeight;
+      const p = (vh - el.getBoundingClientRect().top) / (vh * 0.7);
+      el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
+    };
+    const queue = () => {
+      frame ||= requestAnimationFrame(write);
+    };
+    const toggle = () => {
+      el.toggleAttribute('data-live', motion.matches);
+      write();
+    };
+    toggle();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    motion.addEventListener('change', toggle);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+      motion.removeEventListener('change', toggle);
+    };
+  }, []);
   return (
     <div ref={ref} className={s.band} role="img" aria-label="Map joining Kaduna, Lagos, Abuja and Uyo">
       <div className={s.dots} />
