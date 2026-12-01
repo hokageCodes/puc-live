@@ -2,20 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Years from './Years';
-import Route from './Route';
-import Dial from './Dial';
 import Climb from './Climb';
-import Notch from './Notch';
 import s from './lab.module.css';
 
 const CONCEPTS = [
   { name: 'Years', Component: Years },
-  { name: 'Route', Component: Route },
-  { name: 'Dial', Component: Dial },
   { name: 'Climb', Component: Climb },
-  { name: 'Notch', Component: Notch },
 ];
-const PICK_KEY = 'puc-firm-journey-pick';
+const PICK_KEY = 'puc-firm-journey-pick2';
 
 export default function FirmJourneyLab() {
   const [index, setIndex] = useState(0);

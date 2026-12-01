@@ -1,0 +1,19 @@
+/* A tilted map in the firm's green; layers move at different speeds as you scroll. */
+.band { position: relative; height: 86svh; min-height: 460px; overflow: hidden; background: radial-gradient(120% 90% at 50% 10%, #0b6a4e, #01402e 70%); color: #fff; perspective: 1200px; }
+.dots { position: absolute; inset: -20% 0; background: radial-gradient(rgb(255 255 255 / 0.22) 1.5px, transparent 2px) 0 0 / 34px 34px; }
+.plane { position: absolute; left: 10%; right: 10%; top: 16%; bottom: 10%; transform: rotateX(46deg); transform-style: preserve-3d; }
+.plane svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plane line { stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+/* Each pin stands upright out of the tilted map. */
+.pin { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.pin::before { content: ''; position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: rgb(255 255 255 / 0.18); }
+.pin b { position: absolute; bottom: 0; left: 0; translate: -50% 0; transform-origin: 50% 100%; transform: rotateX(-46deg); display: block; margin-bottom: 0; padding: 10px 18px; border-radius: 12px; background: #fff; color: #01553d; font-size: clamp(16px, 2.2vw, 30px); font-weight: 400; white-space: nowrap; box-shadow: 0 22px 30px -12px rgb(0 0 0 / 0.55); }
+.pin b::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 28px; background: #fff; }
+.pin b { bottom: 28px; }
+/* Scrolling draws the route and raises each city in turn. */
+.band[data-live] .dots { translate: 0 calc((var(--p, 0) - 0.5) * 90px); }
+.band[data-live] .plane { translate: 0 calc((0.5 - var(--p, 0)) * 80px); }
+.band[data-live] .plane line { clip-path: none; opacity: clamp(0, (var(--p, 0) - var(--at)) * 5, 1); stroke-dasharray: 14 10; stroke-dashoffset: calc((1 - var(--p, 0)) * 160px); }
+.band[data-live] .pin { opacity: clamp(0, (var(--p, 0) - var(--at)) * 6 + 0.001, 1); }
+.band[data-live] .pin b { translate: -50% calc((1 - clamp(0, (var(--p, 0) - var(--at)) * 4, 1)) * -50px); }
+@media (max-width: 700px) { .plane { left: 14%; right: 14%; } .pin::before { left: -16px; top: -16px; width: 32px; height: 32px; } }
