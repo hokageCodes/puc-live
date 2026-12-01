@@ -1,12 +1,14 @@
 import Image from 'next/image';
-import { LIBRARY, TITLE } from './content';
-import s from './volumes.module.css';
+import s from './ExpertiseHero.module.css';
+
+const LIBRARY = '/assets/img/firm.webp';
+const TITLE = 'OUR EXPERTISE';
 
 const N = 7;
 
-export default function Volumes() {
+export default function ExpertiseHero() {
   return (
-    <section className={s.section}>
+    <div className={s.section}>
       {/* The library, cut into columns like the spines of a shelf, rising into place. */}
       <div className={s.shelf} aria-hidden="true">
         {Array.from({ length: N }, (_, i) => (
@@ -16,6 +18,6 @@ export default function Volumes() {
         ))}
       </div>
       <h1 className={s.title}>{TITLE}</h1>
-    </section>
+    </div>
   );
 }
