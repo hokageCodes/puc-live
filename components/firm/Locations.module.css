@@ -1,0 +1,21 @@
+.section { padding-top: clamp(72px, 12vh, 140px); color: #01553d; }
+.section h2 { padding: 0 20px 36px; text-align: center; font-size: clamp(34px, 5vw, 72px); font-weight: 400; }
+
+/* Each city is a window onto a photograph that scrolls far more slowly than the page. */
+.band { position: relative; display: flex; align-items: flex-end; height: 84svh; min-height: 480px; overflow: hidden; padding: clamp(14px, 4vw, 64px); }
+.band[data-right='true'] { justify-content: flex-end; }
+.photo { position: absolute; inset: 0; }
+.photo img { object-fit: cover; }
+.band::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.28); }
+.city { position: absolute; z-index: 1; left: 0; right: 0; top: 14%; text-align: center; color: #fff; font-size: 19vw; line-height: 1; text-shadow: 0 6px 34px rgb(0 0 0 / 0.6); }
+
+.card { position: relative; z-index: 2; width: 100%; max-width: 420px; padding: 26px; border-radius: 18px; background: #fff; box-shadow: 0 7px 0 #cfddd8, 0 40px 56px -22px rgb(0 0 0 / 0.65); }
+.card h3 { font-size: 24px; font-weight: 400; line-height: 1.2; }
+.card address { margin-top: 8px; font-style: normal; font-size: 15px; line-height: 1.55; color: #374151; }
+.card p { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 16px; }
+
+/* The photo is taller than its window by 38% top and bottom, which is exactly the
+   distance it travels, so an edge can never show. Name and card move at other speeds. */
+.band[data-live] .photo { inset: -38% 0; translate: 0 calc((var(--p, 0.5) - 0.5) * 43%); will-change: translate; }
+.band[data-live] .city { translate: 0 calc((0.5 - var(--p, 0.5)) * 300px); }
+.band[data-live] .card { translate: 0 calc((0.5 - var(--p, 0.5)) * 110px); }
