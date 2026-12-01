@@ -9,3 +9,4 @@
   .wall { width: min(32vw, 440px); }
 }
 @media (prefers-reduced-motion: reduce) { .frame { transform: none; transition: none; } }
+.canvas img { object-fit: cover; }

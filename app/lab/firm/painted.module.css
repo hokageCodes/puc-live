@@ -1,9 +1,0 @@
-/* The painting shows through the letters. Served resized by the image optimiser. */
-.section { padding: clamp(64px, 11vh, 140px) clamp(16px, 4vw, 64px); text-align: center; }
-.section h2 { margin: 0 auto; max-width: 14ch; font-size: clamp(48px, min(9.4vw, 15vh), 160px); font-weight: 400; line-height: 1.06; text-transform: uppercase; color: #01553d; }
-@supports (background-clip: text) {
-  .section h2 { color: transparent; background: #01553d url('/_next/image?url=%2Fassets%2Fimg%2FContact3.webp&w=1920&q=75') center / cover; background-clip: text; animation: drift 14s ease-in-out infinite alternate; }
-}
-@keyframes drift { from { background-position: 50% 15%; } to { background-position: 50% 75%; } }
-@media (prefers-reduced-motion: reduce) { .section h2 { animation: none; } }
-@media (forced-colors: active) { .section h2 { color: CanvasText; background: none; } }
