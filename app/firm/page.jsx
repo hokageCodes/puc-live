@@ -5,7 +5,6 @@ import FirmHero from '../../components/firm/FirmHero';
 import VisionMission from '../../components/firm/VisionMission';
 import Tagline from '../../components/firm/Tagline';
 import Journey from '../../components/firm/Journey';
-import RouteBand from '../../components/firm/RouteBand';
 import Locations from '../../components/firm/Locations';
 
 const AboutUsIntro = () => {
@@ -15,7 +14,6 @@ const AboutUsIntro = () => {
       <VisionMission />
       <Tagline />
       <Journey />
-      <RouteBand />
 
       {/* Locations Section */}
       <Locations />
