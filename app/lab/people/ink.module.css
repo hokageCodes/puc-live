@@ -1,0 +1,10 @@
+/* The title is drawn as an outline, stroke by stroke, then filled in. */
+.section { display: grid; place-content: center; justify-items: center; gap: 28px; min-height: 86svh; padding: 112px clamp(16px, 4vw, 64px) 64px; color: #01553d; }
+.section svg { width: min(100%, 1200px); height: auto; overflow: visible; }
+.section text { font-family: Optima, Arial, sans-serif; font-size: 200px; fill: #01553d; stroke: #01553d; stroke-width: 2.2; stroke-linejoin: round; stroke-dasharray: 2400; stroke-dashoffset: 0; animation: draw 3.2s cubic-bezier(.5,0,.3,1) both, fill 1s ease 2.6s both; }
+@keyframes draw { from { stroke-dashoffset: 2400; } }
+@keyframes fill { from { fill-opacity: 0; } }
+.section p { max-width: 60ch; text-align: center; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.6; color: #1f2937; animation: fade 1s ease 2.8s both; }
+@keyframes fade { from { opacity: 0; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { .section text, .section p { animation: none; } }

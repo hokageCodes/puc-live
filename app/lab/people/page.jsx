@@ -1,21 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Gather from './Gather';
-import Hands from './Hands';
-import Plaque from './Plaque';
-import Echo from './Echo';
-import Statement from './Statement';
+import Ink from './Ink';
+import Boardroom from './Boardroom';
+import Crowd from './Crowd';
+import Orbit from './Orbit';
+import Letter from './Letter';
 import s from './lab.module.css';
 
 const CONCEPTS = [
-  { name: 'Gather', Component: Gather },
-  { name: 'Hands', Component: Hands },
-  { name: 'Plaque', Component: Plaque },
-  { name: 'Echo', Component: Echo },
-  { name: 'Statement', Component: Statement },
+  { name: 'Ink', Component: Ink },
+  { name: 'Boardroom', Component: Boardroom },
+  { name: 'Crowd', Component: Crowd },
+  { name: 'Orbit', Component: Orbit },
+  { name: 'Letter', Component: Letter },
 ];
-const PICK_KEY = 'puc-people-hero-pick';
+const PICK_KEY = 'puc-people-hero-pick2';
 
 export default function PeopleHeroLab() {
   const [index, setIndex] = useState(0);
