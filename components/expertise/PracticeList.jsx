@@ -1,10 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { AREAS } from './content';
-import s from './preview.module.css';
+import s from './PracticeList.module.css';
 
-export default function Preview() {
+export default function PracticeList({ areas: AREAS }) {
   const root = useRef(null);
   const [active, setActive] = useState(0);
   useEffect(() => {
@@ -13,7 +12,7 @@ export default function Preview() {
     return () => o.disconnect();
   }, []);
   return (
-    <section ref={root} className={s.section}>
+    <div ref={root} className={s.section}>
       <div className={s.stage} aria-hidden="true">
         {AREAS.map((a, i) => <span key={a.id} data-on={active === i}><Image src={a.image} alt="" fill sizes="45vw" /></span>)}
         <em>{AREAS[active].n}</em>
@@ -22,10 +21,11 @@ export default function Preview() {
         {AREAS.map((a, i) => (
           <li key={a.id} id={a.id} data-i={i} data-on={active === i}>
             <span className={s.thumb}><Image src={a.image} alt={a.title} fill sizes="90vw" /></span>
-            <h2>{a.title}</h2><p>{a.text}</p>
+            <h2>{a.title}</h2>
+            <p>{a.text}</p>
           </li>
         ))}
       </ol>
-    </section>
+    </div>
   );
 }

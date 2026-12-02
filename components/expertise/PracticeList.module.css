@@ -13,7 +13,10 @@
   .stage span[data-on='true'] { clip-path: inset(0); z-index: 1; }
   .stage img { object-fit: cover; }
   .stage em { position: absolute; z-index: 2; left: 22px; bottom: 8px; font-style: normal; font-size: 120px; line-height: 1; color: #fff; text-shadow: 0 4px 30px rgb(0 0 0/.5); }
-  .section li { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; opacity: .45; transition: opacity .4s; }
+  .section li { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; opacity: .72; transition: opacity .4s; }
   .section li[data-on='true'] { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .stage span, .section li { transition: none; } }
+
+/* The site sets overflow-x: hidden on body, which stops sticky from working. */
+:global(body):has(.section) { overflow-x: clip; overflow-y: visible; }
