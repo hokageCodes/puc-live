@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 // import { getImageUrl } from 'apps/puc-final-2025/lib/getImageUrl';
 import PersonCard from '../../components/people/PersonCard';
 import PeopleHero from '../../components/people/PeopleHero';
+import PeopleCta from '../../components/people/PeopleCta';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 
@@ -183,32 +184,9 @@ export default function PeopleTeamPage() {
             })}
           </div>
 
-          {/* CTA */}
-          <div className="mt-24 text-center bg-white rounded-2xl shadow-lg p-12">
-            <h2 className="text-3xl text-[#014634] mb-4">
-              Ready to Work with Us?
-            </h2>
-            <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-              Our team is ready to provide you with exceptional legal services.
-              Contact us today to discuss your needs.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="/contact"
-                className="inline-block px-8 py-3 rounded-full text-white bg-[#014634] hover:bg-[#013d31] transition duration-300"
-              >
-                Get in Touch
-              </a>
-              <a
-                href="/expertise"
-                className="inline-block px-8 py-3 rounded-full text-[#014634] bg-transparent border-2 border-[#014634] hover:bg-[#014634] hover:text-white transition duration-300"
-              >
-                Our Services
-              </a>
-            </div>
-          </div>
         </div>
       </section>
+      <PeopleCta />
     </div>
   );
 }

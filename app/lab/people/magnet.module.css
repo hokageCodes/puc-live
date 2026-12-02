@@ -1,9 +1,0 @@
-.section { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 96px 20px; text-align: center; color: #01553d; }
-.section h2 { font-weight: 400; font-size: clamp(34px, 6vw, 88px); line-height: 1.05; }
-.section p { max-width: 52ch; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.6; color: #374151; }
-.field { padding: 40px 64px; }
-.big { display: grid; place-items: center; width: clamp(170px, 22vw, 250px); aspect-ratio: 1; border-radius: 50%; background: #01553d; color: #fff; font-size: clamp(22px, 2.4vw, 30px); translate: var(--x, 0) var(--y, 0); transition: translate .25s ease-out, box-shadow .35s, background .3s; box-shadow: inset 0 -10px 0 #013d2d, 0 36px 44px -22px rgb(0 0 0 / .6); }
-.big:hover, .big:focus-visible { background: #02694d; box-shadow: inset 0 -10px 0 #013d2d, 0 56px 56px -24px rgb(0 0 0 / .6); }
-.second { display: inline-flex; gap: 10px; padding-bottom: 4px; border-bottom: 2px solid currentColor; font-size: 19px; }
-.second:hover { gap: 16px; }
-@media (prefers-reduced-motion: reduce) { .big { translate: none; transition: none; } }

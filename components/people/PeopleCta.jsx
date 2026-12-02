@@ -1,8 +1,14 @@
 import Link from 'next/link';
-import { BODY, CAREERS, CONTACT, TITLE } from './content';
-import s from './seal.module.css';
+import s from './PeopleCta.module.css';
 
-export default function Seal() {
+// Wording is the firm's existing copy; Careers replaces the old Our Services button.
+const TITLE = 'Ready to Work with Us?';
+const BODY = 'Our team is ready to provide you with exceptional legal services. Contact us today to discuss your needs.';
+const CONTACT = { href: '/contact', label: 'Get in Touch' };
+const CAREERS = { href: '/careers', label: 'Careers' };
+
+
+export default function PeopleCta() {
   const ring = `${CONTACT.label.toUpperCase()} · ${CONTACT.label.toUpperCase()} · ${CONTACT.label.toUpperCase()} · `;
   return (
     <section className={s.section}>
