@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, lazy, Suspense } from 'react';
 // import { getImageUrl } from 'apps/puc-final-2025/lib/getImageUrl';
+import PeopleHero from '../../components/people/PeopleHero';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 
@@ -12,7 +13,6 @@ const TeamMemberCard = lazy(() => import('../../components/TeamCard'));
 
 export default function PeopleTeamPage() {
   const sectionRef = useRef(null);
-  const titleRef = useRef(null);
   const [staff, setStaff] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -48,20 +48,6 @@ export default function PeopleTeamPage() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        titleRef.current,
-        { y: 80, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: 'power4.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 80%',
-          },
-        }
-      );
       gsap.fromTo(
         '.position-section',
         { y: 50, opacity: 0 },
@@ -113,10 +99,13 @@ export default function PeopleTeamPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#014634] mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading our team...</p>
+      <div className="min-h-screen">
+        <PeopleHero />
+        <div className="flex items-center justify-center py-16">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#014634] mx-auto mb-4"></div>
+            <p className="text-gray-600">Loading our team...</p>
+          </div>
         </div>
       </div>
     );
@@ -124,17 +113,20 @@ export default function PeopleTeamPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-red-600 text-lg mb-4">
-            Unable to load team members. Please try again later.
-          </p>
-          <button 
-            onClick={() => window.location.reload()} 
-            className="px-6 py-2 bg-[#01553d] text-white rounded-lg hover:bg-[#014634] transition-colors"
-          >
-            Retry
-          </button>
+      <div className="min-h-screen">
+        <PeopleHero />
+        <div className="flex items-center justify-center py-16">
+          <div className="text-center">
+            <p className="text-red-600 text-lg mb-4">
+              Unable to load team members. Please try again later.
+            </p>
+            <button
+              onClick={() => window.location.reload()}
+              className="px-6 py-2 bg-[#01553d] text-white rounded-lg hover:bg-[#014634] transition-colors"
+            >
+              Retry
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -142,23 +134,9 @@ export default function PeopleTeamPage() {
 
   return (
     <div className="min-h-screen">
-      <section ref={sectionRef} className="relative py-32 px-4 overflow-hidden">
+      <PeopleHero />
+      <section ref={sectionRef} className="relative pb-32 px-4 overflow-hidden">
         <div className="max-w-7xl mx-auto relative z-10">
-          {/* Title */}
-          <div className="text-center mb-16">
-            <h1
-              ref={titleRef}
-              className="text-4xl md:text-6xl tracking-tight text-[#014634] mb-6"
-            >
-              Our People
-            </h1>
-            <p className="text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
-              Meet the exceptional legal minds who drive our success. Our team combines
-              decades of experience with innovative thinking to deliver outstanding results
-              for our clients.
-            </p>
-          </div>
-
           {/* Filter Buttons */}
           <div className="flex flex-wrap justify-center gap-3 mb-16">
             {groupOptions.map(group => (
