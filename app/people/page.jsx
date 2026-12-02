@@ -1,15 +1,14 @@
 'use client';
 
-import { useEffect, useRef, useState, lazy, Suspense } from 'react';
+import { useEffect, useRef, useState } from 'react';
 // import { getImageUrl } from 'apps/puc-final-2025/lib/getImageUrl';
+import PersonCard from '../../components/people/PersonCard';
 import PeopleHero from '../../components/people/PeopleHero';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Lazy load TeamMemberCard
-const TeamMemberCard = lazy(() => import('../../components/TeamCard'));
 
 export default function PeopleTeamPage() {
   const sectionRef = useRef(null);
@@ -170,15 +169,13 @@ export default function PeopleTeamPage() {
                     <div className="w-24 h-1 bg-[#014634] mx-auto"></div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-12">
-                    {members.map((member, index) => (
-                      <Suspense key={member._id} fallback={<LoadingCard />}>
-                        <TeamMemberCard
-                          member={member}
-                          position={formatPositionTitle(member.position)}
-                          index={index}
-                        />
-                      </Suspense>
+                  <div className="flex flex-wrap justify-center gap-x-6 gap-y-10 max-w-6xl mx-auto">
+                    {members.map((member) => (
+                      <PersonCard
+                        key={member._id}
+                        member={member}
+                        role={formatPositionTitle(member.position)}
+                      />
                     ))}
                   </div>
                 </div>
@@ -213,11 +210,5 @@ export default function PeopleTeamPage() {
         </div>
       </section>
     </div>
-  );
-}
-
-function LoadingCard() {
-  return (
-    <div className="w-full max-w-[360px] mx-auto h-[420px] bg-gray-200 rounded-2xl animate-pulse" />
   );
 }
