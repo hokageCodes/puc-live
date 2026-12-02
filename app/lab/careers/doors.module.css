@@ -1,0 +1,15 @@
+/* Two green doors swing open on load, and you step into the page. */
+.section { position: relative; min-height: 100svh; overflow: hidden; perspective: 1600px; background: #fff; }
+.room { display: grid; grid-template-columns: 1fr; min-height: 100svh; }
+.photo { position: absolute; right: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: .16; }
+.copy { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 130px clamp(20px, 8vw, 140px) 80px; text-align: center; color: #01553d; }
+.copy h1 { font-weight: 400; font-size: clamp(44px, 8vw, 128px); line-height: 1.02; }
+.copy p { max-width: 64ch; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.7; color: #1f2937; }
+.copy a { display: inline-flex; gap: 10px; padding: 14px 28px; border-radius: 999px; background: #01553d; color: #fff; font-size: 18px; box-shadow: 0 6px 0 #013d2d; }
+.door { position: absolute; top: 0; bottom: 0; width: 50%; background: linear-gradient(90deg, #01553d, #02694d); box-shadow: inset 0 0 0 14px #013d2d, inset 0 0 0 16px rgb(255 255 255 / .22); animation-duration: 1.6s; animation-delay: .5s; animation-timing-function: cubic-bezier(.7, 0, .2, 1); animation-fill-mode: both; pointer-events: none; }
+.door::after { content: ''; position: absolute; top: 50%; width: 10px; height: 120px; translate: 0 -50%; border-radius: 6px; background: #fff; }
+.l { left: 0; transform-origin: 0 50%; animation-name: openL; } .l::after { right: 28px; }
+.r { right: 0; transform-origin: 100% 50%; animation-name: openR; } .r::after { left: 28px; }
+@keyframes openL { to { transform: rotateY(-86deg); } }
+@keyframes openR { to { transform: rotateY(86deg); } }
+@media (prefers-reduced-motion: reduce) { .door { display: none; } }
