@@ -1,0 +1,18 @@
+.section { max-width: 1240px; margin: 0 auto; padding: 64px clamp(16px, 4vw, 56px) 120px; color: #01553d; }
+.section li { scroll-margin-top: 96px; border-bottom: 1px solid rgb(1 85 61 / 0.22); }
+.section button { display: flex; align-items: baseline; gap: 20px; width: 100%; padding: 22px 0; text-align: left; cursor: pointer; }
+.section small { font-size: 14px; opacity: 0.7; }
+.section button span { flex: 1; font-weight: 400; font-size: clamp(28px, 5vw, 76px); line-height: 1.05; transition: translate .4s; }
+.section button i { width: 22px; height: 22px; position: relative; flex: none; }
+.section button i::before, .section button i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: currentColor; transition: rotate .35s; }
+.section button i::after { rotate: 90deg; }
+.section li[data-open='true'] button i::after { rotate: 0deg; }
+.section li[data-open='true'] button span { translate: 14px 0; }
+.body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.7,0,.2,1); }
+.section li[data-open='true'] .body { grid-template-rows: 1fr; }
+.body > div { overflow: hidden; display: grid; gap: 22px; }
+.photo { position: relative; display: block; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 40px -24px rgb(0 0 0/.5); }
+.photo img { object-fit: cover; }
+.body p { padding-bottom: 28px; font-size: 17px; line-height: 1.7; color: #1f2937; }
+@media (min-width: 900px) { .body > div { grid-template-columns: 360px 1fr; align-items: start; } .body p { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { .body, .section button span { transition: none; } }

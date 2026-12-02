@@ -1,0 +1,11 @@
+.section { padding: 56px 0 100px; color: #01553d; }
+.section ol { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 24px clamp(16px, 4vw, 56px) 40px; scrollbar-width: none; }
+.section li { flex: none; width: min(86vw, 520px); scroll-snap-align: center; scroll-margin-top: 96px; padding: 12px 12px 26px; border-radius: 22px; background: #fff; box-shadow: 0 7px 0 #cfddd8, 0 14px 0 -3px #b8cbc4, 0 44px 56px -26px rgb(0 0 0/.45); }
+.photo { position: relative; display: block; aspect-ratio: 4/3; border-radius: 14px; overflow: hidden; }
+.photo img { object-fit: cover; }
+.photo b { position: absolute; left: 14px; top: 8px; font-weight: 400; font-size: 54px; color: #fff; text-shadow: 0 2px 16px rgb(0 0 0/.6); }
+.section h2 { margin: 20px 12px 8px; font-weight: 400; font-size: 28px; line-height: 1.15; }
+.section p { margin: 0 12px; font-size: 15px; line-height: 1.65; color: #374151; }
+.arrows { display: flex; justify-content: center; gap: 12px; }
+.arrows button { width: 56px; height: 56px; border-radius: 50%; background: rgb(1 85 61/.08); font-size: 22px; cursor: pointer; }
+.arrows button:hover { background: #01553d; color: #fff; }
