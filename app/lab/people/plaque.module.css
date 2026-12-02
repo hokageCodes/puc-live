@@ -1,0 +1,11 @@
+/* A engraved office-door plate that swings from its chains; hover or tap to set it swinging again. */
+.section { display: grid; place-items: start center; min-height: 86svh; padding: 97px 16px 64px; overflow: hidden; perspective: 1400px; }
+.sign { position: relative; width: min(100%, 860px); transform-origin: 50% -80px; }
+.chain { position: absolute; left: 12%; right: 12%; top: -90px; height: 90px; background: linear-gradient(to right, transparent 0, transparent 2px, #012f22 2px 6px, transparent 6px calc(100% - 6px), #012f22 calc(100% - 6px) calc(100% - 2px), transparent 0); }
+.plate { padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 64px); border-radius: 16px; background: #01553d; color: #fff; text-align: center; box-shadow: inset 0 0 0 6px #013d2d, inset 0 0 0 8px rgb(255 255 255 / .35), 0 8px 0 #012f22, 0 70px 70px -34px rgb(0 0 0 / .6); }
+.plate h1 { font-weight: 400; font-size: clamp(48px, 9vw, 140px); line-height: 1; text-shadow: 0 -1px 0 rgb(0 0 0 / .5), 0 2px 0 rgb(255 255 255 / .22); }
+.plate i { display: block; width: 120px; height: 2px; margin: 24px auto; background: rgb(255 255 255 / .55); }
+.plate p { max-width: 54ch; margin: 0 auto; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.65; }
+.go { animation: swing 3.4s ease-out both; }
+@keyframes swing { 0% { rotate: x -18deg; transform: rotate(7deg); } 25% { transform: rotate(-5deg); } 50% { transform: rotate(3deg); } 75% { transform: rotate(-1.4deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .go { animation: none; } }

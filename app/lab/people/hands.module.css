@@ -1,0 +1,13 @@
+.section { position: relative; display: grid; place-items: center; min-height: 86svh; padding: 112px 20px 64px; overflow: hidden; color: #01553d; }
+.words { max-width: 720px; text-align: center; }
+.words h1 { font-weight: 400; font-size: clamp(48px, 9vw, 150px); line-height: 1; }
+.words p { margin-top: 22px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.6; color: #1f2937; }
+.half { position: absolute; top: 0; bottom: 0; width: 50.1%; z-index: 3; animation: part 1.6s cubic-bezier(.77,0,.18,1) 0.7s both; }
+.half img { object-fit: cover; object-position: 50% 50%; width: 200% !important; max-width: none; }
+.left { left: 0; overflow: hidden; } .left img { left: 0 !important; }
+.right { right: 0; overflow: hidden; } .right img { left: -100% !important; }
+.half::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / .12); }
+.left { animation-name: part-l; } .right { animation-name: part-r; }
+@keyframes part-l { to { translate: -101% 0; visibility: hidden; } }
+@keyframes part-r { to { translate: 101% 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .half { display: none; } }

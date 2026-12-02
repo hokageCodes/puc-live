@@ -1,0 +1,5 @@
+/* Hundreds of dots, each a person, drift in from below and gather into the title. Move the pointer to scatter them. */
+.section { position: relative; min-height: 86svh; padding-top: 97px; display: flex; flex-direction: column; color: #01553d; }
+.section canvas { flex: 1; width: 100%; min-height: 360px; }
+.section p { max-width: 62ch; margin: 0 auto; padding: 0 20px 56px; text-align: center; font-size: clamp(17px, 1.7vw, 22px); line-height: 1.6; color: #1f2937; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
