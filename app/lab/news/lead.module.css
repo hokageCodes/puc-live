@@ -1,0 +1,6 @@
+.section { display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(20px, 4vh, 40px); min-height: 78svh; padding: 124px clamp(20px, 6vw, 96px) clamp(40px, 8vh, 88px); background: #fff; color: #01553d; }
+.section h1 { display: flex; align-items: center; gap: 18px; font-weight: 400; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: .06em; animation: in .9s cubic-bezier(.2, .7, .2, 1) both; }
+.section h1::before { content: ''; width: 56px; height: 2px; background: #01553d; }
+.section p { max-width: 15em; font-size: clamp(44px, 8.4vw, 148px); line-height: 1.02; letter-spacing: -.01em; animation: in 1s cubic-bezier(.2, .7, .2, 1) .2s both; }
+@keyframes in { from { opacity: 0; translate: 0 18px; } }
+@media (prefers-reduced-motion: reduce) { .section h1, .section p { animation: none; } }
