@@ -9,23 +9,6 @@ const CareersPage = () => {
 
       {/* Main Content */}
       <div className="max-w-5xl mx-auto px-2 pt-16 md:pt-16 space-y-12">
-        {/* Introduction Section */}
-        <section className="text-justify">
-          <p className="text-gray-800 mb-4 text-lg">
-            Our reputation for unparalleled service delivery is attributed to
-            recruiting, developing, and training persons with brilliant academic
-            backgrounds and relevant skills. We value continuous learning by
-            organizing in-house training sessions and sponsoring professional courses.
-          </p>
-          <p className="text-gray-800 text-lg">
-            We invite qualified applicants to join us by sending their application to the Human
-            Resource Manager at{" "}
-            <a href="mailto:careers@paulusoro.com" className="text-[#01553d] underline font-bold">
-              careers@paulusoro.com
-            </a>.
-          </p>
-        </section>
-
         {/* Roles Section */}
         <section className="space-y-8">
           <div className="bg-white p-6 rounded-lg border border-[#01553d]">

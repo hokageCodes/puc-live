@@ -15,6 +15,17 @@ export default function CareersHero() {
           within the ambit of advocacy and transactional practice, helping them
           develop specialized skills in preferred practice areas.
         </p>
+        <p>
+          Our reputation for unparalleled service delivery is attributed to
+          recruiting, developing, and training persons with brilliant academic
+          backgrounds and relevant skills. We value continuous learning by
+          organizing in-house training sessions and sponsoring professional courses.
+        </p>
+        <p>
+          We invite qualified applicants to join us by sending their application to
+          the Human Resource Manager at{' '}
+          <a href="mailto:careers@paulusoro.com" className={s.mail}>careers@paulusoro.com</a>.
+        </p>
         <Link href="/job-openings">See Job Openings <span aria-hidden="true">→</span></Link>
       </div>
     </section>
