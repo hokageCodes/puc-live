@@ -11,23 +11,26 @@ function BlogPageContent() {
   const authorFilter = searchParams?.get('author');
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     fetchBlogs();
   }, []);
 
   const fetchBlogs = async () => {
+    setFailed(false);
+    setLoading(true);
     try {
       const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "https://puc-backend.vercel.app";
       const res = await fetch(`${backendUrl}/api/blogs/public`);
 
-      if (res.ok) {
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : (data?.data ?? data?.blogs ?? []);
-        setBlogs(list);
-      }
+      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (data?.data ?? data?.blogs ?? []);
+      setBlogs(list);
     } catch (err) {
       console.error('Failed to fetch blogs:', err);
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -40,6 +43,24 @@ function BlogPageContent() {
         <div className="py-16 text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mx-auto mb-4"></div>
           <p className="text-gray-600">Loading news posts...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (failed) {
+    return (
+      <div className="min-h-screen bg-white overflow-x-hidden">
+        <NewsHero author={authorFilter} />
+        <div className="py-16 text-center">
+          <p className="text-xl text-slate-600 mb-6">We could not load the news right now.</p>
+          <button
+            type="button"
+            onClick={fetchBlogs}
+            className="inline-block px-8 py-3 rounded-full text-white bg-[#01553d] hover:bg-[#013d2d] transition duration-300"
+          >
+            Try again
+          </button>
         </div>
       </div>
     );
