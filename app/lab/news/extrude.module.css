@@ -1,9 +1,0 @@
-.section { --rx: 0deg; --ry: 0deg; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(36px, 6vh, 64px); min-height: 78svh; padding: 124px clamp(16px, 4vw, 64px) 72px; perspective: 1200px; background: radial-gradient(ellipse at 50% 30%, #fff, #e6eeea); color: #01553d; text-align: center; }
-.section h1 { font-weight: 400; font-size: clamp(64px, 15vw, 260px); line-height: 1; letter-spacing: -.01em; color: #0a7a59; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out; text-shadow:
-  1px 1px 0 #01553d, 2px 2px 0 #01553d, 3px 3px 0 #01553d, 4px 4px 0 #01553d, 5px 5px 0 #01553d, 6px 6px 0 #01553d, 7px 7px 0 #01553d, 8px 8px 0 #01553d,
-  9px 9px 0 #014a35, 10px 10px 0 #014a35, 11px 11px 0 #014a35, 12px 12px 0 #014a35, 13px 13px 0 #013d2d, 14px 14px 0 #013d2d, 15px 15px 0 #013d2d, 16px 16px 0 #013d2d,
-  18px 24px 40px rgb(0 0 0 / .35); animation: in 1s cubic-bezier(.2, .7, .2, 1) both; }
-.section p { max-width: 34em; font-size: clamp(17px, 1.7vw, 24px); line-height: 1.55; color: #1f2937; animation: in 1s cubic-bezier(.2, .7, .2, 1) .25s both; }
-@keyframes in { from { opacity: 0; translate: 0 16px; } }
-@media (max-width: 699px) { .section h1 { text-shadow: 1px 1px 0 #01553d, 2px 2px 0 #01553d, 3px 3px 0 #01553d, 4px 4px 0 #01553d, 5px 5px 0 #014a35, 6px 6px 0 #014a35, 7px 7px 0 #013d2d, 8px 8px 0 #013d2d, 10px 14px 24px rgb(0 0 0 / .35); } }
-@media (prefers-reduced-motion: reduce) { .section h1 { transition: none; transform: none; animation: none; } .section p { animation: none; } }

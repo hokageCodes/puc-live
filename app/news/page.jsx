@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
+import NewsHero from '../../components/news/NewsHero';
 
 function BlogPageContent() {
   const searchParams = useSearchParams();
@@ -34,8 +35,9 @@ function BlogPageContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
+      <div className="min-h-screen bg-white overflow-x-hidden">
+        <NewsHero author={authorFilter} />
+        <div className="py-16 text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-600 mx-auto mb-4"></div>
           <p className="text-gray-600">Loading news posts...</p>
         </div>
@@ -58,39 +60,12 @@ function BlogPageContent() {
   ).sort();
 
   return (
-    <div className="min-h-screen bg-white pt-32 overflow-x-hidden">
-      {/* Header */}
-      <div className="max-w-7xl mx-auto px-4 py-12 text-center">
-        {authorFilter ? (
-          <>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-emerald-700 mb-4">
-              Articles by {authorFilter}
-            </h1>
-            <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-4">
-              {filteredBlogs.length} {filteredBlogs.length === 1 ? 'article' : 'articles'} found
-            </p>
-            <Link
-              href="/news"
-              className="inline-flex items-center text-emerald-600 hover:text-emerald-700 transition-colors"
-            >
-              ← View all news
-            </Link>
-          </>
-        ) : (
-          <>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-emerald-700 mb-4">
-              Our News
-            </h1>
-            <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto">
-              Insights, updates, and thought leadership from our team
-            </p>
-          </>
-        )}
-      </div>
+    <div className="min-h-screen bg-white overflow-x-hidden">
+      <NewsHero author={authorFilter} count={filteredBlogs.length} />
 
       {/* Featured Post */}
       {featuredPost && (
-        <div className="max-w-7xl mx-auto px-4 mb-20 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 mb-20 mt-16 overflow-hidden">
           <div
             className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 border border-slate-100 w-full cursor-pointer"
             onClick={() => router.push(`/news/${featuredPost.slug}`)}
