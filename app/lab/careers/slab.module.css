@@ -1,0 +1,16 @@
+.section { display: grid; align-content: end; gap: 48px; min-height: 100svh; padding: 120px clamp(20px, 5vw, 80px) clamp(40px, 7vh, 80px); background: #01553d; color: #fff; }
+.section h1 { font-weight: 400; font-size: clamp(56px, 11.5vw, 190px); line-height: .98; animation: in .9s cubic-bezier(.2, .7, .2, 1) both; }
+.section h1 span { display: block; }
+.section h1 span:nth-child(2) { display: inline; }
+.answer { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; padding-top: 32px; border-top: 1px solid rgb(255 255 255 / .35); animation: in .9s cubic-bezier(.2, .7, .2, 1) .25s both; }
+.answer p { max-width: 60ch; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.7; }
+.answer a { display: inline-flex; gap: 10px; padding: 14px 30px; border-radius: 999px; background: #fff; color: #01553d; font-size: 18px; box-shadow: 0 6px 0 #b3c8c0; transition: translate .3s; }
+.answer a:hover, .answer a:focus-visible { translate: 0 -4px; }
+@keyframes in { from { opacity: 0; translate: 0 18px; } }
+@media (min-width: 900px) {
+  .section { grid-template-columns: 1.35fr 1fr; column-gap: 0; align-items: end; }
+  .section h1 { padding-right: clamp(24px, 4vw, 64px); }
+  .section h1 span:nth-child(2) { display: block; }
+  .answer { align-self: end; padding: 0 0 12px clamp(24px, 4vw, 64px); border-top: 0; border-left: 1px solid rgb(255 255 255 / .35); min-height: 100%; justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) { .section h1, .answer { animation: none; } }

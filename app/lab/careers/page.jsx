@@ -1,21 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Sequence from './Sequence';
-import Unfold from './Unfold';
-import Blueprint from './Blueprint';
-import Reel from './Reel';
-import Flythrough from './Flythrough';
+import Monolith from './Monolith';
+import Slab from './Slab';
+import Query from './Query';
+import Frame from './Frame';
+import Steps from './Steps';
 import s from './lab.module.css';
 
 const CONCEPTS = [
-  { name: 'Sequence', Component: Sequence },
-  { name: 'Unfold', Component: Unfold },
-  { name: 'Blueprint', Component: Blueprint },
-  { name: 'Reel', Component: Reel },
-  { name: 'Flythrough', Component: Flythrough },
+  { name: 'Monolith', Component: Monolith },
+  { name: 'Slab', Component: Slab },
+  { name: 'Query', Component: Query },
+  { name: 'Frame', Component: Frame },
+  { name: 'Steps', Component: Steps },
 ];
-const PICK_KEY = 'puc-careers-hero-pick-3';
+const PICK_KEY = 'puc-careers-hero-pick-4';
 
 export default function HeroLab() {
   const [index, setIndex] = useState(0);
