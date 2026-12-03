@@ -1,0 +1,18 @@
+/* Words sit at different depths and the camera moves through them as you scroll. */
+.section { --p: 0; position: relative; color: #fff; background: #01553d; }
+.section[data-live] { height: 420svh; }
+.stage { position: relative; display: grid; place-items: center; min-height: 100svh; overflow: hidden; background: #01553d; }
+.section[data-live] .stage { position: sticky; top: 0; height: 100svh; perspective: 900px; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .22; filter: grayscale(1); }
+.scene { position: relative; display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 120px 20px 64px; text-align: center; }
+.title { display: flex; flex-direction: column; align-items: center; font-weight: 400; font-size: clamp(56px, 12vw, 200px); line-height: 1; }
+.end { display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 62ch; }
+.end p { font-size: clamp(16px, 1.5vw, 20px); line-height: 1.7; }
+.end a { display: inline-flex; gap: 10px; padding: 14px 30px; border-radius: 999px; background: #fff; color: #01553d; font-size: 18px; box-shadow: 0 6px 0 #b3c8c0; }
+.ring { display: none; }
+.section[data-live] .scene { position: absolute; inset: 0; display: block; padding: 0; transform-style: preserve-3d; }
+.section[data-live] .title { display: block; position: static; }
+.section[data-live] .word, .section[data-live] .end, .section[data-live] .ring { --z: calc(var(--p) * 2600 - var(--k)); position: absolute; left: 50%; top: 50%; translate: calc(-50% + var(--x, 0px)) calc(-50% + var(--y, 0px)); transform: translateZ(calc(var(--z) * 1px)); opacity: min(clamp(0, calc((var(--z) + 1150) / 700), 1), clamp(0, calc((380 - var(--z)) / 260), 1)); white-space: nowrap; }
+.section[data-live] .end { width: min(86vw, 62ch); white-space: normal; opacity: clamp(0, calc((var(--z) + 1500) / 700), 1); }
+.section[data-live] .ring { display: block; width: 74vw; height: 74vh; border: 2px solid rgb(255 255 255 / .35); border-radius: 6px; }
+.section[data-live] .end a { pointer-events: auto; }

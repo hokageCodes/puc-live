@@ -1,21 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Windows from './Windows';
-import Route from './Route';
-import Knockout from './Knockout';
-import Flap from './Flap';
-import Readthrough from './Readthrough';
+import Sequence from './Sequence';
+import Unfold from './Unfold';
+import Blueprint from './Blueprint';
+import Reel from './Reel';
+import Flythrough from './Flythrough';
 import s from './lab.module.css';
 
 const CONCEPTS = [
-  { name: 'Windows', Component: Windows },
-  { name: 'Route', Component: Route },
-  { name: 'Knockout', Component: Knockout },
-  { name: 'Flap', Component: Flap },
-  { name: 'Readthrough', Component: Readthrough },
+  { name: 'Sequence', Component: Sequence },
+  { name: 'Unfold', Component: Unfold },
+  { name: 'Blueprint', Component: Blueprint },
+  { name: 'Reel', Component: Reel },
+  { name: 'Flythrough', Component: Flythrough },
 ];
-const PICK_KEY = 'puc-careers-hero-pick-2';
+const PICK_KEY = 'puc-careers-hero-pick-3';
 
 export default function HeroLab() {
   const [index, setIndex] = useState(0);
