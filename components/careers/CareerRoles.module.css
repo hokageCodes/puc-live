@@ -1,4 +1,4 @@
-.section { display: grid; gap: 40px; padding: 88px clamp(16px, 4vw, 64px); background: #f3f6f4; color: #01553d; }
+.section { display: grid; justify-items: center; gap: 40px; padding: 88px clamp(16px, 4vw, 64px); background: #f3f6f4; color: #01553d; }
 .table { display: grid; grid-template-columns: 1fr 1fr; max-width: 1180px; width: 100%; margin: 0 auto; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 8px 0 #c9d6d0, 0 44px 54px -28px rgb(0 0 0 / .4); }
 .head { padding: clamp(18px, 2.6vw, 34px); background: linear-gradient(#02694d, #01553d); color: #fff; font-weight: 400; font-size: clamp(22px, 3.2vw, 48px); line-height: 1.08; box-shadow: inset 0 -4px 0 rgb(0 0 0 / .18); }
 .head + .head { border-left: 1px solid rgb(255 255 255 / .25); }
@@ -9,4 +9,8 @@
 .intern h2 { font-weight: 400; font-size: clamp(30px, 3.6vw, 54px); line-height: 1.05; }
 .intern div { display: flex; flex-direction: column; gap: 16px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.7; }
 .mail { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+/* the white-on-green link style matches the other buttons on the page */
+.button { display: inline-flex; gap: 10px; padding: 16px 34px; border-radius: 999px; background: #01553d; color: #fff; font-size: 18px; box-shadow: 0 6px 0 #013d2d; transition: translate .3s; }
+.button:hover, .button:focus-visible { translate: 0 -4px; }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
 @media (min-width: 900px) { .intern { grid-template-columns: .8fr 1.2fr; align-items: start; } }

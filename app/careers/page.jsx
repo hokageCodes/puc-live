@@ -1,53 +1,17 @@
 'use client';
 
 import CareersHero from '../../components/careers/CareersHero';
+import CareerRoles from '../../components/careers/CareerRoles';
 
 const CareersPage = () => {
   return (
     <div className="min-h-screen">
       <CareersHero />
 
+      <CareerRoles />
+
       {/* Main Content */}
-      <div className="max-w-5xl mx-auto px-2 pt-16 md:pt-16 space-y-12">
-        {/* Roles Section */}
-        <section className="space-y-8">
-          <div className="bg-white p-6 rounded-lg border border-[#01553d]">
-            <h3 className="text-3xl md:text-4xl font-semibold text-[#01553d]">Fresh Counsel</h3>
-            <ul className="list-disc ml-6 mt-4 space-y-4 text-gray-800 text-lg">
-              <li>Minimum of Second Class Upper (2.1) degree from the University and Nigerian Law School</li>
-              <li>0 to 2 years post-call-to-bar experience</li>
-              <li>Excellent oral and written communication skills</li>
-              <li>Basic knowledge of Nigerian laws</li>
-              <li>Self-confidence and good IT skills</li>
-            </ul>
-          </div>
-
-          <div className="bg-white p-6 rounded-lg border border-[#01553d]">
-            <h3 className="text-3xl md:text-4xl font-semibold text-[#01553d]">Experienced Counsel</h3>
-            <ul className="list-disc ml-6 mt-4 space-y-4 text-gray-800 text-lg">
-              <li>Minimum of Second Class Upper (2.1) degree from University and Nigerian Law School</li>
-              <li>3 - 5 years practice experience in a reputable law firm</li>
-              <li>Excellent oral and written communication</li>
-              <li>Leadership and negotiation skills</li>
-              <li>Deep knowledge of Nigerian laws</li>
-            </ul>
-          </div>
-
-          <div className="bg-white p-6 rounded-lg border border-[#01553d]">
-            <h3 className="text-3xl md:text-4xl font-semibold text-[#01553d]">Internship Program</h3>
-            <p className="text-gray-800 mt-4 text-lg">
-              We encourage law students and law graduates to participate in our internship program.
-              Interns work in various practice areas, gaining practical experience to complement their theoretical knowledge.
-            </p>
-            <p className="text-gray-800 text-lg mt-4">
-              Interested individuals should send their application letter and CV to{" "}
-              <a href="mailto:careers@paulusoro.com" className="text-[#01553d] font-bold tracking-tight underline">
-                careers@paulusoro.com
-              </a>.
-            </p>
-          </div>
-        </section>
-
+      <div className="max-w-5xl mx-auto px-2 py-16">
         {/* CTA Section */}
         <section className="bg-[#01553d] text-white text-center py-12 px-2 rounded-lg">
           <h2 className="text-3xl md:text-4xl font-semibold">Let us Work Together</h2>
