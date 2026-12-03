@@ -1,29 +1,16 @@
 'use client';
 
+import CareersHero from '../../components/careers/CareersHero';
+
 const CareersPage = () => {
   return (
     <div className="min-h-screen">
-      {/* Hero Banner Section */}
-      <section
-        className="relative h-[40vh] md:h-[50vh] bg-cover bg-center flex items-center justify-center"
-        style={{
-          backgroundImage: "url('/assets/img/Careers1.webp')",
-        }}
-      >
-      </section>
+      <CareersHero />
 
       {/* Main Content */}
       <div className="max-w-5xl mx-auto px-2 pt-16 md:pt-16 space-y-12">
         {/* Introduction Section */}
         <section className="text-justify">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#01553d] mb-4 -mt-6">Interested in Joining?</h2>
-          <p className="text-gray-800 mb-4 text-lg">
-            At PUC, we recruit and retain legal professionals with strong academic
-            backgrounds, the ability to solve complex issues, and provide sound
-            legal advice to clients. We allow our lawyers to define their career
-            paths within the ambit of advocacy and transactional practice, helping
-            them develop specialized skills in preferred practice areas.
-          </p>
           <p className="text-gray-800 mb-4 text-lg">
             Our reputation for unparalleled service delivery is attributed to
             recruiting, developing, and training persons with brilliant academic
