@@ -1,21 +1,21 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Cards from './Cards';
-import Tabs from './Tabs';
-import Ledger from './Ledger';
-import Deck from './Deck';
+import Stairs from './Stairs';
+import Rail from './Rail';
+import Bento from './Bento';
+import Flip from './Flip';
 import Compare from './Compare';
 import s from './lab.module.css';
 
 const CONCEPTS = [
-  { name: 'Cards', Component: Cards },
-  { name: 'Tabs', Component: Tabs },
-  { name: 'Ledger', Component: Ledger },
-  { name: 'Deck', Component: Deck },
+  { name: 'Stairs', Component: Stairs },
+  { name: 'Rail', Component: Rail },
+  { name: 'Bento', Component: Bento },
+  { name: 'Flip', Component: Flip },
   { name: 'Compare', Component: Compare },
 ];
-const PICK_KEY = 'puc-careers-roles-pick';
+const PICK_KEY = 'puc-careers-roles-pick-2';
 
 export default function RolesLab() {
   const [index, setIndex] = useState(0);
