@@ -73,19 +73,12 @@ function BlogPageContent() {
     );
   }
 
-  const featuredPost = filteredBlogs.find(blog => blog.featured);
-  const regularPosts = filteredBlogs.filter(blog => !blog.featured);
-
-  const allTags = Array.from(
-    new Set(blogs.flatMap(blog => blog.tags || []))
-  ).sort();
-
   return (
     <div className="min-h-screen bg-white overflow-x-hidden">
       <NewsHero author={authorFilter} count={filteredBlogs.length} />
 
       {filteredBlogs.length > 0 && (
-        <NewsIndex featured={featuredPost} posts={regularPosts} tags={allTags} />
+        <NewsIndex posts={filteredBlogs} />
       )}
 
       {filteredBlogs.length === 0 && !loading && (

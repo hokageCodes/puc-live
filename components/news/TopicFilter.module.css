@@ -1,0 +1,21 @@
+.root { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.trigger { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; padding: 13px 20px; border-radius: 999px; background: #fff; color: #01553d; font-size: 17px; cursor: pointer; box-shadow: inset 0 0 0 1.5px #01553d, 0 4px 0 #c9d6d0; transition: background .25s, color .25s; }
+.trigger span { opacity: .7; }
+.trigger strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.trigger i { flex: none; width: 9px; height: 9px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .25s, margin .25s; }
+.trigger[aria-expanded='true'] i { rotate: -135deg; margin-top: 4px; }
+.trigger:hover, .trigger[aria-expanded='true'] { background: #01553d; color: #fff; }
+.trigger:focus-visible, .clear:focus-visible, .panel button:focus-visible, .panel input:focus-visible { outline: 3px solid #01553d; outline-offset: 2px; }
+.clear { padding: 11px 16px; border-radius: 999px; background: #eaf2ee; color: #01553d; font-size: 15px; cursor: pointer; }
+.clear:hover { background: #d6e5de; }
+.panel { position: absolute; top: calc(100% + 12px); right: 0; z-index: 30; width: min(420px, calc(100vw - 32px)); padding: 14px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px #d3ddd8, 0 8px 0 #c9d6d0, 0 40px 60px -24px rgb(0 0 0 / .45); animation: drop .2s ease-out both; }
+@keyframes drop { from { opacity: 0; translate: 0 -6px; } }
+.panel input { width: 100%; padding: 13px 16px; border-radius: 12px; background: #f3f6f4; color: #1f2937; font-size: 16px; box-shadow: inset 0 0 0 1px #c9d6d0; }
+.panel ul { max-height: min(52vh, 380px); margin-top: 10px; padding-right: 2px; overflow-y: auto; list-style: none; overscroll-behavior: contain; }
+.panel li button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px; border-radius: 10px; color: #1f2937; font-size: 16px; text-align: left; cursor: pointer; }
+.panel li button:hover { background: #f3f6f4; }
+.panel li button[aria-pressed='true'] { background: #01553d; color: #fff; }
+.panel em { flex: none; font-style: normal; font-size: 14px; opacity: .65; }
+.none { padding: 14px; font-size: 15px; color: #64748b; }
+@media (max-width: 639px) { .root { width: 100%; } .trigger { flex: 1; } .panel { left: 0; right: 0; width: auto; } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } .trigger, .trigger i { transition: none; } }
