@@ -4,6 +4,7 @@ import { useState } from "react";
 import ContactModal from "../../components/ContactModal";
 import ContactLocations from "../../components/contact/ContactLocations";
 import ContactHero from "../../components/contact/ContactHero";
+import ContactRecruitment from "../../components/contact/ContactRecruitment";
 
 const ContactPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -17,23 +18,7 @@ const ContactPage = () => {
 
       <ContactLocations />
 
-      <TextSection>
-        <div className="flex flex-col items-center text-center">
-          <h2 className="text-5xl md:text-6xl font-bold text-center text-gray-800 mb-4">
-            Enquiries about recruitment?
-          </h2>
-          <p className="text-gray-600 mb-6 text-center">
-            We are here to help. Learn more about our recruitment process and find the right career opportunity for you.
-          </p>
-          <a
-            href="/careers"
-            className="px-6 py-3 bg-[#01553d] text-white transition duration-300 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-[#01553d] rounded"
-            aria-label="Explore Careers"
-          >
-            Explore Careers
-          </a>
-        </div>
-      </TextSection>
+      <ContactRecruitment />
 
       <TextSection>
         <div className="flex flex-col items-center text-center -mb-24 bg-white">

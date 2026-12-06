@@ -1,0 +1,13 @@
+.section { padding: 96px clamp(8px, 4vw, 64px); background: #f3f6f4; color: #01553d; }
+.thread { display: flex; flex-direction: column; gap: 22px; width: min(100%, 1080px); margin: 0 auto; }
+.bubble { max-width: min(100%, 820px); padding: clamp(22px, 3.2vw, 40px) clamp(24px, 3.6vw, 48px); }
+.out { align-self: flex-end; border-radius: 32px 32px 8px 32px; background: linear-gradient(#02694d, #01553d); color: #fff; box-shadow: inset 0 -4px 0 rgb(0 0 0 / .18), 0 9px 0 #013d2d, 0 40px 48px -26px rgb(0 0 0 / .55); }
+.in { align-self: flex-start; border-radius: 32px 32px 32px 8px; background: #fff; color: #1f2937; box-shadow: 0 9px 0 #c9d6d0, 0 40px 48px -26px rgb(0 0 0 / .35); }
+.out h2 { font-weight: 400; font-size: clamp(30px, 4.6vw, 68px); line-height: 1.08; }
+.in p { font-size: clamp(18px, 1.8vw, 24px); line-height: 1.55; }
+.composer { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 8px; padding: 16px 16px 16px 30px; border-radius: 999px; background: #fff; color: #01553d; font-size: clamp(18px, 1.9vw, 24px); box-shadow: inset 0 0 0 2px #01553d, 0 7px 0 #c9d6d0; transition: background .3s, color .3s, translate .3s; }
+.composer i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #01553d; color: #fff; font-style: normal; font-size: 26px; transition: translate .3s, background .3s; }
+.composer:hover, .composer:focus-visible { background: #01553d; color: #fff; translate: 0 -4px; }
+.composer:hover i, .composer:focus-visible i { background: #fff; color: #01553d; translate: 6px 0; }
+.composer:focus-visible { outline: 3px solid #01553d; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .composer, .composer i { transition: none; } }
