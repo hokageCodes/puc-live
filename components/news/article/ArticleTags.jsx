@@ -5,7 +5,7 @@ export default function ArticleTags({ tags, className = '' }) {
   return (
     <div className={className}>
       {tags.map((t) => (
-        <Link key={t} href={`/news/tag/${encodeURIComponent(t)}`}>{t}</Link>
+        <Link key={t} href={`/news?topic=${encodeURIComponent(t)}`}>{t}</Link>
       ))}
     </div>
   );

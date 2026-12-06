@@ -1,9 +1,9 @@
 /* eslint-disable react/prop-types */
 "use client"
-import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import { apiConfig } from '../utils/api';
+import s from './ContactModal.module.css';
 
 const questions = [
   { id: 1, label: "What's your name?", field: 'name' },
@@ -11,21 +11,43 @@ const questions = [
   { id: 3, label: "Can we follow-up with an email?", field: 'email' },
 ];
 
+const MAX = { name: 120, concern: 3000, email: 254 };
+
 const ContactModal = ({ closeModal }) => {
   const [step, setStep] = useState(0);
   const [formData, setFormData] = useState({ name: '', concern: '', email: '' });
   const [loading, setLoading] = useState(false);
-  const modalRef = useRef(null);
+  const panel = useRef(null);
+  const field = useRef(null);
+  const opener = useRef(null);
 
+  // Remember what opened the form so focus can go back to it.
   useEffect(() => {
-    const handleEscape = (e) => {
+    opener.current = document.activeElement;
+    return () => opener.current?.focus?.();
+  }, []);
+
+  // Escape closes; Tab stays inside the form.
+  useEffect(() => {
+    const onKey = (e) => {
       if (e.key === 'Escape') {
         closeModal();
+        return;
       }
+      if (e.key !== 'Tab' || !panel.current) return;
+      const items = [...panel.current.querySelectorAll('button, input, textarea, a[href]')].filter((el) => !el.disabled);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
-    document.addEventListener('keydown', handleEscape);
-    return () => document.removeEventListener('keydown', handleEscape);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
   }, [closeModal]);
+
+  // Each question takes the keyboard when it appears.
+  useEffect(() => { field.current?.focus(); }, [step]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -60,76 +82,69 @@ const ContactModal = ({ closeModal }) => {
     }
   };
 
-  const handleBackdropClick = (e) => {
-    if (modalRef.current && !modalRef.current.contains(e.target)) {
-      closeModal();
-    }
-  };
+  const q = questions[step];
+  const label = q.label.replace('{name}', formData.name || '');
+  const isLast = step === questions.length - 1;
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center pl-4 pr-4 -mt-24"
-      onClick={handleBackdropClick}
+      className={s.overlay}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-question"
+      onMouseDown={(e) => { if (e.target === e.currentTarget) closeModal(); }}
     >
-      <AnimatePresence>
-        <motion.div
-          ref={modalRef}
-          className="relative bg-white p-8 rounded-md shadow-lg w-full max-w-md"
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 50 }}
-        >
-          <button
-            className="absolute top-4 right-4 text-gray-600"
-            onClick={closeModal}
-          >
-            ✕
+      <div ref={panel} className={s.panel}>
+        <div className={s.top}>
+          <div className={s.steps} aria-hidden="true">
+            {questions.map((item, i) => <i key={item.id} data-done={i <= step} />)}
+          </div>
+          <button type="button" className={s.close} onClick={closeModal} aria-label="Close">
+            <span aria-hidden="true">✕</span>
           </button>
+        </div>
 
-          {step < questions.length ? (
-            <motion.form
-              key={step}
-              onSubmit={handleSubmit}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5 }}
-            >
-              <label className="block text-xl font-bold mb-4 text-[#01553d]">
-                {questions[step].label.replace('{name}', formData.name || '')}
-              </label>
-              <input
-                type={questions[step].field === 'email' ? 'email' : 'text'}
-                required
-                pattern={questions[step].field === 'email' ? undefined : '.*\\S.*'}
-                maxLength={{ name: 120, concern: 3000, email: 254 }[questions[step].field]}
-                name={questions[step].field}
-                value={formData[questions[step].field]}
-                onChange={handleChange}
-                className="w-full p-2 border rounded mb-4 text-[#01553d] text-xl"
-              />
-              <button
-                type="submit"
-                className={`bg-[#01553d] text-white text-xl px-8 py-2 ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
-                disabled={loading}
-              >
-                {loading ? 'Submitting...' : step < questions.length - 1 ? 'Next' : 'Submit'}
-              </button>
-            </motion.form>
+        <form key={step} onSubmit={handleSubmit} className={s.form}>
+          <label id="contact-question" htmlFor="contact-field" className={s.label}>{label}</label>
+          {q.field === 'concern' ? (
+            <textarea
+              id="contact-field"
+              ref={field}
+              required
+              rows={5}
+              maxLength={MAX.concern}
+              name={q.field}
+              value={formData[q.field]}
+              onChange={handleChange}
+              className={s.input}
+            />
           ) : (
-            <div className="text-center">
-              <p className="text-lg mb-4">
-                Thank you, {formData.name}. We will be in touch soon.
-              </p>
-              <button
-                onClick={closeModal}
-                className="bg-green-600 text-white px-4 py-2 rounded"
-              >
-                Close
-              </button>
-            </div>
+            <input
+              id="contact-field"
+              ref={field}
+              type={q.field === 'email' ? 'email' : 'text'}
+              required
+              pattern={q.field === 'email' ? undefined : '.*\\S.*'}
+              maxLength={MAX[q.field]}
+              name={q.field}
+              value={formData[q.field]}
+              onChange={handleChange}
+              autoComplete={q.field === 'email' ? 'email' : 'name'}
+              className={s.input}
+            />
           )}
-        </motion.div>
-      </AnimatePresence>
+          <div className={s.actions}>
+            {step > 0 && (
+              <button type="button" className={s.back} onClick={() => setStep(step - 1)} disabled={loading}>
+                <span aria-hidden="true">←</span> Back
+              </button>
+            )}
+            <button type="submit" className={s.next} disabled={loading}>
+              {loading ? 'Submitting...' : isLast ? 'Submit' : 'Next'} {!loading && <span aria-hidden="true">→</span>}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };

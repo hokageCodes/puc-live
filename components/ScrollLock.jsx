@@ -60,16 +60,27 @@ export default function ScrollLock() {
       const open = [...document.querySelectorAll(CANDIDATES)].some(coversScreen);
       if (open) lock(); else unlock();
     };
-    const queue = () => { frame ||= requestAnimationFrame(check); };
+    // An overlay that fades in is still invisible on the first check, so look again as it settles.
+    let settle = 0;
+    const queue = () => {
+      frame ||= requestAnimationFrame(check);
+      clearTimeout(settle);
+      settle = setTimeout(check, 450);
+    };
 
     const observer = new MutationObserver(queue);
     observer.observe(body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'open', 'hidden', 'aria-hidden', 'role'] });
     window.addEventListener('resize', queue);
+    document.addEventListener('animationend', queue, true);
+    document.addEventListener('transitionend', queue, true);
     queue();
     return () => {
       observer.disconnect();
       window.removeEventListener('resize', queue);
+      document.removeEventListener('animationend', queue, true);
+      document.removeEventListener('transitionend', queue, true);
       cancelAnimationFrame(frame);
+      clearTimeout(settle);
       unlock();
     };
   }, []);

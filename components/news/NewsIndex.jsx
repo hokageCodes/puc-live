@@ -54,7 +54,7 @@ export default function NewsIndex({ posts }) {
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
-  const list = topic ? posts.filter((p) => (p.tags || []).includes(topic)) : posts;
+  const list = topic ? posts.filter((p) => (p.tags || []).some((t) => t.toLowerCase() === topic.toLowerCase())) : posts;
   const lead = list.find((p) => p.featured);
   const rest = lead ? list.filter((p) => p !== lead) : list;
 
