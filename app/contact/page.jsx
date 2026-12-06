@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ContactModal from "../../components/ContactModal";
 import Locations from "../../components/OurLocations";
+import ContactHero from "../../components/contact/ContactHero";
 
 const ContactPage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -12,14 +13,7 @@ const ContactPage = () => {
 
   return (
     <main className="text-white">
-      {/* Hero Banner Section */}
-      <section
-        className="relative h-[40vh] md:h-[50vh] bg-cover bg-center flex items-center justify-center"
-        style={{
-          backgroundImage: "url('/assets/img/Contact1.jpg')",
-        }}
-      >
-      </section>
+      <ContactHero onContact={openModal} />
 
       <TextSection>
         <div className="mt-40">
