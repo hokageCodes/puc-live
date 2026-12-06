@@ -25,7 +25,7 @@ export default async function sitemap() {
     fetchList('/api/blogs/public'),
   ]);
 
-  const pages = ['', '/firm', '/expertise', '/people', '/news', '/careers', '/contact'];
+  const pages = ['', '/firm', '/expertise', '/people', '/news', '/careers', '/job-openings', '/contact'];
 
   return [
     ...pages.map((path) => ({ url: `${SITE}${path}` })),
