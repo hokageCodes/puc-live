@@ -5,6 +5,7 @@ import expertise from '../data/expertise';
 import { practiceId } from '../data/practiceId';
 import AdminWrapper from '../components/AdminWrapper';
 import ToastProvider from '../components/ToastProvider';
+import ScrollLock from '../components/ScrollLock';
 
 export const metadata = {
   title: 'Paul Usoro & Co | Top Commercial Law Firm in Nigeria',
@@ -107,6 +108,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationSchema) }}
         />
         <ToastProvider />
+        <ScrollLock />
         <AdminWrapper practices={practices}>{children}</AdminWrapper>
         <Analytics />
       </body>
