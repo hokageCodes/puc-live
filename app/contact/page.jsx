@@ -2,7 +2,7 @@
 "use client"
 import { useState } from "react";
 import ContactModal from "../../components/ContactModal";
-import Locations from "../../components/OurLocations";
+import ContactLocations from "../../components/contact/ContactLocations";
 import ContactHero from "../../components/contact/ContactHero";
 
 const ContactPage = () => {
@@ -15,13 +15,7 @@ const ContactPage = () => {
     <main className="text-white">
       <ContactHero onContact={openModal} />
 
-      <TextSection>
-        <div className="mt-40">
-          <Locations />
-        </div>
-      </TextSection>
-
-      <ParallaxSection imageUrl="/assets/img/Contact2.jpg" />
+      <ContactLocations />
 
       <TextSection>
         <div className="flex flex-col items-center text-center">
@@ -40,8 +34,6 @@ const ContactPage = () => {
           </a>
         </div>
       </TextSection>
-
-      <ParallaxSection imageUrl="/assets/img/Contact3.webp" />
 
       <TextSection>
         <div className="flex flex-col items-center text-center -mb-24 bg-white">
@@ -65,15 +57,6 @@ const ContactPage = () => {
     </main>
   );
 };
-
-const ParallaxSection = ({ title, imageUrl }) => (
-  <section
-    className="bg-cover bg-center bg-fixed h-[50vh] md:h-[35vh] lg:h-[70vh] flex justify-center items-center"
-    style={{ backgroundImage: `url(${imageUrl})` }}
-  >
-    {title && <h2 className="text-4xl font-bold text-white">{title}</h2>}
-  </section>  
-);
 
 const TextSection = ({ children }) => (
   <section className="px-4 py-12 bg-white text-black text-lg">
