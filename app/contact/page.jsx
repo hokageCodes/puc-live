@@ -20,33 +20,9 @@ const ContactPage = () => {
 
       <ContactRecruitment />
 
-      <TextSection>
-        <div className="flex flex-col items-center text-center -mb-24 bg-white">
-          <h2 className="text-5xl md:text-7xl font-bold text-center text-gray-800 mb-4">
-            For further enquiries, send us a message
-          </h2>
-          <p className="text-gray-600 mb-6">
-            We are always available to assist you with any questions. Reach out and we will get back to you shortly.
-          </p>
-          <button
-            onClick={openModal}
-            className="px-6 py-3 bg-[#01553d] text-white transition duration-300 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-[#01553d] rounded"
-            aria-label="Contact Us"
-          >
-            Contact Us
-          </button>
-        </div>
-      </TextSection>
-
       {isModalOpen && <ContactModal closeModal={closeModal} />}
     </main>
   );
 };
-
-const TextSection = ({ children }) => (
-  <section className="px-4 py-12 bg-white text-black text-lg">
-    {children}
-  </section>
-);
 
 export default ContactPage;
