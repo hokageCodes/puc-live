@@ -1,13 +1,11 @@
-.section { display: grid; place-items: center; min-height: 90svh; padding: 56px clamp(12px, 4vw, 64px) 72px; background: #fff; color: #01553d; }
-.lift { width: min(100%, 1000px); rotate: -1deg; animation: land .9s cubic-bezier(.2, .8, .2, 1) both; filter: drop-shadow(0 1px 0 #d3ddd8) drop-shadow(0 30px 34px rgb(0 0 0 / .22)); }
-.sheet { --c: clamp(56px, 8vw, 120px); position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; width: 100%; min-height: 62svh; padding: clamp(32px, 6vw, 88px); background: #fff; clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%); }
-.fold { position: absolute; top: 0; right: 0; width: var(--c); height: var(--c); background: linear-gradient(225deg, transparent 50%, #c3d3cb 50%, #eef3f0 100%); box-shadow: -6px 6px 14px -6px rgb(0 0 0 / .35); }
-.sheet h1 { font-weight: 400; font-size: clamp(44px, 8vw, 128px); line-height: 1; letter-spacing: -.02em; }
-.status { font-size: clamp(22px, 2.6vw, 36px); line-height: 1.2; }
-.button { display: inline-flex; gap: 10px; padding: 16px 34px; border-radius: 999px; background: #01553d; color: #fff; font-size: 19px; box-shadow: 0 6px 0 #013d2d; transition: translate .3s; }
+.section { display: flex; flex-direction: column; justify-content: center; min-height: 90svh; padding: 124px clamp(20px, 6vw, 96px) 72px; background: #fff; color: #01553d; }
+.content { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 1100px; }
+.content h1 { font-weight: 400; font-size: clamp(48px, 8.4vw, 136px); line-height: 1; letter-spacing: -.02em; animation: in .9s cubic-bezier(.2, .7, .2, 1) both; }
+.status { font-size: clamp(22px, 2.6vw, 36px); line-height: 1.2; animation: in .9s cubic-bezier(.2, .7, .2, 1) .15s both; }
+.button { display: inline-flex; gap: 10px; padding: 16px 34px; border-radius: 999px; background: #01553d; color: #fff; font-size: 19px; box-shadow: 0 6px 0 #013d2d; transition: translate .3s; animation: in .9s cubic-bezier(.2, .7, .2, 1) .3s both; }
 .button:hover, .button:focus-visible { translate: 0 -4px; }
 .button:focus-visible { outline: 3px solid #01553d; outline-offset: 4px; }
-.apply { max-width: 52ch; margin-top: auto; padding-top: 18px; border-top: 1px solid #d3ddd8; font-size: 16px; line-height: 1.65; color: #374151; }
+.apply { max-width: 52ch; margin-top: 16px; padding-top: 22px; border-top: 1px solid #d3ddd8; font-size: 17px; line-height: 1.65; color: #374151; animation: in .9s cubic-bezier(.2, .7, .2, 1) .45s both; }
 .mail { color: #01553d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-@keyframes land { from { opacity: 0; translate: 0 40px; rotate: -4deg; } }
-@media (prefers-reduced-motion: reduce) { .lift { animation: none; } .button { transition: none; } }
+@keyframes in { from { opacity: 0; translate: 0 16px; } }
+@media (prefers-reduced-motion: reduce) { .content h1, .status, .button, .apply { animation: none; } .button { transition: none; } }
