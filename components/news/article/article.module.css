@@ -1,0 +1,27 @@
+/* Reading type for the article's HTML. The site has no typography plugin, so this is all of it. */
+.body { color: #1f2937; font-size: 17.5px; line-height: 1.8; overflow-wrap: break-word; word-break: break-word; }
+.body > :first-child { margin-top: 0; }
+.body p { margin: 0 0 1.25em; }
+.body h2, .body h3, .body h4 { color: #01553d; font-weight: 400; line-height: 1.15; scroll-margin-top: 100px; }
+.body h2 { margin: 2.1em 0 .7em; font-size: clamp(28px, 3vw, 40px); }
+.body h3 { margin: 1.8em 0 .6em; font-size: clamp(22px, 2.2vw, 28px); }
+.body h4 { margin: 1.6em 0 .5em; font-size: 20px; }
+.body a { color: #01553d; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.body a:hover { text-decoration-thickness: 2px; }
+.body strong, .body b { font-weight: 700; color: #111827; }
+.body ul, .body ol { margin: 0 0 1.4em; padding-left: 1.5em; }
+.body ul { list-style: disc; }
+.body ol { list-style: decimal; }
+.body li { margin: 0 0 .55em; padding-left: .3em; }
+.body li::marker { color: #01553d; }
+.body blockquote { margin: 1.8em 0; padding: 18px 24px; border-left: 4px solid #01553d; border-radius: 0 14px 14px 0; background: #eef5f1; font-style: italic; }
+.body blockquote p:last-child { margin-bottom: 0; }
+.body img { display: block; max-width: 100%; height: auto; margin: 1.8em auto; border-radius: 14px; box-shadow: 0 8px 0 #c9d6d0, 0 30px 40px -28px rgb(0 0 0 / .4); }
+.body table { display: block; width: 100%; max-width: 100%; margin: 1.6em 0; overflow-x: auto; border-collapse: collapse; font-size: 16px; }
+.body th, .body td { padding: 10px 14px; border: 1px solid #d3ddd8; text-align: left; vertical-align: top; }
+.body th { background: #eef5f1; color: #01553d; }
+.body hr { margin: 2.4em 0; border: 0; border-top: 1px solid #d3ddd8; }
+.body iframe, .body video { max-width: 100%; border-radius: 14px; }
+.body pre, .body code { font-size: .92em; }
+.body pre { margin: 1.4em 0; padding: 16px 20px; overflow-x: auto; border-radius: 12px; background: #f3f6f4; }
+@media (min-width: 900px) { .body { font-size: 19px; } }

@@ -1,0 +1,8 @@
+.state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; min-height: 70svh; padding: 140px 20px 60px; text-align: center; color: #01553d; }
+.state h1 { font-weight: 400; font-size: clamp(32px, 4vw, 48px); }
+.state p { max-width: 36em; font-size: 18px; color: #4b5563; }
+.spin { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #d3ddd8; border-top-color: #01553d; animation: spin 1s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.btn { display: inline-block; padding: 14px 28px; border-radius: 999px; background: #01553d; color: #fff; font-size: 17px; cursor: pointer; box-shadow: 0 5px 0 #013d2d; }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
