@@ -1,0 +1,31 @@
+.hero { display: flex; flex-direction: column; gap: 22px; }
+.heroText { display: flex; flex-direction: column; gap: 10px; max-width: 62ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+@media (min-width: 1024px) { .hero { flex-direction: row; align-items: center; justify-content: space-between; } }
+
+.metrics { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.tile { display: flex; flex-direction: column; gap: 14px; height: 100%; transition: translate .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s; }
+.tile:hover { translate: 0 -4px; }
+.tileTop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.label { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.value { font-weight: 400; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+.grid { display: grid; gap: clamp(18px, 2.4vw, 28px); align-items: start; }
+@media (min-width: 1024px) { .grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.stack { display: flex; flex-direction: column; gap: clamp(18px, 2.4vw, 28px); }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; }
+.list { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; list-style: none; padding: 0; }
+.main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.name { font-weight: 400; font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
+.meta { font-size: 14.5px; }
+.views { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 14.5px; }
+.views svg { width: 16px; height: 16px; }
+.person { font-size: 18px; }
+.quick { display: flex; gap: 14px; align-items: center; min-width: 0; }
+.quick .badge { width: 44px; height: 44px; }
+.quick .badge svg { width: 20px; height: 20px; }
+.loading { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 220px; }
+.spin { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--ink); border-top-color: transparent; animation: turn .8s linear infinite; }
+@keyframes turn { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { translate: none; } .spin { animation-duration: 2s; } }

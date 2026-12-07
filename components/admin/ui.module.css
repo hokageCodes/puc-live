@@ -1,0 +1,44 @@
+/* Shared look for the admin screens: raised white cards, round raised buttons, Optima headings. Follows the admin light and dark themes. */
+.root { --ink: #01553d; --ink2: #02694d; --ink3: #013d2d; --card: #fff; --soft: #f3f6f4; --line: #d3ddd8; --edge: #e3ebe7; --edge2: #c9d6d0; --text: #0f172a; --muted: #475569; --glow: rgb(1 85 61 / .35); --on: #fff; }
+:global([data-admin-theme='dark']) .root { --ink: #34d399; --ink2: #6ee7b7; --ink3: #10b981; --card: #0f172a; --soft: #111c2d; --line: #1e293b; --edge: #1b2740; --edge2: #26344e; --text: #e2e8f0; --muted: #94a3b8; --glow: rgb(0 0 0 / .6); --on: #022c22; }
+
+.page { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 32px); width: min(100%, 1400px); margin-inline: auto; padding: clamp(16px, 3vw, 40px); color: var(--text); }
+
+.card { border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 6px 0 var(--edge), 0 28px 36px -28px var(--glow); }
+.pad { padding: clamp(18px, 2.4vw, 28px); }
+
+.eyebrow { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+.title { font-weight: 400; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.05; color: var(--ink); overflow-wrap: anywhere; }
+.h2 { font-weight: 400; font-size: 24px; line-height: 1.15; color: var(--ink); }
+.muted { color: var(--muted); }
+.sub { font-size: 16px; line-height: 1.5; color: var(--muted); }
+
+.btn, .ghost { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px; font-size: 17px; cursor: pointer; transition: translate .2s, background .2s, opacity .2s; }
+.btn { background: var(--ink); color: var(--on); box-shadow: 0 5px 0 var(--ink3); margin-bottom: 5px; }
+.btn:hover { translate: 0 -2px; background: var(--ink2); }
+.ghost { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge2), 0 4px 0 var(--edge); margin-bottom: 4px; }
+.ghost:hover { translate: 0 -2px; background: var(--soft); }
+.btn svg, .ghost svg { width: 18px; height: 18px; }
+.btn:focus-visible, .ghost:focus-visible, .link:focus-visible, .row:focus-visible, .tile:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.link { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.link svg { width: 16px; height: 16px; }
+
+.badge { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--ink2), var(--ink) 75%); color: var(--on); box-shadow: 0 4px 0 var(--ink3); }
+.badge svg { width: 24px; height: 24px; }
+.pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; background: var(--soft); color: var(--muted); }
+.pill[data-tone='good'] { background: #e3f1e9; color: #0d5a3a; }
+.pill[data-tone='info'] { background: #e8f1f8; color: #1e4e79; }
+.pill[data-tone='warn'] { background: #fdf0d5; color: #8a5a00; }
+:global([data-admin-theme='dark']) .pill[data-tone='good'] { background: #064e3b; color: #a7f3d0; }
+:global([data-admin-theme='dark']) .pill[data-tone='info'] { background: #172554; color: #bfdbfe; }
+:global([data-admin-theme='dark']) .pill[data-tone='warn'] { background: #422006; color: #fde68a; }
+
+.notice { padding: 14px 18px; border-radius: 16px; background: #fff1f2; color: #9f1239; box-shadow: inset 0 0 0 1px #fecdd3; font-size: 16px; }
+:global([data-admin-theme='dark']) .notice { background: #3b0d17; color: #fecdd3; box-shadow: inset 0 0 0 1px #7f1d32; }
+.empty { padding: 36px 20px; border-radius: 18px; text-align: center; box-shadow: inset 0 0 0 1.5px var(--edge2); }
+
+/* Tappable raised row, used for lists */
+.row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 4px 0 var(--edge); transition: translate .2s, box-shadow .2s; }
+a.row:hover { translate: 0 -2px; box-shadow: 0 0 0 1px var(--edge2), 0 6px 0 var(--edge2); }
+
+@media (prefers-reduced-motion: reduce) { .btn, .ghost, .row { transition: none; } .btn:hover, .ghost:hover, a.row:hover { translate: none; } }
