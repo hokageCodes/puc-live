@@ -12,7 +12,7 @@ import {
   FileText,
   CheckCircle2,
   Clock,
-  Sparkles,
+  RefreshCw,
   ArrowUpRight,
   Eye,
   PenSquare,
@@ -139,7 +139,7 @@ export default function AdminDashboard() {
         </div>
         <div className={o.actions}>
           <button type="button" onClick={() => loadStats(true)} className={u.ghost}>
-            <Sparkles className={isRefreshing ? o.spin : undefined} aria-hidden="true" />
+            <RefreshCw className={isRefreshing ? o.spin : undefined} aria-hidden="true" />
             Refresh data
           </button>
           <Link href="/admin/dashboard/news/create" className={u.btn}>
