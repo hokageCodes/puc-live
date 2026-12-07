@@ -14,6 +14,6 @@
 .note { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px 24px; border-radius: 18px; background: #f6f9f7; box-shadow: inset 0 0 0 1px #d3ddd8; font-size: 17px; line-height: 1.5; color: #374151; }
 .bad { background: #fff1f2; color: #9f1239; box-shadow: inset 0 0 0 1px #fecdd3; }
 .inline { align-self: flex-start; }
-.cards { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
+.cards { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 479px) { .new span { display: none; } .new { width: 46px; padding: 0; } .note .new span { display: inline; } .note .new { width: auto; padding: 0 22px; } }
 @media (prefers-reduced-motion: reduce) { .new, .daynav > button { transition: none; } .new:hover { translate: none; } }

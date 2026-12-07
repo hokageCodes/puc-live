@@ -42,25 +42,32 @@ export default function EntryCard({ entry, onDeleted, disabled }) {
     }
   };
 
+  const d = entry.appearanceDate ? new Date(entry.appearanceDate) : null;
+  const valid = d && !Number.isNaN(d.getTime());
+  const when = submitted(entry.createdAt);
+
   return (
     <article className={s.card}>
-      <div className={s.top}>
-        <p className={s.time}>{entry.appearanceTime || 'Time not set'}</p>
-        <span className={s.status} data-status={entry.status || 'scheduled'}>{STATUS_LABEL[entry.status] || entry.status || 'Scheduled'}</span>
+      <div className={s.when}>
+        {valid && <span className={s.mon}>{d.toLocaleDateString('en-GB', { month: 'short' })}</span>}
+        {valid && <b className={s.day}>{d.getDate()}</b>}
+        <span className={s.time}>{entry.appearanceTime || 'No time'}</span>
       </div>
 
-      <h3 className={s.title}><Link href={`${base}/${entry._id}`}>{entry.matterTitle}</Link></h3>
-
-      <p className={s.meta}>
-        <span><Building2 aria-hidden="true" />{entry.court}</span>
-        {entry.matterRef && <span><Hash aria-hidden="true" /><code>{entry.matterRef}</code></span>}
-      </p>
-
-      <div className={s.foot}>
-        <span className={s.who}>
+      <div className={s.main}>
+        <h3 className={s.title}><Link href={`${base}/${entry._id}`}>{entry.matterTitle}</Link></h3>
+        <p className={s.meta}>
+          <span><Building2 aria-hidden="true" />{entry.court}</span>
+          {entry.matterRef && <span><Hash aria-hidden="true" /><code>{entry.matterRef}</code></span>}
+        </p>
+        <p className={s.who}>
           {by?.profilePhoto ? <img src={by.profilePhoto} alt="" /> : <i aria-hidden="true">{initials}</i>}
-          <span><b>{creator(entry.createdBy)}</b>{submitted(entry.createdAt) && <em> · {submitted(entry.createdAt)}</em>}</span>
-        </span>
+          <span><b>{creator(entry.createdBy)}</b>{when && <em> · {when}</em>}</span>
+        </p>
+      </div>
+
+      <div className={s.side}>
+        <span className={s.status} data-status={entry.status || 'scheduled'}>{STATUS_LABEL[entry.status] || entry.status || 'Scheduled'}</span>
         <span className={s.actions}>
           <Link href={`${base}/${entry._id}`} className={s.edit} aria-label={`Edit ${entry.matterTitle}`}><Pencil aria-hidden="true" /> <span>Edit</span></Link>
           <button type="button" onClick={remove} disabled={busy || disabled} className={s.del} aria-label={`Delete ${entry.matterTitle}`}><Trash2 aria-hidden="true" /></button>

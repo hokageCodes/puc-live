@@ -1,7 +1,12 @@
-.card { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 18px 20px 16px; border-radius: 18px; background: #fff; color: #01553d; box-shadow: 0 0 0 1px #d3ddd8, 0 5px 0 #e3ebe7, 0 24px 30px -24px rgb(0 0 0 / .35); transition: translate .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s; }
+/* One tidy row: date and time on the left, the matter in the middle, status and actions on the right. */
+.card { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 8px 20px; padding: 16px 20px; border-radius: 18px; background: #fff; color: #01553d; box-shadow: 0 0 0 1px #d3ddd8, 0 5px 0 #e3ebe7, 0 24px 30px -24px rgb(0 0 0 / .35); transition: translate .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s; }
 .card:hover { translate: 0 -3px; box-shadow: 0 0 0 1px #b8cdc4, 0 8px 0 #d3e1da, 0 30px 36px -24px rgb(0 0 0 / .4); }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.time { font-size: 15px; letter-spacing: .06em; color: #4b5563; font-variant-numeric: tabular-nums; }
+.when { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: stretch; padding: 8px 4px; border-radius: 14px; background: #f1f6f3; text-align: center; line-height: 1.1; }
+.mon { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6b8a7f; }
+.day { font-weight: 400; font-size: 30px; }
+.time { margin-top: 2px; font-size: 13px; color: #4b5563; font-variant-numeric: tabular-nums; }
+.main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.side { display: flex; align-items: center; gap: 14px; }
 .status { padding: 4px 12px; border-radius: 999px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; background: #e8f1f8; color: #1e4e79; }
 .status[data-status='held'] { background: #e3f1e9; color: #0d5a3a; }
 .status[data-status='adjourned'] { background: #fdf0d5; color: #8a5a00; }
@@ -13,10 +18,9 @@
 .meta span { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
 .meta svg { width: 16px; height: 16px; flex: none; color: #6b8a7f; }
 .meta code { font-size: 13.5px; color: #1f2937; overflow-wrap: anywhere; }
-.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid #e3ebe7; }
-.who { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13.5px; color: #4b5563; }
-.who img, .who i { flex: none; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
-.who i { display: grid; place-items: center; background: linear-gradient(#02694d, #01553d); color: #fff; font-style: normal; font-size: 11px; font-weight: 600; }
+.who { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; color: #4b5563; }
+.who img, .who i { flex: none; width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.who i { display: grid; place-items: center; background: linear-gradient(#02694d, #01553d); color: #fff; font-style: normal; font-size: 9px; font-weight: 600; }
 .who > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .who b { font-weight: 600; color: #01553d; }
 .who em { font-style: normal; color: #6b7280; }
@@ -29,5 +33,19 @@
 .del:disabled { opacity: .5; cursor: progress; }
 .edit svg, .del svg { width: 16px; height: 16px; }
 .error { padding: 8px 12px; border-radius: 10px; background: #fff1f2; font-size: 13.5px; color: #9f1239; }
+@media (max-width: 719px) {
+  .card { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'when status' 'title title' 'meta meta' 'who actions'; gap: 10px 12px; padding: 14px 16px; align-items: center; }
+  .main, .side { display: contents; }
+  .when { grid-area: when; flex-direction: row; justify-content: flex-start; align-self: center; gap: 8px; padding: 0; background: none; font-size: 15px; }
+  .mon { order: 1; font-size: 13px; color: #01553d; }
+  .day { order: 0; font-size: 15px; font-weight: 600; }
+  .time { order: 2; margin: 0; padding-left: 8px; border-left: 1px solid #c9d6d0; font-size: 14px; }
+  .status { grid-area: status; justify-self: end; }
+  .title { grid-area: title; font-size: 21px; }
+  .meta { grid-area: meta; flex-direction: column; gap: 4px; }
+  .who { grid-area: who; }
+  .actions { grid-area: actions; justify-self: end; }
+  .meta, .who { margin-top: -2px; }
+}
 @media (max-width: 420px) { .edit span { display: none; } .edit { width: 38px; padding: 0; } .who em { display: none; } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { translate: none; } }
