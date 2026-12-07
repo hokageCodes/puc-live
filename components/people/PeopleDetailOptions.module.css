@@ -1,0 +1,154 @@
+.page {
+  --ink: #173e32;
+  --muted: #4b5f55;
+  --accent: #07533d;
+  --paper: #f7f7f4;
+  min-height: 100vh;
+  padding-bottom: 100px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.previewBar {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px max(20px, calc((100vw - 1180px) / 2));
+  border-bottom: 1px solid #d9e0da;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 4px 18px rgb(17 39 30 / 5%);
+  backdrop-filter: blur(12px);
+}
+.previewCopy { flex: none; }
+.previewCopy span { display: block; color: #315b49; font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.previewCopy p { margin-top: 2px; color: #52645a; font-size: 12px; }
+.optionList { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 3px; scrollbar-width: thin; }
+.optionList button { display: inline-flex; min-height: 40px; flex: none; align-items: center; gap: 7px; padding: 0 12px; border: 1px solid transparent; border-radius: 999px; color: #34483c; font-size: 12px; transition: background .18s, color .18s, border-color .18s; }
+.optionList button span { color: #738078; font-size: 10px; font-variant-numeric: tabular-nums; }
+.optionList button:hover { border-color: #d6dfd8; background: #f5f7f4; }
+.optionList button[aria-pressed='true'] { background: #07533d; color: #fff; }
+.optionList button[aria-pressed='true'] span { color: #c7dfd2; }
+.optionList button:focus-visible, .back:focus-visible, .contactDetails a:focus-visible { outline: 3px solid #cc9d62; outline-offset: 3px; }
+
+.canvas { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding-top: 36px; }
+.back { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; color: #4b5d53; font-size: 13px; }
+.back span { font-size: 18px; }
+.kicker { color: #527060; font-size: 11px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+.position { margin-top: 12px; color: #436052; font-size: 16px; line-height: 1.5; }
+.portrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.portraitFallback { display: grid; width: 100%; height: 100%; place-items: center; background: linear-gradient(145deg, #dfe9e2, #b6c9bc); color: #07533d; font-family: Georgia, serif; font-size: clamp(40px, 7vw, 86px); }
+.editorialHero { display: grid; grid-template-columns: minmax(260px, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(40px, 8vw, 112px); margin: 42px auto 76px; max-width: 970px; }
+.editorialImage { height: clamp(340px, 43vw, 520px); overflow: hidden; background: #e0e8e1; }
+.editorialIdentity h1, .classicCard h1, .statementText h1, .directoryAside h1, .minimalHeader h1 { margin-top: 18px; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(42px, 6vw, 74px); font-weight: 400; letter-spacing: -.045em; line-height: .98; }
+.rule { width: 58px; height: 1px; margin: 26px 0 20px; background: #9eaf9f; }
+.contactDetails { display: grid; justify-items: start; gap: 12px; margin-top: 25px; color: #40574b; font-size: 14px; }
+.contactDetails a, .contactDetails p { display: flex; min-height: 28px; align-items: center; gap: 10px; overflow-wrap: anywhere; }
+.contactDetails a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.contactDetails span { width: 17px; flex: none; color: #527664; font-size: 16px; text-align: center; }
+.editorialLower { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(220px, .7fr); gap: clamp(44px, 8vw, 100px); max-width: 970px; margin: 0 auto; padding-top: 42px; border-top: 1px solid #d7ddd7; }
+.sectionHeading { margin-bottom: 28px; }
+.sectionHeading > p { margin-bottom: 8px; color: #527060; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+.sectionHeading h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 34px; font-weight: 400; letter-spacing: -.02em; }
+.biography { min-width: 0; }
+.biography > p { max-width: 66ch; margin: 0 0 18px; color: #394c41; font-size: 16px; line-height: 1.9; white-space: pre-line; }
+.areas { margin-top: 12px; }
+.areas h2 { margin-bottom: 17px; font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: 400; }
+.areas ul { display: grid; gap: 9px; padding: 0; list-style: none; }
+.areas li { padding: 10px 0; border-bottom: 1px solid #d9e0da; color: #40574b; font-size: 14px; line-height: 1.45; }
+
+/* 02 — a familiar portrait and centered profile card. */
+.variant2 { --paper: #f1f3f0; }
+.classicLayout { display: grid; grid-template-columns: minmax(260px, .72fr) minmax(0, 1.28fr); align-items: start; gap: clamp(42px, 7vw, 92px); max-width: 960px; margin: 48px auto 0; }
+.classicCard { display: flex; flex-direction: column; align-items: center; padding: 34px 28px; border: 1px solid #e0e5e0; background: #fff; text-align: center; box-shadow: 0 18px 48px rgb(35 57 43 / 7%); }
+.classicCard > .portrait, .classicCard > .portraitFallback { width: 180px; height: 180px; margin-bottom: 28px; border-radius: 50%; }
+.classicCard .kicker { font-size: 10px; }
+.classicCard h1 { margin-top: 13px; font-size: clamp(34px, 4vw, 48px); line-height: 1.05; }
+.classicCard .position { margin-top: 8px; }
+.classicCard .contactDetails { width: 100%; margin-top: 26px; padding-top: 22px; border-top: 1px solid #e4e8e4; text-align: left; }
+.classicContent { padding-top: 18px; }
+.classicContent .areas { margin-top: 42px; padding-top: 34px; border-top: 1px solid #d5ddd6; }
+
+/* 03 — a strong green statement panel with a large portrait. */
+.variant3 { --paper: #f7f7f4; }
+.statementHero { position: relative; display: grid; min-height: 470px; grid-template-columns: 1fr minmax(250px, .72fr); align-items: center; gap: 7%; margin-top: 34px; padding: clamp(32px, 6vw, 74px); overflow: hidden; background: #07533d; color: white; }
+.statementText { position: relative; z-index: 1; }
+.statementText .kicker, .statementText .position, .statementText .contactDetails { color: #d4e5db; }
+.statementText h1 { max-width: 9ch; margin-top: 24px; font-size: clamp(48px, 7vw, 86px); }
+.statementHero > .portrait, .statementHero > .portraitFallback { height: clamp(330px, 39vw, 460px); }
+.statementHero > .portraitFallback { background: #dce9df; }
+.statementText .contactDetails { gap: 8px; margin-top: 30px; }
+.statementText .contactDetails span { color: #d4e5db; }
+.statementIndex { position: absolute; right: 24px; bottom: 18px; color: rgb(255 255 255 / 60%); font-size: 9px; letter-spacing: .2em; }
+.statementLower { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(200px, .7fr); gap: 8%; max-width: 920px; margin: 58px auto 0; }
+.variant3 .sectionHeading > p, .variant3 .areas li { color: #496455; }
+
+/* 04 — a compact professional directory with a persistent contact rail. */
+.variant4 { --paper: #fff; }
+.directoryLayout { display: grid; grid-template-columns: minmax(235px, .7fr) minmax(0, 1.3fr); gap: clamp(42px, 8vw, 108px); max-width: 960px; margin: 38px auto 0; }
+.directoryAside { align-self: start; padding-right: 26px; border-right: 1px solid #e1e6e2; }
+.directoryAside > .portrait, .directoryAside > .portraitFallback { height: 310px; margin-bottom: 26px; }
+.directoryAside h1 { margin-top: 14px; font-size: clamp(38px, 4vw, 52px); }
+.directoryAside .position { margin-top: 8px; font-size: 14px; }
+.contactCompact { gap: 8px; margin-top: 20px; font-size: 13px; }
+.areasCompact { margin-top: 32px; }
+.areasCompact h2 { font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.areasCompact li { padding: 7px 0; font-size: 13px; }
+.directoryContent { padding-top: 24px; }
+
+/* 05 — restrained type, open spacing, and a simple square portrait. */
+.variant5 { --paper: #fafaf8; }
+.minimalLayout { max-width: 940px; margin: 50px auto 0; }
+.minimalHeader { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-bottom: 40px; border-bottom: 1px solid #dbe1db; }
+.minimalHeader h1 { max-width: 12ch; margin-top: 14px; font-size: clamp(44px, 6vw, 72px); }
+.minimalHeader > .portrait, .minimalHeader > .portraitFallback { width: clamp(150px, 22vw, 250px); height: clamp(180px, 27vw, 300px); flex: none; }
+.minimalGrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(210px, .65fr); gap: clamp(38px, 8vw, 92px); padding-top: 42px; }
+.minimalGrid .biography > p { font-size: 15px; line-height: 1.85; }
+.biographyCompact .sectionHeading { margin-bottom: 22px; }
+.minimalGrid aside { padding-top: 10px; }
+.minimalGrid .contactDetails { margin-top: 0; padding-bottom: 26px; border-bottom: 1px solid #dbe1db; }
+.minimalGrid .areas { margin-top: 28px; }
+
+@media (max-width: 760px) {
+  .previewBar { position: relative; align-items: flex-start; flex-direction: column; gap: 10px; padding: 12px 16px 10px; }
+  .previewCopy { display: flex; align-items: baseline; gap: 9px; }
+  .previewCopy p { font-size: 11px; }
+  .optionList { width: 100%; margin: 0 -2px; }
+  .optionList button { min-height: 38px; padding: 0 11px; }
+  .canvas { width: min(100% - 36px, 600px); padding-top: 22px; }
+  .editorialHero, .classicLayout, .editorialLower, .statementLower, .directoryLayout, .minimalGrid { grid-template-columns: 1fr; }
+  .editorialHero { gap: 28px; margin: 24px auto 48px; }
+  .editorialImage { height: min(115vw, 440px); }
+  .editorialIdentity h1 { font-size: clamp(46px, 12vw, 68px); }
+  .editorialLower { gap: 34px; padding-top: 32px; }
+  .classicLayout { gap: 38px; margin-top: 28px; }
+  .classicCard { padding: 28px 22px; }
+  .classicContent { padding-top: 0; }
+  .statementHero { grid-template-columns: 1fr; gap: 26px; margin-top: 22px; padding: 30px 24px 50px; }
+  .statementText h1 { max-width: 12ch; font-size: clamp(48px, 12vw, 70px); }
+  .statementHero > .portrait, .statementHero > .portraitFallback { height: min(100vw, 420px); }
+  .statementLower { gap: 30px; margin-top: 38px; }
+  .directoryLayout { gap: 36px; margin-top: 25px; }
+  .directoryAside { padding-right: 0; border-right: 0; }
+  .directoryAside > .portrait, .directoryAside > .portraitFallback { width: min(100%, 360px); height: min(112vw, 380px); }
+  .directoryContent { padding-top: 0; }
+  .minimalLayout { margin-top: 28px; }
+  .minimalHeader { align-items: flex-start; }
+  .minimalHeader h1 { font-size: clamp(42px, 11vw, 62px); }
+  .minimalHeader > .portrait, .minimalHeader > .portraitFallback { width: 112px; height: 140px; }
+  .minimalGrid { gap: 34px; padding-top: 32px; }
+  .page { padding-bottom: 64px; }
+}
+
+@media (max-width: 420px) {
+  .previewCopy { display: block; }
+  .minimalHeader { gap: 16px; }
+  .minimalHeader > .portrait, .minimalHeader > .portraitFallback { width: 92px; height: 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .optionList button { transition: none; }
+}

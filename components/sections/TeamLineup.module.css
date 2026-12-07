@@ -4,21 +4,25 @@
 /* Three above two. Cards stay narrower than the photos, so they are not enlarged. */
 .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 24px; max-width: 900px; margin: 0 auto; padding: 0 20px; }
 .grid li { width: min(100%, 264px); }
-.card { display: block; position: relative; aspect-ratio: 4 / 5; }
+.card { display: block; position: relative; aspect-ratio: 4 / 5; border-radius: 18px; }
+.card:focus-visible { outline: 3px solid #07533d; outline-offset: 4px; }
 .photo { display: block; position: absolute; inset: 0; overflow: hidden; border-radius: 18px; background: #e8ecea; }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 
 /* The name sits in a piece cut out of the card, with curved joins either side. */
-.tab { position: absolute; left: 0; bottom: 0; min-width: 72%; max-width: 92%; padding: 14px 20px 2px 0; background: #fff; border-top-right-radius: 20px; transition: padding 0.3s; }
+.tab { position: absolute; left: 0; bottom: 0; min-width: 72%; max-width: 96%; padding: 14px 20px 8px 0; background: #fff; border-top-right-radius: 20px; transition: padding 0.3s; }
 .tab::before, .tab::after { content: ''; position: absolute; width: 20px; height: 20px; background: radial-gradient(circle at 100% 0, transparent 20px, #fff 20.5px); }
 .tab::before { left: 0; bottom: 100%; }
 .tab::after { left: 100%; bottom: 0; }
 .name { display: block; font-size: 19px; line-height: 1.2; }
 .role { display: block; margin-top: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: #4b5563; }
+.view { display: inline-flex; min-height: 30px; align-items: center; gap: 7px; margin-top: 9px; color: #07533d; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.view span { font-size: 14px; transition: transform .2s ease; }
 /* Hover lifts the name rather than zooming the photo, which would soften it. */
 .card:hover .tab, .card:focus-visible .tab { padding-top: 22px; }
+.card:hover .view span, .card:focus-visible .view span { transform: translate(2px, -2px); }
 
 .all { padding-top: 56px; text-align: center; }
 .all a { display: inline-flex; gap: 12px; padding: 15px 28px; background: #01553d; color: #fff; font-size: 17px; }
 .all a:hover { background: #014634; }
-@media (prefers-reduced-motion: reduce) { .tab { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tab, .view span { transition: none; } }

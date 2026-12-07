@@ -23,6 +23,7 @@ export default function PersonCard({ member, role }) {
       <span className={s.tab}>
         <span className={s.name}>{member.firstName} {member.lastName}</span>
         <span className={s.role}>{role}</span>
+        <span className={s.view}>View full profile <span aria-hidden="true">↗</span></span>
       </span>
     </Link>
   );

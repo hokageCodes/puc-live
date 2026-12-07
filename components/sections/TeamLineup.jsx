@@ -36,6 +36,7 @@ export default function TeamLineup({ initialPeople }) {
               <span className={s.tab}>
                 <span className={s.name}>{p.name}</span>
                 <span className={s.role}>{p.role}</span>
+                <span className={s.view}>View full profile <span aria-hidden="true">↗</span></span>
               </span>
             </Link>
           </li>
