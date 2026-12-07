@@ -3,6 +3,9 @@
 import { useEffect, useState, useRef } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Index from './nav/Index';
+// The article editor's styles load with the admin shell, so its menus are styled the first time it opens.
+import '@blocknote/core/fonts/inter.css';
+import '@blocknote/mantine/style.css';
 import { AdminThemeProvider } from './AdminThemeContext';
 import { AdminAuthProvider, useAdminAuth } from './AdminAuthContext';
 

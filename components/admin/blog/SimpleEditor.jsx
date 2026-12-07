@@ -4,10 +4,9 @@ import { useEffect, useRef } from 'react';
 import '@blocknote/core';
 import { BlockNoteView } from '@blocknote/mantine';
 import { useCreateBlockNote } from '@blocknote/react';
-import '@blocknote/core/fonts/inter.css';
-import '@blocknote/mantine/style.css';
 import { toast } from 'react-toastify';
 import { useAdminAuth } from '../../admin/AdminAuthContext';
+import { useAdminTheme } from '../AdminThemeContext';
 
 async function uploadImageToBackend(file, getAuthHeaders) {
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://puc-backend.vercel.app';
@@ -34,6 +33,7 @@ async function uploadImageToBackend(file, getAuthHeaders) {
 export default function SimpleEditor({ value, onChange }) {
   const initialised = useRef(false);
   const { getAuthHeaders } = useAdminAuth();
+  const { theme } = useAdminTheme();
 
   const editor = useCreateBlockNote({
     uploadFile: async (file) => {
@@ -63,11 +63,11 @@ export default function SimpleEditor({ value, onChange }) {
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm min-h-[420px]">
+    <div className="overflow-hidden rounded-2xl min-h-[420px]">
       <BlockNoteView
         editor={editor}
         onChange={handleChange}
-        theme="light"
+        theme={theme === 'dark' ? 'dark' : 'light'}
       />
     </div>
   );
