@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import AddUserModal from '../../../../components/admin/users/AddUserModal';
-import { Search, UserPlus, Edit2, Trash2, Eye, EyeOff, Send, ChevronLeft, ChevronRight, MoreHorizontal, CheckCircle2, Clock, CircleDashed, GripVertical, ArrowUpDown, RefreshCw } from 'lucide-react';
+import { Search, UserPlus, Edit2, Trash2, Eye, EyeOff, Send, ChevronLeft, ChevronRight, MoreHorizontal, CheckCircle2, Clock, CircleDashed, GripVertical, ArrowUpDown, RefreshCw, MapPin, Check, Minus } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { getImageUrl } from '../../../../lib/getImageUrl';
 import { useAdminAuth } from '../../../../components/admin/AdminAuthContext';
@@ -39,6 +39,12 @@ const getStatus = (p) => {
   return { key: 'pending', label: 'Pending', since: null };
 };
 
+const STATUS_NOTE = {
+  active: (since) => (since ? `Activated ${since}` : 'Activated'),
+  invited: (since) => (since ? `Invite sent ${since}` : 'Invite sent'),
+  pending: () => 'No invite sent yet',
+};
+
 const StatusDot = ({ status }) => {
   const map = { active: CheckCircle2, invited: Clock, pending: CircleDashed };
   const Icon = map[status.key] || CircleDashed;
@@ -46,7 +52,6 @@ const StatusDot = ({ status }) => {
     <span className={t.status} data-key={status.key}>
       <Icon aria-hidden="true" />
       {status.label}
-      {status.since && <span className={t.since}>· {status.since}</span>}
     </span>
   );
 };
@@ -488,45 +493,48 @@ export default function StaffManagementPage() {
                     </div>
                   </td>
                   <td data-label="Department" className={edge}>
-                    <div>
-                      <p>{person.department?.name || <span className={t.dash}>—</span>}</p>
-                      {person.team?.name && <p className={`${t.sm} ${u.muted}`}>{person.team.name}</p>}
+                    <div className={t.cell}>
+                      <p className={t.primary}>{person.department?.name || <span className={t.dash}>—</span>}</p>
+                      {person.team?.name && <p className={t.secondary}>{person.team.name}</p>}
                       {roles.length > 0 && (
-                        <div className={t.chips}>
-                          {roles.map((r) => <span key={r} className={t.chip}>{ROLE_LABELS[r] || r}</span>)}
-                        </div>
+                        <p className={t.roles}>{roles.map((r) => ROLE_LABELS[r] || r).join(' · ')}</p>
                       )}
                     </div>
                   </td>
                   <td data-label="Office" className={edge}>
                     {person.officeLocation ? (
-                      <span className={t.chip} data-tone="info">{OFFICE_LOCATION_LABELS[person.officeLocation] || person.officeLocation}</span>
+                      <span className={t.office}>
+                        <MapPin aria-hidden="true" />
+                        {OFFICE_LOCATION_LABELS[person.officeLocation] || person.officeLocation}
+                      </span>
                     ) : (
                       <span className={t.dash}>—</span>
                     )}
                   </td>
                   <td data-label="Practice areas" className={edge}>
                     {pas.length > 0 ? (
-                      <div className={`${t.chips}`}>
-                        {pas.slice(0, 3).map((a) => {
-                          const k = typeof a === 'object' ? a._id : a;
-                          const l = typeof a === 'object' ? a.name : a;
-                          return <span key={k} className={t.chip} data-tone="good">{l}</span>;
-                        })}
-                        {pas.length > 3 && <span className={t.chip}>+{pas.length - 3}</span>}
+                      <div className={t.cell}>
+                        <p className={t.primary} title={pas.map((a) => (typeof a === 'object' ? a.name : a)).join(', ')}>
+                          {pas.slice(0, 2).map((a) => (typeof a === 'object' ? a.name : a)).join(', ')}
+                        </p>
+                        {pas.length > 2 && <p className={t.secondary}>+{pas.length - 2} more</p>}
                       </div>
                     ) : (
                       <span className={t.dash}>—</span>
                     )}
                   </td>
                   <td data-label="Account" className={edge}>
-                    <div>
+                    <div className={t.cell}>
                       <StatusDot status={status} />
-                      <p className={`${t.sm} ${u.muted}`}>Leave: {person.leaveEnabled !== false ? 'enabled' : 'disabled'}</p>
+                      <p className={t.secondary}>{STATUS_NOTE[status.key](status.since)}</p>
+                      <p className={t.leave} data-on={person.leaveEnabled !== false}>
+                        {person.leaveEnabled !== false ? <Check aria-hidden="true" /> : <Minus aria-hidden="true" />}
+                        Leave {person.leaveEnabled !== false ? 'enabled' : 'disabled'}
+                      </p>
                     </div>
                   </td>
                   <td data-label="Site" className={edge}>
-                    <span className={t.chip} data-tone={visible ? 'good' : undefined}>
+                    <span className={t.site} data-on={visible}>
                       {visible ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}
                       {visible ? 'Live' : 'Hidden'}
                     </span>

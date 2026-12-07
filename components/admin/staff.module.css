@@ -49,14 +49,26 @@ img.avatar { background: none; }
 :global([data-admin-theme='dark']) .chip[data-tone='good'] { background: #064e3b; color: #a7f3d0; }
 :global([data-admin-theme='dark']) .chip[data-tone='info'] { background: #172554; color: #bfdbfe; }
 .dash { color: var(--muted); }
+.cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.primary { font-size: 16px; line-height: 1.3; color: var(--text); overflow-wrap: anywhere; }
+.secondary { font-size: 14px; line-height: 1.3; color: var(--muted); }
+.roles { font-size: 13px; letter-spacing: .04em; color: var(--ink); }
+.office { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; color: var(--text); }
+.office svg { width: 16px; height: 16px; flex: none; color: var(--ink); }
+.leave { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.leave svg { width: 14px; height: 14px; }
+.leave[data-on='true'] { color: var(--text); }
+.leave[data-on='true'] svg { color: var(--ink); }
+.site { display: inline-flex; align-items: center; gap: 7px; font-size: 15.5px; color: var(--muted); }
+.site svg { width: 17px; height: 17px; }
+.site[data-on='true'] { color: var(--ink); }
 .sm { font-size: 13.5px; }
-.status { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; }
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 600; }
 .status svg { width: 16px; height: 16px; }
 .status[data-key='active'] { color: var(--ink); }
 .status[data-key='invited'] { color: #b45309; }
 .status[data-key='pending'] { color: var(--muted); }
 :global([data-admin-theme='dark']) .status[data-key='invited'] { color: #fbbf24; }
-.since { color: var(--muted); }
 
 /* Row actions */
 .menuWrap { position: relative; display: inline-block; }
@@ -113,7 +125,7 @@ img.avatar { background: none; }
   .table td[data-label]:not(:first-child)::before { content: attr(data-label); flex: none; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
   .table td > * { max-width: 70%; text-align: right; }
   .table td:first-child > * { max-width: none; text-align: left; }
-  .table td .chips { justify-content: flex-end; }
+  .table td .cell { align-items: flex-end; }
   .table td.right { justify-content: flex-end; }
   .table td.right > * { max-width: none; }
   .menu { right: 0; }
