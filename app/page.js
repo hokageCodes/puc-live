@@ -6,12 +6,12 @@ import TeamSection from "../components/sections/TeamSection";
 
 export default function Home() {
   return (
-    <main className="relative">
+    <div className="relative">
       <HeroSection />
       <AboutSection />
       <ValuesSection />
       <PracticeAreasSection />
       <TeamSection />
-    </main>
+    </div>
   );
 }

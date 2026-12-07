@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import ArticleActions from './ArticleActions';
+import { sized, srcSet } from '../../../lib/cloudinary';
 import ArticleBody from './ArticleBody';
 import ArticleTags from './ArticleTags';
 import { readingTime } from './useArticle';
@@ -41,7 +42,7 @@ export default function ArticleBrief({ article }) {
           )}
           <ArticleActions article={article} className={s.actions} />
         </header>
-        {blog.coverImage && <figure className={s.cover}><img src={blog.coverImage} alt="" fetchPriority="high" /></figure>}
+        {blog.coverImage && <figure className={s.cover}><img src={sized(blog.coverImage, 1200)} srcSet={srcSet(blog.coverImage, [600, 900, 1200, 1800])} sizes="(min-width: 940px) 800px, 94vw" alt="" fetchPriority="high" /></figure>}
         <ArticleBody ref={body} html={blog.content} className={s.doc} />
         <ArticleTags tags={blog.tags} className={s.tags} />
         <footer className={s.foot}><Link href="/news">← Back to All Posts</Link></footer>

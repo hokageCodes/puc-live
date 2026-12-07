@@ -13,7 +13,7 @@ const ContactPage = () => {
   const closeModal = () => setIsModalOpen(false);
 
   return (
-    <main className="text-white">
+    <div className="text-white">
       <ContactHero onContact={openModal} />
 
       <ContactLocations />
@@ -21,7 +21,7 @@ const ContactPage = () => {
       <ContactRecruitment />
 
       {isModalOpen && <ContactModal closeModal={closeModal} />}
-    </main>
+    </div>
   );
 };
 

@@ -20,7 +20,7 @@ export default function AdminWrapper({ children, practices }) {
   return (
     <>
       <NavBar practices={practices} />
-      {children}
+      <main id="main-content">{children}</main>
       <Footer />
     </>
   );

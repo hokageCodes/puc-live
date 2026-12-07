@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import TopicFilter from './TopicFilter';
+import { sized, srcSet } from '../../lib/cloudinary';
 import s from './NewsIndex.module.css';
 
 const date = (p) =>
@@ -14,7 +15,14 @@ function Card({ post, lead, onTopic }) {
   return (
     <article className={`${s.card} ${lead ? s.lead : ''}`}>
       <div className={s.photo}>
-        <img src={post.coverImage} alt="" loading={lead ? 'eager' : 'lazy'} fetchPriority={lead ? 'high' : undefined} />
+        <img
+          src={sized(post.coverImage, lead ? 1200 : 900)}
+          srcSet={srcSet(post.coverImage)}
+          sizes={lead ? '(min-width: 900px) 55vw, 100vw' : '(min-width: 900px) 50vw, 100vw'}
+          alt=""
+          loading={lead ? 'eager' : 'lazy'}
+          fetchPriority={lead ? 'high' : undefined}
+        />
       </div>
       <div className={s.body}>
         <p className={s.meta}>
