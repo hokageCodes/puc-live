@@ -1,0 +1,24 @@
+.cal { display: flex; flex-direction: column; gap: 10px; color: #01553d; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.head b { font-weight: 400; font-size: 20px; }
+.head button { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #eaf2ee; color: #01553d; font-size: 22px; line-height: 1; cursor: pointer; transition: background .2s, color .2s; }
+.head button:hover { background: #01553d; color: #fff; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 12px; letter-spacing: .1em; color: #6b7280; }
+.grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.blank { aspect-ratio: 1; }
+.day { position: relative; display: grid; place-items: center; aspect-ratio: 1; min-height: 40px; border-radius: 12px; background: #f6f9f7; color: #1f2937; font-size: 16px; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; font-variant-numeric: tabular-nums; }
+.day:hover { background: #e3eee9; }
+.day[data-today='true'] { box-shadow: inset 0 0 0 2px #01553d; }
+.day[data-selected='true'] { background: #01553d; color: #fff; box-shadow: 0 3px 0 #013d2d; }
+.day i { position: absolute; right: 3px; top: 3px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: #02694d; color: #fff; font-style: normal; font-size: 10.5px; line-height: 17px; text-align: center; }
+.day[data-selected='true'] i { background: #fff; color: #01553d; }
+.day:focus-visible, .head button:focus-visible, .today:focus-visible { outline: 3px solid #01553d; outline-offset: 2px; }
+.today { align-self: flex-start; padding: 8px 16px; border-radius: 999px; background: #eaf2ee; color: #01553d; font-size: 14.5px; cursor: pointer; }
+.today:hover { background: #01553d; color: #fff; }
+.cal[data-compact='true'] .head b { font-size: 16.5px; }
+.cal[data-compact='true'] .head button { width: 30px; height: 30px; font-size: 18px; }
+.cal[data-compact='true'] .grid { gap: 2px; }
+.cal[data-compact='true'] .day { min-height: 0; border-radius: 8px; font-size: 13px; }
+.cal[data-compact='true'] .day i { min-width: 13px; height: 13px; line-height: 13px; font-size: 8.5px; padding: 0 3px; right: 1px; top: 1px; }
+.cal[data-compact='true'] .week { font-size: 10.5px; }
+@media (prefers-reduced-motion: reduce) { .day, .head button { transition: none; } }

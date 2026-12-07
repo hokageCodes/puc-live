@@ -1,0 +1,15 @@
+.trigger { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 46px; padding: 0 20px; border-radius: 999px; background: #fff; color: #01553d; font-size: 16px; cursor: pointer; box-shadow: inset 0 0 0 1.5px #01553d, 0 4px 0 #c9d6d0; transition: background .2s, color .2s, translate .2s; }
+.trigger svg { width: 18px; height: 18px; }
+.trigger:hover { background: #01553d; color: #fff; translate: 0 -2px; }
+.trigger:focus-visible { outline: 3px solid #01553d; outline-offset: 3px; }
+.overlay { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgb(1 36 27 / .55); backdrop-filter: blur(4px); animation: fade .2s ease-out both; }
+.panel { position: relative; width: min(100%, 420px); padding: 60px 20px 20px; border-radius: 24px; background: #fff; box-shadow: 0 10px 0 #c9d6d0, 0 60px 80px -30px rgb(0 0 0 / .6); animation: rise .3s cubic-bezier(.2, .8, .2, 1) both; }
+.close { position: absolute; right: 14px; top: 12px; z-index: 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #f3f6f4; color: #01553d; cursor: pointer; }
+.close:hover { background: #01553d; color: #fff; }
+.close svg { width: 17px; height: 17px; }
+.panel :global(div) { max-width: 100%; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 22px; scale: .97; } }
+@media (max-width: 520px) { .overlay { align-items: flex-end; padding: 8px; } }
+@media (max-width: 479px) { .trigger { width: 46px; padding: 0; } .trigger span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .overlay, .panel { animation: none; } .trigger { transition: none; } }

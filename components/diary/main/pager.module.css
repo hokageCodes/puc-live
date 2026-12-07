@@ -1,0 +1,13 @@
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 8px; padding-top: 18px; border-top: 1px solid #d3ddd8; color: #01553d; }
+.range { font-size: 15px; color: #4b5563; font-variant-numeric: tabular-nums; }
+.controls { display: flex; align-items: center; gap: 8px; }
+.controls ol { display: flex; align-items: center; gap: 4px; list-style: none; }
+.controls button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 42px; height: 42px; padding: 0 12px; border-radius: 999px; background: #eaf2ee; color: #01553d; font-size: 15.5px; cursor: pointer; transition: background .2s, color .2s, opacity .2s; font-variant-numeric: tabular-nums; }
+.controls button:hover:not(:disabled) { background: #01553d; color: #fff; }
+.controls button:disabled { opacity: .4; cursor: default; }
+.controls button[aria-current='page'] { background: linear-gradient(#02694d, #01553d); color: #fff; box-shadow: 0 3px 0 #013d2d; }
+.controls button:focus-visible { outline: 3px solid #01553d; outline-offset: 2px; }
+.controls svg { width: 18px; height: 18px; }
+.gap { display: inline-grid; place-items: center; min-width: 24px; color: #6b7280; }
+@media (max-width: 599px) { .controls button span { display: none; } .pager { justify-content: center; } .range { width: 100%; text-align: center; } .controls { flex-wrap: wrap; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .controls button { transition: none; } }
