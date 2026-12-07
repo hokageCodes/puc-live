@@ -141,7 +141,6 @@ export default function DiaryLoginPage() {
       </div>
 
       <nav className={s.links} aria-label="Account help">
-        <Link href="/leave/activate">Activate account</Link>
         <Link href="/leave/forgot">Forgot password?</Link>
       </nav>
     </main>
