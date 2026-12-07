@@ -6,6 +6,8 @@
 
 .card { border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 6px 0 var(--edge), 0 28px 36px -28px var(--glow); }
 .pad { padding: clamp(18px, 2.4vw, 28px) 8px; }
+/* Desktop: px-4 (16px). The admin layout already adds 8px around the page. */
+@media (min-width: 1024px) { .page { padding-inline: 8px; } .pad { padding-inline: 16px; } }
 
 .eyebrow { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
 .title { font-weight: 400; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.05; color: var(--ink); overflow-wrap: anywhere; }
