@@ -2,10 +2,10 @@
 .root { --ink: #01553d; --ink2: #02694d; --ink3: #013d2d; --card: #fff; --soft: #f3f6f4; --line: #d3ddd8; --edge: #e3ebe7; --edge2: #c9d6d0; --text: #0f172a; --muted: #475569; --glow: rgb(1 85 61 / .35); --on: #fff; }
 :global([data-admin-theme='dark']) .root { --ink: #34d399; --ink2: #6ee7b7; --ink3: #10b981; --card: #0f172a; --soft: #111c2d; --line: #1e293b; --edge: #1b2740; --edge2: #26344e; --text: #e2e8f0; --muted: #94a3b8; --glow: rgb(0 0 0 / .6); --on: #022c22; }
 
-.page { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 32px); width: min(100%, 1400px); margin-inline: auto; padding: clamp(16px, 3vw, 40px); color: var(--text); }
+.page { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 32px); width: min(100%, 1400px); margin-inline: auto; padding: clamp(16px, 3vw, 40px) 0; color: var(--text); }
 
 .card { border-radius: 22px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 6px 0 var(--edge), 0 28px 36px -28px var(--glow); }
-.pad { padding: clamp(18px, 2.4vw, 28px); }
+.pad { padding: clamp(18px, 2.4vw, 28px) 8px; }
 
 .eyebrow { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
 .title { font-weight: 400; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.05; color: var(--ink); overflow-wrap: anywhere; }
