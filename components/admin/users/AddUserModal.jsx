@@ -1,7 +1,10 @@
 'use client';
 import { useState, useEffect, useLayoutEffect, useMemo } from 'react';
 import { toast } from 'react-toastify';
+import { Check } from 'lucide-react';
 import { useAdminAuth } from '../AdminAuthContext';
+import u from '../ui.module.css';
+import m from './modal.module.css';
 
 const DIVISIONS = [
   { value: 'legal', label: 'Legal (Website-facing)' },
@@ -30,6 +33,12 @@ const ROLE_LABELS = {
   hr: 'HR',
   admin: 'Admin',
 };
+
+function Switch({ on, onToggle, labelId }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} aria-labelledby={labelId} className={m.switch} onClick={onToggle}><i /></button>
+  );
+}
 
 export default function AddUserModal({ onClose, onSaved, departments, teams, practiceAreas, allStaff = [], editingStaff }) {
   const [currentStep, setCurrentStep] = useState(1);
@@ -386,524 +395,303 @@ export default function AddUserModal({ onClose, onSaved, departments, teams, pra
   const stepCount = steps.length;
   const showCurrentPhoto = Boolean(editingStaff?.profilePhoto && !removeExistingImage && !selectedFile);
   const showPreview = Boolean(previewUrl);
-  const inputClasses = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-700 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200 transition';
-  const textareaClasses = `${inputClasses} min-h-[120px] resize-none`;
-  const sectionCardClasses = 'rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-100';
-  const badgeClasses = 'inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm';
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape' && !loading) onClose?.(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose, loading]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-900/40 backdrop-blur-sm p-6">
-      <form
-        onSubmit={handleSubmit}
-        className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-2xl ring-1 ring-slate-100"
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute right-6 top-6 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-700"
-          aria-label="Close add staff modal"
-        >
-          <span className="text-lg">×</span>
-        </button>
-
-        <div className="grid max-h-[85vh] gap-8 overflow-y-auto p-8">
-          <header className="space-y-2 pr-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-emerald-600">Team Member</p>
-            <h2 className="text-2xl font-bold text-slate-900">
+    <div className={`${u.root} ${m.scrim}`} onMouseDown={(e) => { if (e.target === e.currentTarget && !loading) onClose?.(); }}>
+      <form onSubmit={handleSubmit} className={m.sheet} role="dialog" aria-modal="true" aria-labelledby="staff-modal-title">
+        <div className={m.top}>
+          <div className={m.titles}>
+            <p className={u.eyebrow}>Team Member</p>
+            <h2 id="staff-modal-title" className={u.title} style={{ fontSize: 'clamp(26px, 3.4vw, 38px)' }}>
               {editingStaff ? 'Edit Staff Member' : 'Add Staff Member'}
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className={u.sub} style={{ fontSize: 15.5 }}>
               Capture both public-facing details and leave-management responsibilities in one place.
             </p>
-          </header>
+          </div>
+          <button type="button" onClick={onClose} className={m.close} aria-label="Close add staff modal">×</button>
+        </div>
 
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              {steps.map((step, index) => {
-                const isComplete = index + 1 < currentStep;
-                const isActive = index + 1 === currentStep;
+        <ol className={m.steps} aria-label="Progress">
+          {steps.map((step, index) => {
+            const state = index + 1 === currentStep ? 'active' : index + 1 < currentStep ? 'done' : 'todo';
+            return (
+              <li key={step.label} className={m.step} data-state={state} aria-current={state === 'active' ? 'step' : undefined} style={index < stepCount - 1 ? undefined : { flex: 'none' }}>
+                <span className={m.num}>{state === 'done' ? <Check size={18} aria-hidden="true" /> : index + 1}</span>
+                <span className={m.stepText}>
+                  <b>{step.label}</b>
+                  <span>{step.description}</span>
+                </span>
+                {index < stepCount - 1 && <span className={m.bar} data-on={index + 1 < currentStep} aria-hidden="true" />}
+              </li>
+            );
+          })}
+        </ol>
 
-                return (
-                  <div key={step.label} className="flex flex-1 items-center gap-3">
-                    <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-full border text-sm font-semibold transition ${
-                        isActive
-                          ? 'border-emerald-500 bg-emerald-500 text-white shadow shadow-emerald-200'
-                          : isComplete
-                            ? 'border-emerald-200 bg-emerald-50 text-emerald-600'
-                            : 'border-slate-200 bg-white text-slate-400'
-                      }`}
-                    >
-                    {index + 1}
-                  </div>
-                    <div className="flex flex-col">
-                      <span className={`text-sm font-semibold ${isActive ? 'text-slate-900' : 'text-slate-500'}`}>
-                        {step.label}
-                      </span>
-                      <span className="text-xs text-slate-400">{step.description}</span>
-                    </div>
-                    {index < stepCount - 1 && (
-                      <div
-                        className={`h-px flex-1 rounded-full transition ${
-                          index + 1 < currentStep ? 'bg-emerald-300' : 'bg-slate-200'
-                        }`}
-                      />
-                  )}
+        <div className={m.body}>
+          {currentStep === 1 && (
+            <section style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+              <div className={m.sectionHead}>
+                <div>
+                  <h3 className={u.h2}>Personal information</h3>
+                  <p>These details power the contact cards and staff directory listings.</p>
                 </div>
-                );
-              })}
+                {editingStaff?.staffCode && <span className={m.code}>ID · {editingStaff.staffCode}</span>}
               </div>
 
-            <div className="mt-4 grid gap-6">
-              {currentStep === 1 && (
-                <section className={`${sectionCardClasses} space-y-6`}> 
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="text-base font-semibold text-slate-900">Personal information</h3>
-                      <p className="text-sm text-slate-500">
-                        These details power the contact cards and staff directory listings.
-                      </p>
-          </div>
-                    {editingStaff?.staffCode && (
-                      <span className={`${badgeClasses} bg-emerald-50/80 text-emerald-700`}>ID · {editingStaff.staffCode}</span>
-                    )}
-        </div>
+              <div className={m.grid}>
+                <div className={m.field}>
+                  <label htmlFor="su-empid">Employee ID (optional)</label>
+                  <input id="su-empid" type="text" value={employeeId} onChange={(e) => setEmployeeId(e.target.value)} placeholder="e.g. PUC-042" />
+                </div>
+                <div className={m.field}>
+                  <label htmlFor="su-position">Position</label>
+                  <input id="su-position" type="text" value={position} onChange={(e) => setPosition(e.target.value)} required placeholder="Lead Associate" />
+                </div>
+                <div className={m.field}>
+                  <label htmlFor="su-first">First name</label>
+                  <input id="su-first" type="text" value={firstName} onChange={(e) => setFirstName(e.target.value)} required placeholder="Ada" />
+                </div>
+                <div className={m.field}>
+                  <label htmlFor="su-last">Last name</label>
+                  <input id="su-last" type="text" value={lastName} onChange={(e) => setLastName(e.target.value)} required placeholder="Obi" />
+                </div>
+                <div className={m.field}>
+                  <label htmlFor="su-email">Email address</label>
+                  <input id="su-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="ada@paulusoro.com" />
+                </div>
+                <div className={m.field}>
+                  <label htmlFor="su-phone">Phone number</label>
+                  <input id="su-phone" type="tel" value={phoneNumber} onChange={(e) => setPhoneNumber(e.target.value)} required placeholder="(+234) 801 234 5678" />
+                </div>
+                <div className={m.field}>
+                  <label htmlFor="su-gender">Gender</label>
+                  <select id="su-gender" value={gender} onChange={(e) => setGender(e.target.value)}>
+                    <option value="">Not specified</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                  <p className={m.hint}>Used for entitlements like maternity/paternity leave.</p>
+                </div>
+                <div className={m.field}>
+                  <label htmlFor="su-office">Primary office / branch</label>
+                  <select id="su-office" value={officeLocation} onChange={(e) => setOfficeLocation(e.target.value)}>
+                    {OFFICE_OPTIONS.map((opt) => (
+                      <option key={opt.value || 'unset'} value={opt.value}>{opt.label}</option>
+                    ))}
+                  </select>
+                  <p className={m.hint}>PUC Lagos, Abuja, or Uyo — used for directory and onboarding. Leave unset if not applicable yet.</p>
+                </div>
+              </div>
 
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Employee ID (optional)</label>
-                      <input
-                        type="text"
-                        className={inputClasses}
-                        value={employeeId}
-                        onChange={(e) => setEmployeeId(e.target.value)}
-                        placeholder="e.g. PUC-042"
-                      />
+              <div className={m.field}>
+                <label htmlFor="su-bio">Short bio</label>
+                <textarea id="su-bio" value={bio} onChange={(e) => setBio(e.target.value)} placeholder="Summarise their expertise and notable achievements..." />
+              </div>
+
+              <div className={m.grid}>
+                <div className={m.field}>
+                  <label htmlFor="su-division">Division</label>
+                  <select id="su-division" value={division} onChange={(e) => setDivision(e.target.value)}>
+                    {DIVISIONS.map((option) => (
+                      <option key={option.value} value={option.value}>{option.label}</option>
+                    ))}
+                  </select>
+                  <p className={m.hint}>Admin staff do not appear on the public website and route approvals directly to HR.</p>
+                </div>
+                <div className={m.field}>
+                  <span className={m.lab}>Leave access</span>
+                  <div className={m.switchRow}>
+                    <div id="su-leave-label">
+                      <b>{leaveEnabled ? 'Enabled' : 'Disabled'}</b>
+                      <span className="t" style={{ display: 'block', fontSize: 14, color: 'var(--muted)' }}>{leaveEnabled ? 'Enabled for leave management' : 'Disabled (cannot log into leave portal)'}</span>
                     </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Position</label>
-                      <input
-                        type="text"
-                        className={inputClasses}
-                        value={position}
-                        onChange={(e) => setPosition(e.target.value)}
-                        required
-                        placeholder="Lead Associate"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">First name</label>
-                      <input
-                        type="text"
-                        className={inputClasses}
-                        value={firstName}
-                        onChange={(e) => setFirstName(e.target.value)}
-                        required
-                        placeholder="Ada"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Last name</label>
-          <input
-            type="text"
-                        className={inputClasses}
-                        value={lastName}
-                        onChange={(e) => setLastName(e.target.value)}
-            required
-                        placeholder="Obi"
-          />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Email address</label>
-          <input
-            type="email"
-                        className={inputClasses}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-                        placeholder="ada@paulusoro.com"
-          />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Phone number</label>
-          <input
-            type="tel"
-                        className={inputClasses}
-            value={phoneNumber}
-            onChange={(e) => setPhoneNumber(e.target.value)}
-            required
-                        placeholder="(+234) 801 234 5678"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Gender</label>
-                      <select
-                        className={inputClasses}
-                        value={gender}
-                        onChange={(e) => setGender(e.target.value)}
-                      >
-                        <option value="">Not specified</option>
-                        <option value="male">Male</option>
-                        <option value="female">Female</option>
-                      </select>
-                      <p className="text-xs text-slate-500">Used for entitlements like maternity/paternity leave.</p>
-                    </div>
-                    <div className="space-y-2 md:col-span-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Primary office / branch</label>
-                      <select
-                        className={inputClasses}
-                        value={officeLocation}
-                        onChange={(e) => setOfficeLocation(e.target.value)}
-                      >
-                        {OFFICE_OPTIONS.map((opt) => (
-                          <option key={opt.value || 'unset'} value={opt.value}>
-                            {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                      <p className="text-xs text-slate-500">
-                        PUC Lagos, Abuja, or Uyo — used for directory and onboarding. Leave unset if not applicable yet.
-                      </p>
-                    </div>
+                    <Switch on={leaveEnabled} onToggle={() => setLeaveEnabled((prev) => !prev)} labelId="su-leave-label" />
                   </div>
+                  <p className={m.hint}>Disable access for contractors or consultants who should not request leave.</p>
+                </div>
+              </div>
 
-                  <div className="space-y-2">
-                    <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Short bio</label>
-          <textarea
-                      className={textareaClasses}
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-                      placeholder="Summarise their expertise and notable achievements..."
-                    />
-                  </div>
-
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Division</label>
-                      <select
-                        className={inputClasses}
-                        value={division}
-                        onChange={(e) => setDivision(e.target.value)}
-                      >
-                        {DIVISIONS.map((option) => (
-                          <option key={option.value} value={option.value}>
-                            {option.label}
-                          </option>
-                        ))}
-                      </select>
-                      <p className="text-xs text-slate-500">
-                        Admin staff do not appear on the public website and route approvals directly to HR.
-                      </p>
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Leave access</label>
-                      <button
-                        type="button"
-                        onClick={() => setLeaveEnabled((prev) => !prev)}
-                        className={`w-full rounded-full border px-4 py-2 text-sm font-medium transition ${
-                          leaveEnabled
-                            ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                            : 'border-slate-200 bg-slate-100 text-slate-500'
-                        }`}
-                      >
-                        {leaveEnabled ? 'Enabled for leave management' : 'Disabled (cannot log into leave portal)'}
+              <div className={m.field}>
+                <span className={m.lab} id="su-roles">Responsibilities &amp; additional access</span>
+                <p className={m.hint}>Staff role is always included. Toggle extra responsibilities below.</p>
+                <div className={m.chips} role="group" aria-labelledby="su-roles">
+                  {ROLE_OPTIONS.map((role) => {
+                    const active = hasRole(role.value);
+                    return (
+                      <button key={role.value} type="button" className={m.chip} aria-pressed={active} onClick={() => toggleRole(role.value)} title={role.description}>
+                        {active && <Check aria-hidden="true" />}
+                        {role.label}
                       </button>
-                      <p className="text-xs text-slate-500">
-                        Disable access for contractors or consultants who should not request leave.
-                      </p>
-                    </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className={m.photo}>
+                <div className={m.field}>
+                  <span className={m.lab}>Profile photo</span>
+                  <div className={m.shot}>
+                    {(showPreview || showCurrentPhoto) ? (
+                      <img src={showPreview ? previewUrl : editingStaff.profilePhoto} alt="Profile preview" />
+                    ) : (
+                      <div className={m.noShot}>No photo selected</div>
+                    )}
                   </div>
+                </div>
+                <div className={m.drop} style={{ alignSelf: 'end' }}>
+                  <b>Upload profile photo</b>
+                  <p>JPG or PNG, at least 600×600px for crisp results (max 5MB).</p>
+                  <input
+                    id="su-photo"
+                    type="file"
+                    accept="image/*"
+                    className={m.file}
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        setSelectedFile(file);
+                        setRemoveExistingImage(false);
+                      }
+                    }}
+                  />
+                  <label htmlFor="su-photo" className={m.pick}>Choose image…</label>
+                  {selectedFile && <p>Selected file: {selectedFile.name}</p>}
+                  {showCurrentPhoto && (
+                    <button type="button" className={`${m.link} ${m.danger}`} onClick={() => setRemoveExistingImage(true)}>Remove current photo</button>
+                  )}
+                  {removeExistingImage && !selectedFile && (
+                    <p className={m.danger}>Photo will be removed unless you upload a new one.</p>
+                  )}
+                </div>
+              </div>
+            </section>
+          )}
 
-                  <div className="space-y-3">
-                    <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Responsibilities &amp; additional access</label>
-                    <p className="text-xs text-slate-500">Staff role is always included. Toggle extra responsibilities below.</p>
-                    <div className="flex flex-wrap gap-2">
-                      {ROLE_OPTIONS.map((role) => {
-                        const active = hasRole(role.value);
-                        return (
-                          <button
-                            key={role.value}
-                            type="button"
-                            onClick={() => toggleRole(role.value)}
-                            className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
-                              active
-                                ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-sm'
-                                : 'border-slate-200 bg-white text-slate-600 hover:border-emerald-200 hover:text-emerald-700'
-                            }`}
-                            title={role.description}
-                          >
-                            {role.label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
+          {currentStep === 2 && (
+            <section style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+              <div className={m.sectionHead}>
+                <div>
+                  <h3 className={u.h2}>Website placement</h3>
+                  <p>Control where this profile appears by selecting the right department, team, and practice areas.</p>
+                </div>
+              </div>
 
-                  <div className="grid gap-4 md:grid-cols-[180px_1fr]">
-                    <div className="space-y-3">
-                      <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">Profile photo</span>
-                      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                        {(showPreview || showCurrentPhoto) ? (
-                          <img
-                            src={showPreview ? previewUrl : editingStaff.profilePhoto}
-                            alt="Profile preview"
-                            className="h-40 w-full object-cover"
-                          />
-                        ) : (
-                          <div className="flex h-40 w-full items-center justify-center bg-emerald-50 text-sm font-medium text-emerald-700">
-                            No photo selected
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    <div className="space-y-3">
-                      <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-5">
-                        <p className="text-sm font-medium text-slate-700">Upload profile photo</p>
-                        <p className="mt-1 text-xs text-slate-500">JPG or PNG, at least 600×600px for crisp results (max 5MB).</p>
-                        <label className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700">
-          <input
-            type="file"
-            accept="image/*"
-                            className="hidden"
-                            onChange={(e) => {
-                              const file = e.target.files?.[0];
-                              if (file) {
-                                setSelectedFile(file);
-                                setRemoveExistingImage(false);
-                              }
-                            }}
-                          />
-                          Choose image…
-                        </label>
-                        {selectedFile && (
-                          <p className="mt-2 text-xs text-slate-500">Selected file: {selectedFile.name}</p>
-                        )}
-                        {showCurrentPhoto && (
-                          <button
-                            type="button"
-                            className="mt-3 text-xs font-medium text-rose-600 hover:underline"
-                            onClick={() => setRemoveExistingImage(true)}
-                          >
-                            Remove current photo
-                          </button>
-                        )}
-                        {removeExistingImage && !selectedFile && (
-                          <p className="mt-2 text-xs text-rose-600">Photo will be removed unless you upload a new one.</p>
-                        )}
-                      </div>
-                    </div>
-          </div>
-                </section>
-        )}
+              <div className={m.grid}>
+                <div className={m.field}>
+                  <label htmlFor="su-dept">Primary department</label>
+                  <select id="su-dept" value={selectedDepartment} onChange={(e) => setSelectedDepartment(e.target.value)}>
+                    <option value="">Select department</option>
+                    {departments?.map((d) => (
+                      <option key={d._id} value={d._id}>{d.name}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className={m.field}>
+                  <label htmlFor="su-team">Team{teamRequiredForCourtDiary ? ' (required)' : ' (optional)'}</label>
+                  {teamRequiredForCourtDiary ? (
+                    <p className={m.hint}>Litigation court diary is visible only within the selected team (e.g. ECT/CARI vs FACT).</p>
+                  ) : null}
+                  <select id="su-team" value={selectedTeam} onChange={(e) => setSelectedTeam(e.target.value)} disabled={!selectedDepartment}>
+                    <option value="">Select team</option>
+                    {selectedTeamOptionFallback && (
+                      <option value={selectedTeamOptionFallback._id}>{selectedTeamOptionFallback.name}</option>
+                    )}
+                    {filteredTeams?.map((t) => (
+                      <option key={t._id} value={t._id}>{t.name}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
 
-        {currentStep === 2 && (
-                <section className={`${sectionCardClasses} space-y-6`}>
-          <div>
-                    <h3 className="text-base font-semibold text-slate-900">Website placement</h3>
-                    <p className="text-sm text-slate-500">
-                      Control where this profile appears by selecting the right department, team, and practice areas.
-                    </p>
-                  </div>
+              <div className={m.field}>
+                <span className={m.lab} id="su-areas">Practice areas</span>
+                <div className={m.areas} role="group" aria-labelledby="su-areas">
+                  {practiceAreas?.length ? (
+                    practiceAreas.map((pa) => {
+                      const id = pa._id || pa.id;
+                      const isSelected = selectedPracticeAreas.includes(id);
+                      return (
+                        <button key={id} type="button" className={m.area} aria-pressed={isSelected} onClick={() => togglePracticeArea(id)}>
+                          <span>{pa.name || pa.label}</span>
+                          <span className={m.tick} aria-hidden="true"><Check /></span>
+                        </button>
+                      );
+                    })
+                  ) : (
+                    <p className={m.hint}>No practice areas configured yet.</p>
+                  )}
+                </div>
+              </div>
 
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Primary department</label>
-          <select
-                        className={inputClasses}
-            value={selectedDepartment}
-            onChange={(e) => setSelectedDepartment(e.target.value)}
-          >
-                        <option value="">Select department</option>
-            {departments?.map((d) => (
-              <option key={d._id} value={d._id}>
-                {d.name}
-              </option>
-            ))}
-          </select>
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                        Team{teamRequiredForCourtDiary ? ' (required)' : ' (optional)'}
-                      </label>
-                      {teamRequiredForCourtDiary ? (
-                        <p className="text-xs text-slate-500">
-                          Litigation court diary is visible only within the selected team (e.g. ECT/CARI vs FACT).
-                        </p>
-                      ) : null}
-          <select
-                        className={`${inputClasses} ${!selectedDepartment ? 'cursor-not-allowed bg-slate-100 text-slate-400' : ''}`}
-            value={selectedTeam}
-            onChange={(e) => setSelectedTeam(e.target.value)}
-            disabled={!selectedDepartment}
-          >
-                        <option value="">Select team</option>
-            {selectedTeamOptionFallback && (
-              <option value={selectedTeamOptionFallback._id}>{selectedTeamOptionFallback.name}</option>
-            )}
-            {filteredTeams?.map((t) => (
-              <option key={t._id} value={t._id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-                    </div>
-                  </div>
+              <div className={m.grid}>
+                <div className={m.field}>
+                  <label htmlFor="su-lead">Team lead</label>
+                  <select id="su-lead" value={selectedTeamLeadId} onChange={(e) => setSelectedTeamLeadId(e.target.value)}>
+                    <option value="">No team lead</option>
+                    {reportingOptions.map((staffMember) => (
+                      <option key={staffMember._id} value={staffMember._id}>
+                        {`${staffMember.staffCode || ''} ${staffMember.firstName} ${staffMember.lastName}`.trim()}
+                      </option>
+                    ))}
+                  </select>
+                  <p className={m.hint}>Select who approves first. Staff can submit requests even if they are a team lead.</p>
+                </div>
+                <div className={m.field}>
+                  <label htmlFor="su-manager">Line manager</label>
+                  <select id="su-manager" value={selectedLineManagerId} onChange={(e) => setSelectedLineManagerId(e.target.value)}>
+                    <option value="">No line manager</option>
+                    {reportingOptions.map((staffMember) => (
+                      <option key={staffMember._id} value={staffMember._id}>
+                        {`${staffMember.staffCode || ''} ${staffMember.firstName} ${staffMember.lastName}`.trim()}
+                      </option>
+                    ))}
+                  </select>
+                  <p className={m.hint}>Line managers approve after team leads unless the requester is their own line manager.</p>
+                </div>
+                <div className={m.field}>
+                  <label htmlFor="su-hire">Hire date</label>
+                  <input id="su-hire" type="date" value={hireDate} onChange={(e) => setHireDate(e.target.value)} />
+                </div>
+                <div className={m.field}>
+                  <label htmlFor="su-confirm">Confirmation date</label>
+                  <input id="su-confirm" type="date" value={confirmationDate} onChange={(e) => setConfirmationDate(e.target.value)} />
+                </div>
+              </div>
 
-                  <div className="space-y-2">
-                    <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      Practice areas
-                    </label>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                      {practiceAreas?.length ? (
-                        practiceAreas.map((pa) => {
-                          const id = pa._id || pa.id;
-                          const isSelected = selectedPracticeAreas.includes(id);
-                          return (
-                            <button
-                              key={id}
-                              type="button"
-                              onClick={() => togglePracticeArea(id)}
-                              className={`flex items-center justify-between rounded-xl border px-4 py-2 text-sm transition ${
-                                isSelected
-                                  ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-sm'
-                                  : 'border-slate-200 bg-white text-slate-600 hover:border-emerald-200 hover:bg-emerald-50/70'
-                              }`}
-                            >
-                              <span>{pa.name || pa.label}</span>
-                              <span className={isSelected ? 'text-emerald-600' : 'text-slate-300'}>●</span>
-                            </button>
-                          );
-                        })
-                      ) : (
-                        <p className="text-sm text-slate-500">No practice areas configured yet.</p>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Team lead</label>
-                      <select
-                        className={inputClasses}
-                        value={selectedTeamLeadId}
-                        onChange={(e) => setSelectedTeamLeadId(e.target.value)}
-                      >
-                        <option value="">No team lead</option>
-                        {reportingOptions.map((staffMember) => (
-                          <option key={staffMember._id} value={staffMember._id}>
-                            {`${staffMember.staffCode || ''} ${staffMember.firstName} ${staffMember.lastName}`.trim()}
-                          </option>
-                        ))}
-                      </select>
-                      <p className="text-xs text-slate-500">Select who approves first. Staff can submit requests even if they are a team lead.</p>
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Line manager</label>
-                      <select
-                        className={inputClasses}
-                        value={selectedLineManagerId}
-                        onChange={(e) => setSelectedLineManagerId(e.target.value)}
-                      >
-                        <option value="">No line manager</option>
-                        {reportingOptions.map((staffMember) => (
-                          <option key={staffMember._id} value={staffMember._id}>
-                            {`${staffMember.staffCode || ''} ${staffMember.firstName} ${staffMember.lastName}`.trim()}
-                          </option>
-                        ))}
-                      </select>
-                      <p className="text-xs text-slate-500">Line managers approve after team leads unless the requester is their own line manager.</p>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Hire date</label>
-                      <input
-                        type="date"
-                        className={inputClasses}
-                        value={hireDate}
-                        onChange={(e) => setHireDate(e.target.value)}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Confirmation date</label>
-            <input
-                        type="date"
-                        className={inputClasses}
-                        value={confirmationDate}
-                        onChange={(e) => setConfirmationDate(e.target.value)}
-                      />
-          </div>
-          </div>
-
-                  <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3">
-                    <div>
-                      <p className="text-sm font-medium text-slate-700">Visible on public website</p>
-                      <p className="text-xs text-slate-500">Toggle off to hide this profile without deleting their record.</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setIsVisible((prev) => !prev)}
-                      className={`relative h-6 w-12 rounded-full transition ${
-                        isVisible ? 'bg-emerald-500' : 'bg-slate-300'
-                      }`}
-                      aria-pressed={isVisible}
-                    >
-                      <span
-                        className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${
-                          isVisible ? 'right-0.5' : 'left-0.5'
-                        }`}
-                      />
-                    </button>
-                  </div>
-                </section>
-              )}
-            </div>
+              <div className={m.switchRow}>
+                <div id="su-visible-label">
+                  <b>Visible on public website</b>
+                  <span className="t" style={{ display: 'block', fontSize: 14.5, color: 'var(--muted)' }}>Toggle off to hide this profile without deleting their record.</span>
+                </div>
+                <Switch on={isVisible} onToggle={() => setIsVisible((prev) => !prev)} labelId="su-visible-label" />
+              </div>
+            </section>
+          )}
         </div>
 
-          <footer className="flex flex-col gap-3 border-t border-slate-200 pt-6 md:flex-row md:items-center md:justify-between">
-            <div className="text-xs text-slate-400">
-              Step {currentStep} of {stepCount}
-            </div>
-            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
-          <button
-            type="button"
-            onClick={onClose}
-                className="inline-flex items-center justify-center rounded-full border border-slate-200 px-5 py-2 text-sm font-medium text-slate-600 transition hover:border-slate-300 hover:bg-slate-50"
-          >
-            Cancel
-          </button>
-          
+        <footer className={m.foot}>
+          <p className={m.count}>Step {currentStep} of {stepCount}</p>
+          <div className={m.btns}>
+            <button type="button" onClick={onClose} className={u.ghost}>Cancel</button>
             {currentStep > 1 && (
-              <button
-                type="button"
-                onClick={prevStep}
-                  className="inline-flex items-center justify-center rounded-full border border-slate-200 px-5 py-2 text-sm font-medium text-slate-600 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
-              >
-                ← Previous
-              </button>
+              <button type="button" onClick={prevStep} className={u.ghost}>← Previous</button>
             )}
-            
-              {currentStep < stepCount ? (
-              <button
-                type="button"
-                onClick={nextStep}
-                  className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-6 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
-              >
-                Next →
-              </button>
+            {currentStep < stepCount ? (
+              <button type="button" onClick={nextStep} className={u.btn}>Next →</button>
             ) : (
-              <button
-                type="submit"
-                disabled={loading}
-                  className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-6 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                  {loading ? (editingStaff ? 'Updating…' : 'Creating…') : editingStaff ? '✓ Save changes' : '✓ Create staff'}
+              <button type="submit" disabled={loading} className={u.btn}>
+                {loading ? (editingStaff ? 'Updating…' : 'Creating…') : editingStaff ? '✓ Save changes' : '✓ Create staff'}
               </button>
             )}
           </div>
-          </footer>
-        </div>
+        </footer>
       </form>
     </div>
   );
