@@ -47,7 +47,7 @@ export default function LeaveShell({ children }) {
     <div className="flex min-h-dvh flex-col">
       <Index items={filteredNav} isActive={isActive} pathname={pathname} user={user} onSignOut={handleSignOut} />
       <main className="flex-1">
-        <div className="mx-auto max-w-6xl px-6 py-8">
+        <div className="mx-auto w-full max-w-[1800px] px-3 py-4 sm:px-5 lg:px-6">
           {isLoading ? (
             <div className="rounded-lg border border-slate-200 bg-slate-50 px-6 py-4 text-sm text-slate-600">
               Loading your workspace…
