@@ -2,8 +2,7 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import Sidebar from './Sidebar';
-import Header from './Header';
+import Index from './nav/Index';
 import { AdminThemeProvider } from './AdminThemeContext';
 import { AdminAuthProvider, useAdminAuth } from './AdminAuthContext';
 
@@ -11,7 +10,6 @@ function AdminLayoutShell({ children }) {
   const router = useRouter();
   const pathname = usePathname();
   const { admin, loading, checkAuth } = useAdminAuth();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const tabWasHiddenRef = useRef(false);
 
   const isLoginPage = pathname === '/admin/login';
@@ -59,20 +57,11 @@ function AdminLayoutShell({ children }) {
   }
 
   return (
-    <div className="admin-page min-h-screen">
-      <div className="flex h-screen overflow-hidden">
-        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <div className="flex flex-1 flex-col overflow-hidden">
-          <Header
-            onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
-            sidebarOpen={sidebarOpen}
-            admin={admin}
-          />
-          <main className="admin-page flex-1 overflow-auto">
-            <div className="px-2 py-6">{children}</div>
-          </main>
-        </div>
-      </div>
+    <div className="admin-page flex h-dvh flex-col overflow-hidden">
+      <Index admin={admin} />
+      <main className="admin-page min-h-0 flex-1 overflow-auto">
+        <div className="px-2 py-6">{children}</div>
+      </main>
     </div>
   );
 }
