@@ -63,27 +63,30 @@ export default function DiaryLoginPage() {
 
   return (
     <main className={s.page}>
-      <p className={s.firm}>Paul Usoro &amp; Co.</p>
+      <header className={s.intro}>
+        <p className={s.firm}>Paul Usoro &amp; Co.</p>
+        <p>Sign in with your staff credentials to view and update your team&apos;s court diary.</p>
+        <p>Same staff account as leave; this page opens your diary only.</p>
+      </header>
 
       <div className={s.pad}>
-        <i className={`${s.ring} ${s.r1}`} aria-hidden="true" />
-        <i className={`${s.ring} ${s.r2}`} aria-hidden="true" />
-
         <div className={s.sheet}>
           <div className={s.head} aria-hidden="true">
+            <i className={s.hole} />
             <span>Court Diary</span>
-            <span>{monthYear || ' '}</span>
+            <i className={s.hole} />
           </div>
 
           <div className={s.date} aria-hidden="true">
             <b>{today ? today.getDate() : ' '}</b>
-            <span>{weekday || ' '}</span>
+            <span>
+              {weekday || ' '}
+              <em>{monthYear || ' '}</em>
+            </span>
           </div>
 
           <div className={s.body}>
             <h1>Court Diary sign in</h1>
-            <p className={s.lead}>Sign in with your staff credentials to view and update your team&apos;s court diary.</p>
-            <p className={s.note}>Same staff account as leave; this page opens your diary only.</p>
 
             {status === 'loading' && (
               <div className={s.notice} role="status">Checking your session…</div>
@@ -133,18 +136,14 @@ export default function DiaryLoginPage() {
                 {busy ? 'Signing in…' : 'Sign in to diary'} {!busy && <span aria-hidden="true">→</span>}
               </button>
             </form>
-
-            <div className={s.links}>
-              <Link href="/leave/activate">Activate account</Link>
-              <Link href="/leave/forgot">Forgot password?</Link>
-            </div>
           </div>
         </div>
       </div>
 
-      <p className={s.other}>
-        Looking for leave instead? <Link href="/leave/login">Leave portal sign in</Link>
-      </p>
+      <nav className={s.links} aria-label="Account help">
+        <Link href="/leave/activate">Activate account</Link>
+        <Link href="/leave/forgot">Forgot password?</Link>
+      </nav>
     </main>
   );
 }
