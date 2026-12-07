@@ -65,8 +65,6 @@ export default function DiaryLoginPage() {
     <main className={s.page}>
       <header className={s.intro}>
         <p className={s.firm}>Paul Usoro &amp; Co.</p>
-        <p>Sign in with your staff credentials to view and update your team&apos;s court diary.</p>
-        <p>Same staff account as leave; this page opens your diary only.</p>
       </header>
 
       <div className={s.pad}>
@@ -86,7 +84,9 @@ export default function DiaryLoginPage() {
           </div>
 
           <div className={s.body}>
-            <h1>Court Diary sign in</h1>
+            {/* Not shown, but it names the page for screen readers; the gap it leaves is kept. */}
+            <h1 className={s.srOnly}>Court Diary sign in</h1>
+            <div className={s.gap} aria-hidden="true" />
 
             {status === 'loading' && (
               <div className={s.notice} role="status">Checking your session…</div>
