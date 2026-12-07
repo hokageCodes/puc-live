@@ -7,6 +7,8 @@ import { toast } from 'react-toastify';
 import { getImageUrl } from '../../../../lib/getImageUrl';
 import { useAdminAuth } from '../../../../components/admin/AdminAuthContext';
 import { useRefetchOnVisible } from '../../../../hooks/useRefetchOnVisible';
+import u from '../../../../components/admin/ui.module.css';
+import t from '../../../../components/admin/staff.module.css';
 
 const ROLE_LABELS = {
   staff: 'Staff', teamLead: 'Team Lead', lineManager: 'Line Manager',
@@ -38,17 +40,13 @@ const getStatus = (p) => {
 };
 
 const StatusDot = ({ status }) => {
-  const map = {
-    active:  { icon: CheckCircle2, cls: 'text-emerald-500' },
-    invited: { icon: Clock,         cls: 'text-amber-400'  },
-    pending: { icon: CircleDashed,  cls: 'text-slate-400'  },
-  };
-  const { icon: Icon, cls } = map[status.key] || map.pending;
+  const map = { active: CheckCircle2, invited: Clock, pending: CircleDashed };
+  const Icon = map[status.key] || CircleDashed;
   return (
-    <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${cls}`}>
-      <Icon className="h-3.5 w-3.5" />
+    <span className={t.status} data-key={status.key}>
+      <Icon aria-hidden="true" />
       {status.label}
-      {status.since && <span className="font-normal text-slate-400">· {status.since}</span>}
+      {status.since && <span className={t.since}>· {status.since}</span>}
     </span>
   );
 };
@@ -61,38 +59,31 @@ function ActionsMenu({ person, onEdit, onDelete, onToggleVisibility, onSendInvit
 
   useEffect(() => {
     const handler = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const key = (e) => { if (e.key === 'Escape') setOpen(false); };
     document.addEventListener('mousedown', handler);
-    return () => document.removeEventListener('mousedown', handler);
+    document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('mousedown', handler); document.removeEventListener('keydown', key); };
   }, []);
 
   return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-      >
-        <MoreHorizontal className="h-4 w-4" />
+    <div ref={ref} className={t.menuWrap}>
+      <button type="button" onClick={() => setOpen((o) => !o)} className={t.dots} aria-label={`Actions for ${person.firstName} ${person.lastName}`} aria-haspopup="menu" aria-expanded={open}>
+        <MoreHorizontal aria-hidden="true" />
       </button>
       {open && (
-        <div className="absolute right-0 z-50 mt-1 w-52 origin-top-right rounded-xl border border-slate-100 bg-white py-1 shadow-xl shadow-slate-200/60">
-          <button
-            onClick={() => { onEdit(); setOpen(false); }}
-            className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50"
-          >
-            <Edit2 className="h-3.5 w-3.5 text-slate-400" /> Edit profile
+        <div className={t.menu} role="menu">
+          <button type="button" onClick={() => { onEdit(); setOpen(false); }}>
+            <Edit2 aria-hidden="true" /> Edit profile
           </button>
           {status.key === 'pending' && (
-            <button
-              onClick={() => { onSendInvite(); setOpen(false); }}
-              disabled={inviteLoading}
-              className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-            >
-              <Send className="h-3.5 w-3.5 text-slate-400" />
+            <button type="button" onClick={() => { onSendInvite(); setOpen(false); }} disabled={inviteLoading}>
+              <Send aria-hidden="true" />
               {inviteLoading ? 'Sending…' : 'Send invite'}
             </button>
           )}
           {(status.key === 'invited' || status.key === 'active') && (
             <button
+              type="button"
               onClick={() => {
                 if (status.key === 'active') return;
                 onSendInvite();
@@ -100,26 +91,19 @@ function ActionsMenu({ person, onEdit, onDelete, onToggleVisibility, onSendInvit
               }}
               disabled={inviteLoading || status.key === 'active'}
               title={status.key === 'active' ? 'This person has already activated their account.' : undefined}
-              className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <Send className="h-3.5 w-3.5 text-slate-400" />
+              <Send aria-hidden="true" />
               {inviteLoading ? 'Sending…' : 'Resend invite'}
             </button>
           )}
-          <button
-            onClick={() => { onToggleVisibility(); setOpen(false); }}
-            className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50"
-          >
+          <button type="button" onClick={() => { onToggleVisibility(); setOpen(false); }}>
             {visible
-              ? <><EyeOff className="h-3.5 w-3.5 text-slate-400" /> Hide from site</>
-              : <><Eye className="h-3.5 w-3.5 text-slate-400" /> Show on site</>}
+              ? <><EyeOff aria-hidden="true" /> Hide from site</>
+              : <><Eye aria-hidden="true" /> Show on site</>}
           </button>
-          <div className="my-1 border-t border-slate-100" />
-          <button
-            onClick={() => { onDelete(); setOpen(false); }}
-            className="flex w-full items-center gap-2.5 px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50"
-          >
-            <Trash2 className="h-3.5 w-3.5" /> Delete
+          <hr />
+          <button type="button" className={t.danger} onClick={() => { onDelete(); setOpen(false); }}>
+            <Trash2 aria-hidden="true" /> Delete
           </button>
         </div>
       )}
@@ -131,11 +115,9 @@ function Avatar({ person }) {
   const initials = `${person.firstName?.[0] ?? ''}${person.lastName?.[0] ?? ''}`.toUpperCase();
   const src = getImageUrl(person.profilePhoto);
   return src && !src.includes('default-avatar') ? (
-    <img src={src} alt={initials} className="h-9 w-9 rounded-full object-cover ring-2 ring-white" />
+    <img src={src} alt={initials} className={t.avatar} />
   ) : (
-    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-xs font-semibold text-white ring-2 ring-white">
-      {initials || '?'}
-    </span>
+    <span className={t.avatar} aria-hidden="true">{initials || '?'}</span>
   );
 }
 
@@ -209,64 +191,46 @@ function ArrangeView({ staff, base, getAuthHeaders, onDone }) {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3">
-        <p className="text-sm text-emerald-800">
-          Drag staff within each category. The order here is how they appear on the website.
-        </p>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={onDone}
-            className="rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
-          >
-            Cancel
-          </button>
-          <button
-            onClick={handleSave}
-            disabled={saving}
-            className="rounded-lg bg-slate-900 px-4 py-1.5 text-sm font-medium text-white hover:bg-slate-800 disabled:opacity-50"
-          >
-            {saving ? 'Saving…' : 'Save order'}
-          </button>
+    <div className={t.stack} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+      <div className={`${u.card} ${u.pad} ${t.hint}`}>
+        <p className={u.sub}>Drag staff within each category. The order here is how they appear on the website.</p>
+        <div className={t.actions}>
+          <button type="button" onClick={onDone} className={u.ghost}>Cancel</button>
+          <button type="button" onClick={handleSave} disabled={saving} className={u.btn}>{saving ? 'Saving…' : 'Save order'}</button>
         </div>
       </div>
 
       {Object.entries(groups).map(([groupName, members]) => {
         if (members.length === 0) return null;
         return (
-          <div key={groupName} className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-            <div className="border-b border-slate-100 bg-slate-50 px-5 py-3">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{groupName}</p>
-              <p className="text-xs text-slate-400">{members.length} member{members.length !== 1 ? 's' : ''}</p>
+          <section key={groupName} className={`${u.card} ${u.pad} ${t.group}`}>
+            <div className={t.groupHead}>
+              <h2>{groupName}</h2>
+              <p className={`${t.sm} ${u.muted}`}>{members.length} member{members.length !== 1 ? 's' : ''}</p>
             </div>
-            <ul className="divide-y divide-slate-100">
+            <ul className={t.drag}>
               {members.map((person, index) => (
                 <li
                   key={person._id}
                   draggable
                   onDragStart={() => handleDragStart(groupName, index)}
                   onDragOver={(e) => handleDragOver(e, groupName, index)}
-                  className="flex items-center gap-3 px-5 py-3 cursor-grab active:cursor-grabbing hover:bg-slate-50 transition-colors select-none"
                 >
-                  <GripVertical className="h-4 w-4 shrink-0 text-slate-300" />
-                  <span className="w-5 text-center text-xs font-medium text-slate-400">{index + 1}</span>
+                  <GripVertical className={t.grip} aria-hidden="true" />
+                  <span className={t.num}>{index + 1}</span>
                   <Avatar person={person} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-slate-900">
-                      {person.firstName} {person.lastName}
-                    </p>
-                    {person.position && (
-                      <p className="truncate text-xs text-emerald-600">{person.position}</p>
-                    )}
+                  <div className={t.grow}>
+                    <p className={t.name}>{person.firstName} {person.lastName}</p>
+                    {person.position && <p className={t.role}>{person.position}</p>}
                   </div>
-                  <span className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${person.isVisible !== false ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
-                    {person.isVisible !== false ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
+                  <span className={t.chip} data-tone={person.isVisible !== false ? 'good' : undefined}>
+                    {person.isVisible !== false ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}
                     {person.isVisible !== false ? 'Live' : 'Hidden'}
                   </span>
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
         );
       })}
     </div>
@@ -288,6 +252,7 @@ export default function StaffManagementPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [inviteLoadingId, setInviteLoadingId] = useState(null);
   const [arrangeMode, setArrangeMode] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   const pageSize = 25;
   const base = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://puc-backend.vercel.app';
@@ -324,6 +289,14 @@ export default function StaffManagementPage() {
   }, [fetchData]);
 
   useRefetchOnVisible(() => fetchData({ soft: true }));
+
+  // Keep the arrows rolling for at least a moment, so a fast reload still shows that it worked.
+  const refresh = async () => {
+    if (refreshing) return;
+    setRefreshing(true);
+    await Promise.all([fetchData({ soft: true }), new Promise((r) => setTimeout(r, 900))]);
+    setRefreshing(false);
+  };
 
   useEffect(() => {
     let list = [...staff];
@@ -383,21 +356,21 @@ export default function StaffManagementPage() {
 
   if (loading) {
     return (
-      <div className="flex h-96 flex-col items-center justify-center gap-3">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-200 border-t-emerald-500" />
-        <p className="text-sm text-slate-500">Loading staff directory…</p>
+      <div className={`${u.root} ${u.page}`}>
+        <div className={`${u.card} ${t.loading} ${u.muted}`} role="status">
+          <span className={t.spin} aria-hidden="true" />
+          <p>Loading staff directory…</p>
+        </div>
       </div>
     );
   }
 
   if (arrangeMode) {
     return (
-      <div className="space-y-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h1 className="text-xl font-semibold text-slate-900">Arrange Staff Order</h1>
-            <p className="mt-0.5 text-sm text-slate-500">Drag to set the display order per category on the website.</p>
-          </div>
+      <div className={`${u.root} ${u.page}`}>
+        <div className={t.headText}>
+          <h1 className={u.title}>Arrange Staff Order</h1>
+          <p className={u.sub}>Drag to set the display order per category on the website.</p>
         </div>
         <ArrangeView
           staff={staff}
@@ -409,248 +382,191 @@ export default function StaffManagementPage() {
     );
   }
 
-  return (
-    <div className="space-y-6">
+  const pageNumbers = [];
+  for (let n = 1; n <= totalPages; n++) {
+    if (n === 1 || n === totalPages || Math.abs(n - safePage) <= 1) pageNumbers.push(n);
+  }
 
-      {/* ── Page header ────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="text-xl font-semibold text-slate-900">Staff Directory</h1>
-          <p className="mt-0.5 text-sm text-slate-500">
+  return (
+    <div className={`${u.root} ${u.page}`}>
+
+      <div className={t.head}>
+        <div className={t.headText}>
+          <h1 className={u.title}>Staff Directory</h1>
+          <p className={u.sub}>
             {staff.length} members · {totalVisible} visible on site · {totalActive} activated
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            title="Reload directory from server"
-            onClick={() => fetchData({ soft: true })}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
-          >
-            <RefreshCw className="h-4 w-4" />
+        <div className={t.actions}>
+          <button type="button" title="Reload directory from server" onClick={refresh} className={u.ghost} aria-busy={refreshing}>
+            <RefreshCw className={refreshing ? u.roll : undefined} aria-hidden="true" />
             Refresh
           </button>
-          <button
-            onClick={() => setArrangeMode(true)}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-          >
-            <ArrowUpDown className="h-4 w-4" />
+          <button type="button" onClick={() => setArrangeMode(true)} className={u.ghost}>
+            <ArrowUpDown aria-hidden="true" />
             Arrange order
           </button>
-          <button
-            onClick={() => { setEditingStaff(null); setShowModal(true); }}
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800"
-          >
-            <UserPlus className="h-4 w-4" />
+          <button type="button" onClick={() => { setEditingStaff(null); setShowModal(true); }} className={u.btn}>
+            <UserPlus aria-hidden="true" />
             Add staff
           </button>
         </div>
       </div>
 
-      {/* ── Metrics strip ──────────────────────────────────────────── */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className={t.stats}>
         {[
           { label: 'Total staff', value: staff.length, sub: 'in directory' },
-          { label: 'Live on site', value: totalVisible, sub: 'publicly visible', accent: true },
+          { label: 'Live on site', value: totalVisible, sub: 'publicly visible' },
           { label: 'Activated', value: totalActive, sub: 'portal access' },
           { label: 'Pending', value: staff.length - totalActive, sub: 'not yet activated' },
-        ].map(({ label, value, sub, accent }) => (
-          <div key={label} className="rounded-xl border border-slate-200 bg-white p-4">
-            <p className="text-xs font-medium text-slate-500">{label}</p>
-            <p className={`mt-1 text-2xl font-semibold ${accent ? 'text-emerald-600' : 'text-slate-900'}`}>{value}</p>
-            <p className="mt-0.5 text-xs text-slate-400">{sub}</p>
+        ].map(({ label, value, sub }) => (
+          <div key={label} className={`${u.card} ${u.pad} ${t.stat}`}>
+            <p className={`${t.statLabel} ${u.muted}`}>{label}</p>
+            <p className={t.statValue}>{value}</p>
+            <p className={`${t.statSub} ${u.muted}`}>{sub}</p>
           </div>
         ))}
       </div>
 
-      {/* ── Toolbar ────────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <div className={t.toolbar}>
+        <div className={t.search}>
+          <Search aria-hidden="true" />
           <input
-            type="text"
+            type="search"
+            aria-label="Search staff"
             placeholder="Search name, email or position…"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200"
+            className={t.input}
           />
         </div>
-        <select
-          value={departmentFilter}
-          onChange={(e) => setDepartmentFilter(e.target.value)}
-          className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-700 focus:border-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-200"
-        >
+        <select aria-label="Department" value={departmentFilter} onChange={(e) => setDepartmentFilter(e.target.value)} className={t.select}>
           <option value="">All departments</option>
           {departments.map((d) => <option key={d._id} value={d._id}>{d.name}</option>)}
         </select>
         {(searchTerm || departmentFilter) && (
-          <span className="shrink-0 text-xs text-slate-400">{filtered.length} result{filtered.length !== 1 ? 's' : ''}</span>
+          <span className={`${t.count} ${u.muted}`} role="status">{filtered.length} result{filtered.length !== 1 ? 's' : ''}</span>
         )}
       </div>
 
-      {/* ── Table ──────────────────────────────────────────────────── */}
-      <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[880px] text-sm">
-            <thead>
-              <tr className="border-b border-slate-100 bg-slate-50 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
-                <th className="px-5 py-3">Person</th>
-                <th className="px-5 py-3">Department</th>
-                <th className="px-5 py-3">Office</th>
-                <th className="px-5 py-3">Practice areas</th>
-                <th className="px-5 py-3">Account</th>
-                <th className="px-5 py-3">Site</th>
-                <th className="px-5 py-3 text-right">Actions</th>
+      <div className={`${u.card} ${t.tableWrap}`}>
+        <table className={t.table}>
+          <thead>
+            <tr>
+              <th scope="col">Person</th>
+              <th scope="col">Department</th>
+              <th scope="col">Office</th>
+              <th scope="col">Practice areas</th>
+              <th scope="col">Account</th>
+              <th scope="col">Site</th>
+              <th scope="col" className={t.right}>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {slice.length === 0 && (
+              <tr>
+                <td colSpan={7} className={t.emptyRow}>No staff match your filter.</td>
               </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {slice.length === 0 && (
-                <tr>
-                  <td colSpan={7} className="px-5 py-16 text-center text-sm text-slate-400">
-                    No staff match your filter.
+            )}
+            {slice.map((person, rowIndex) => {
+              const status = getStatus(person);
+              const visible = person.isVisible !== false;
+              const roles = (person.roles || []).filter((r) => r !== 'staff');
+              const pas = person.practiceAreas || [];
+              const edge = rowIndex === 0 ? t.first : undefined;
+
+              return (
+                <tr key={person._id}>
+                  <td className={edge}>
+                    <div className={t.person}>
+                      <Avatar person={person} />
+                      <div className={t.personText}>
+                        <p className={t.name}>{person.firstName} {person.lastName}</p>
+                        <p className={`${t.email} ${u.muted}`}>{person.email}</p>
+                        {person.position && <p className={t.role}>{person.position}</p>}
+                      </div>
+                    </div>
+                  </td>
+                  <td data-label="Department" className={edge}>
+                    <div>
+                      <p>{person.department?.name || <span className={t.dash}>—</span>}</p>
+                      {person.team?.name && <p className={`${t.sm} ${u.muted}`}>{person.team.name}</p>}
+                      {roles.length > 0 && (
+                        <div className={t.chips}>
+                          {roles.map((r) => <span key={r} className={t.chip}>{ROLE_LABELS[r] || r}</span>)}
+                        </div>
+                      )}
+                    </div>
+                  </td>
+                  <td data-label="Office" className={edge}>
+                    {person.officeLocation ? (
+                      <span className={t.chip} data-tone="info">{OFFICE_LOCATION_LABELS[person.officeLocation] || person.officeLocation}</span>
+                    ) : (
+                      <span className={t.dash}>—</span>
+                    )}
+                  </td>
+                  <td data-label="Practice areas" className={edge}>
+                    {pas.length > 0 ? (
+                      <div className={`${t.chips}`}>
+                        {pas.slice(0, 3).map((a) => {
+                          const k = typeof a === 'object' ? a._id : a;
+                          const l = typeof a === 'object' ? a.name : a;
+                          return <span key={k} className={t.chip} data-tone="good">{l}</span>;
+                        })}
+                        {pas.length > 3 && <span className={t.chip}>+{pas.length - 3}</span>}
+                      </div>
+                    ) : (
+                      <span className={t.dash}>—</span>
+                    )}
+                  </td>
+                  <td data-label="Account" className={edge}>
+                    <div>
+                      <StatusDot status={status} />
+                      <p className={`${t.sm} ${u.muted}`}>Leave: {person.leaveEnabled !== false ? 'enabled' : 'disabled'}</p>
+                    </div>
+                  </td>
+                  <td data-label="Site" className={edge}>
+                    <span className={t.chip} data-tone={visible ? 'good' : undefined}>
+                      {visible ? <Eye aria-hidden="true" /> : <EyeOff aria-hidden="true" />}
+                      {visible ? 'Live' : 'Hidden'}
+                    </span>
+                  </td>
+                  <td className={`${t.right} ${edge || ''}`}>
+                    <ActionsMenu
+                      person={person}
+                      onEdit={() => { setEditingStaff(person); setShowModal(true); }}
+                      onDelete={() => handleDelete(person._id)}
+                      onToggleVisibility={() => handleToggleVisibility(person)}
+                      onSendInvite={() => handleSendInvite(person)}
+                      inviteLoading={inviteLoadingId === person._id}
+                    />
                   </td>
                 </tr>
-              )}
-              {slice.map((person) => {
-                const status = getStatus(person);
-                const visible = person.isVisible !== false;
-                const roles = (person.roles || []).filter((r) => r !== 'staff');
-                const pas = person.practiceAreas || [];
-
-                return (
-                  <tr key={person._id} className="group transition-colors hover:bg-slate-50/60">
-                    <td className="px-5 py-3.5">
-                      <div className="flex items-center gap-3">
-                        <Avatar person={person} />
-                        <div className="min-w-0">
-                          <p className="truncate font-medium text-slate-900">
-                            {person.firstName} {person.lastName}
-                          </p>
-                          <p className="truncate text-xs text-slate-500">{person.email}</p>
-                          {person.position && (
-                            <p className="truncate text-xs text-emerald-600 font-medium">{person.position}</p>
-                          )}
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <p className="text-sm text-slate-700">{person.department?.name || <span className="text-slate-400">—</span>}</p>
-                      {person.team?.name && <p className="text-xs text-slate-400">{person.team.name}</p>}
-                      {roles.length > 0 && (
-                        <div className="mt-1.5 flex flex-wrap gap-1">
-                          {roles.map((r) => (
-                            <span key={r} className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
-                              {ROLE_LABELS[r] || r}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </td>
-                    <td className="px-5 py-3.5">
-                      {person.officeLocation ? (
-                        <span className="inline-flex rounded-md bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-800">
-                          {OFFICE_LOCATION_LABELS[person.officeLocation] || person.officeLocation}
-                        </span>
-                      ) : (
-                        <span className="text-xs text-slate-400">—</span>
-                      )}
-                    </td>
-                    <td className="px-5 py-3.5">
-                      {pas.length > 0 ? (
-                        <div className="flex flex-wrap gap-1">
-                          {pas.slice(0, 3).map((a) => {
-                            const k = typeof a === 'object' ? a._id : a;
-                            const l = typeof a === 'object' ? a.name : a;
-                            return (
-                              <span key={k} className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700">
-                                {l}
-                              </span>
-                            );
-                          })}
-                          {pas.length > 3 && (
-                            <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">+{pas.length - 3}</span>
-                          )}
-                        </div>
-                      ) : (
-                        <span className="text-xs text-slate-400">—</span>
-                      )}
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <StatusDot status={status} />
-                      <p className="mt-1 text-[10px] text-slate-400">
-                        Leave: {person.leaveEnabled !== false ? 'enabled' : 'disabled'}
-                      </p>
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${visible ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
-                        {visible ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
-                        {visible ? 'Live' : 'Hidden'}
-                      </span>
-                    </td>
-                    <td className="px-5 py-3.5 text-right">
-                      <ActionsMenu
-                        person={person}
-                        onEdit={() => { setEditingStaff(person); setShowModal(true); }}
-                        onDelete={() => handleDelete(person._id)}
-                        onToggleVisibility={() => handleToggleVisibility(person)}
-                        onSendInvite={() => handleSendInvite(person)}
-                        inviteLoading={inviteLoadingId === person._id}
-                      />
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+              );
+            })}
+          </tbody>
+        </table>
 
         {totalPages > 1 && (
-          <div className="flex items-center justify-between border-t border-slate-100 px-5 py-3">
-            <p className="text-xs text-slate-400">
+          <nav className={t.pager} aria-label="Pages">
+            <p className={`${t.sm} ${u.muted}`}>
               {(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, filtered.length)} of {filtered.length}
             </p>
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                disabled={safePage === 1}
-                className="flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 text-slate-500 transition hover:border-slate-300 hover:text-slate-700 disabled:opacity-40"
-              >
-                <ChevronLeft className="h-4 w-4" />
+            <div className={t.pages}>
+              <button type="button" className={t.pg} onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))} disabled={safePage === 1} aria-label="Previous page">
+                <ChevronLeft aria-hidden="true" />
               </button>
-
-              {(() => {
-                const pages = [];
-                for (let n = 1; n <= totalPages; n++) {
-                  if (n === 1 || n === totalPages || Math.abs(n - safePage) <= 1) pages.push(n);
-                }
-                const items = [];
-                for (let i = 0; i < pages.length; i++) {
-                  if (i > 0 && pages[i] - pages[i - 1] > 1) {
-                    items.push(<span key={`gap-${i}`} className="w-7 text-center text-xs text-slate-400">…</span>);
-                  }
-                  const n = pages[i];
-                  items.push(
-                    <button
-                      key={n}
-                      onClick={() => setCurrentPage(n)}
-                      className={`h-7 w-7 rounded-md text-xs font-medium transition ${n === safePage ? 'bg-slate-900 text-white' : 'border border-slate-200 text-slate-600 hover:border-slate-300'}`}
-                    >
-                      {n}
-                    </button>
-                  );
-                }
-                return items;
-              })()}
-
-              <button
-                onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-                disabled={safePage === totalPages}
-                className="flex h-7 w-7 items-center justify-center rounded-md border border-slate-200 text-slate-500 transition hover:border-slate-300 hover:text-slate-700 disabled:opacity-40"
-              >
-                <ChevronRight className="h-4 w-4" />
+              {pageNumbers.map((n, i) => (
+                <span key={n} style={{ display: 'contents' }}>
+                  {i > 0 && n - pageNumbers[i - 1] > 1 && <span className={t.gap}>…</span>}
+                  <button type="button" className={t.pg} onClick={() => setCurrentPage(n)} aria-current={n === safePage ? 'page' : undefined} aria-label={`Page ${n}`}>{n}</button>
+                </span>
+              ))}
+              <button type="button" className={t.pg} onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))} disabled={safePage === totalPages} aria-label="Next page">
+                <ChevronRight aria-hidden="true" />
               </button>
             </div>
-          </div>
+          </nav>
         )}
       </div>
 

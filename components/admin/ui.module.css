@@ -43,4 +43,8 @@
 .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 4px 0 var(--edge); transition: translate .2s, box-shadow .2s; }
 a.row:hover { translate: 0 -2px; box-shadow: 0 0 0 1px var(--edge2), 0 6px 0 var(--edge2); }
 
+/* The refresh arrows roll while a reload is running */
+.roll { animation: roll .8s linear infinite; }
+@keyframes roll { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .roll { animation-duration: 2s; } }
 @media (prefers-reduced-motion: reduce) { .btn, .ghost, .row { transition: none; } .btn:hover, .ghost:hover, a.row:hover { translate: none; } }

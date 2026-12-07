@@ -50,7 +50,6 @@ export default function AdminDashboard() {
 
   const loadStats = useCallback(async (showToast = false) => {
     try {
-      setIsRefreshing(showToast);
       const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://puc-backend.vercel.app';
 
       const authHeaders = getAuthHeaders();
@@ -102,13 +101,20 @@ export default function AdminDashboard() {
       setError(err.message || 'Failed to load dashboard data.');
     } finally {
       setLoading(false);
-      setIsRefreshing(false);
     }
   }, [getAuthHeaders]);
 
   useEffect(() => {
     loadStats();
   }, [loadStats]);
+
+  // Keep the arrows rolling for at least a moment, so a fast reload still shows that it worked.
+  const refresh = async () => {
+    if (isRefreshing) return;
+    setIsRefreshing(true);
+    await Promise.all([loadStats(true), new Promise((r) => setTimeout(r, 900))]);
+    setIsRefreshing(false);
+  };
 
   useRefetchOnVisible(() => loadStats(false));
 
@@ -138,8 +144,8 @@ export default function AdminDashboard() {
           </p>
         </div>
         <div className={o.actions}>
-          <button type="button" onClick={() => loadStats(true)} className={u.ghost}>
-            <RefreshCw className={isRefreshing ? o.spin : undefined} aria-hidden="true" />
+          <button type="button" onClick={refresh} className={u.ghost} aria-busy={isRefreshing}>
+            <RefreshCw className={isRefreshing ? u.roll : undefined} aria-hidden="true" />
             Refresh data
           </button>
           <Link href="/admin/dashboard/news/create" className={u.btn}>
