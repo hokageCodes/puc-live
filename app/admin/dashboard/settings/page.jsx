@@ -4,23 +4,33 @@ import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { Shield, Sun, Moon, Lock, Save } from 'lucide-react';
 import { useAdminTheme } from '../../../../components/admin/AdminThemeContext';
+import u from '../../../../components/admin/ui.module.css';
+import c from '../../../../components/admin/settings.module.css';
 
-const inputClasses =
-  'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200 transition';
-const sectionClasses = 'rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-100';
-const labelClasses = 'text-xs font-semibold uppercase tracking-wide text-slate-500';
+function PasswordField({ id, label, value, onChange, autoComplete }) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className={c.field}>
+      <div className={c.labelRow}>
+        <label htmlFor={id}>{label}</label>
+        <button type="button" className={c.show} onClick={() => setShow((v) => !v)} aria-pressed={show}>{show ? 'Hide' : 'Show'}</button>
+      </div>
+      <input id={id} type={show ? 'text' : 'password'} value={value} onChange={onChange} placeholder="••••••••" autoComplete={autoComplete} />
+    </div>
+  );
+}
 
 export default function SettingsPage() {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const { theme, setTheme, toggleTheme } = useAdminTheme();
+  const { theme, setTheme } = useAdminTheme();
 
-  const handleThemeToggle = () => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(nextTheme);
-    toast.success(`Switched to ${nextTheme} mode.`);
+  const chooseTheme = (next) => {
+    if (next === theme) return;
+    setTheme(next);
+    toast.success(`Switched to ${next} mode.`);
   };
 
   const handlePasswordUpdate = async (e) => {
@@ -50,134 +60,72 @@ export default function SettingsPage() {
     }
   };
 
+  const ThemeIcon = theme === 'light' ? Sun : Moon;
+
   return (
-    <div className="space-y-8">
-      <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-100">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-emerald-600">Admin Preferences</p>
-            <h1 className="mt-2 text-2xl font-bold text-slate-900 md:text-3xl">Settings</h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600">
-              Control account security, choose your preferred theme, and manage upcoming admin personalisation features.
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700">
-            <Shield className="h-4 w-4" />
-            Secure by default
-          </span>
+    <div className={`${u.root} ${u.page}`}>
+      <header className={`${u.card} ${u.pad} ${c.head}`}>
+        <div className={c.headText}>
+          <p className={u.eyebrow}>Admin Preferences</p>
+          <h1 className={u.title}>Settings</h1>
+          <p className={u.sub}>
+            Control account security, choose your preferred theme, and manage upcoming admin personalisation features.
+          </p>
         </div>
+        <span className={c.secure}>
+          <Shield aria-hidden="true" />
+          Secure by default
+        </span>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-        <section className={sectionClasses}>
-          <div className="flex items-center gap-3">
-            <Lock className="h-5 w-5 text-emerald-600" />
+      <div className={c.grid}>
+        <section className={`${u.card} ${u.pad}`}>
+          <div className={c.title}>
+            <span className={u.badge}><Lock aria-hidden="true" /></span>
             <div>
-              <h2 className="text-base font-semibold text-slate-900">Update password</h2>
-              <p className="text-sm text-slate-500">Change your admin password to keep access secure.</p>
+              <h2 className={u.h2}>Update password</h2>
+              <p className={`${u.muted}`} style={{ fontSize: 15.5 }}>Change your admin password to keep access secure.</p>
             </div>
           </div>
 
-          <form onSubmit={handlePasswordUpdate} className="mt-6 space-y-4">
-            <div className="space-y-2">
-              <label className={labelClasses}>Current password</label>
-              <input
-                type="password"
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                className={inputClasses}
-                placeholder="••••••••"
-              />
+          <form onSubmit={handlePasswordUpdate} className={c.form}>
+            <PasswordField id="current-password" label="Current password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} autoComplete="current-password" />
+
+            <div className={c.two}>
+              <PasswordField id="new-password" label="New password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} autoComplete="new-password" />
+              <PasswordField id="confirm-password" label="Confirm new password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} autoComplete="new-password" />
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="space-y-2">
-                <label className={labelClasses}>New password</label>
-                <input
-                  type="password"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  className={inputClasses}
-                  placeholder="••••••••"
-                />
-              </div>
-              <div className="space-y-2">
-                <label className={labelClasses}>Confirm new password</label>
-                <input
-                  type="password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  className={inputClasses}
-                  placeholder="••••••••"
-                />
-              </div>
+            <div className={c.note}>
+              <b>Session reminder</b>
+              <p>Make sure you save any ongoing work before changing your password.</p>
             </div>
 
-            <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-4 py-3">
-              <div>
-                <p className="text-sm font-medium text-slate-700">Session reminder</p>
-                <p className="text-xs text-slate-500">Make sure you save any ongoing work before changing your password.</p>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex items-center justify-center rounded-full bg-emerald-600 px-6 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <Save className="mr-2 h-4 w-4" />
+            <button type="submit" disabled={loading} className={`${u.btn} ${c.submit}`}>
+              <Save aria-hidden="true" />
               {loading ? 'Updating…' : 'Update password'}
             </button>
           </form>
         </section>
 
-        <aside className="space-y-6">
-          <section className={sectionClasses}>
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-sm font-semibold text-slate-900">Theme preference</h3>
-                <p className="text-xs text-slate-500">Choose the admin appearance you prefer. Dark mode coming soon.</p>
-              </div>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm">
-                {theme === 'light' ? <Sun className="h-4 w-4 text-emerald-600" /> : <Moon className="h-4 w-4 text-slate-600" />}
-                {theme === 'light' ? 'Light' : 'Dark'} mode
-              </span>
+        <aside className={c.stack}>
+          <section className={`${u.card} ${u.pad}`}>
+            <div className={c.mode}>
+              <h2 className={u.h2}>Theme preference</h2>
+              <span className={c.now}><ThemeIcon aria-hidden="true" />{theme === 'light' ? 'Light' : 'Dark'} mode</span>
             </div>
+            <p className={c.small}>Choose the admin appearance you prefer.</p>
 
-            <div className="mt-4 rounded-2xl border border-slate-200 bg-white px-4 py-3">
-              <button
-                type="button"
-                onClick={handleThemeToggle}
-                className={`relative h-10 w-full rounded-full border transition ${
-                  theme === 'light'
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                    : 'border-slate-300 bg-slate-100 text-slate-600'
-                }`}
-              >
-                <div className="flex w-full items-center justify-between px-4">
-                  <span className="flex items-center gap-2 text-sm font-medium">
-                    <Sun className="h-4 w-4" /> Light
-                  </span>
-                  <span className="flex items-center gap-2 text-sm font-medium">
-                    Dark <Moon className="h-4 w-4" />
-                  </span>
-                </div>
-                <span
-                  className={`absolute top-1 h-8 w-[50%] rounded-full bg-white shadow transition ${
-                    theme === 'light' ? 'left-1' : 'left-1/2'
-                  }`}
-                />
+            <div className={c.seg} role="group" aria-label="Theme">
+              <button type="button" aria-pressed={theme === 'light'} onClick={() => chooseTheme('light')}>
+                <Sun aria-hidden="true" /> Light
               </button>
-              <p className="mt-3 text-xs text-slate-500">
-                Theme preference is saved per browser. Dark mode adjusts panels, typography, and navigation.
-              </p>
+              <button type="button" aria-pressed={theme === 'dark'} onClick={() => chooseTheme('dark')}>
+                <Moon aria-hidden="true" /> Dark
+              </button>
             </div>
-          </section>
-
-          <section className={sectionClasses}>
-            <h3 className="text-sm font-semibold text-slate-900">Upcoming controls</h3>
-            <p className="mt-2 text-sm text-slate-500">
-              Soon you’ll manage multi-factor authentication, API tokens, and other admin-specific preferences from here.
+            <p className={c.small}>
+              Theme preference is saved per browser. Dark mode adjusts panels, typography, and navigation.
             </p>
           </section>
         </aside>
