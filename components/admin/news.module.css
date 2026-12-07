@@ -67,6 +67,17 @@
 :global([data-admin-theme='dark']) .del { color: #fca5a5 !important; box-shadow: inset 0 0 0 1.5px #7f1d32, 0 4px 0 var(--edge) !important; }
 :global([data-admin-theme='dark']) .del:hover { background: #3b0d17 !important; }
 
+/* Pages */
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.pages { display: flex; align-items: center; gap: 6px; }
+.pg { display: grid; place-items: center; min-width: 42px; height: 42px; padding: 0 6px; border-radius: 50%; font-size: 15px; color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--edge2); }
+.pg:hover:not(:disabled) { background: var(--soft); }
+.pg[aria-current='page'] { background: var(--ink); color: var(--on); box-shadow: 0 3px 0 var(--ink3); }
+.pg:disabled { opacity: .4; cursor: not-allowed; }
+.pg svg { width: 18px; height: 18px; }
+.pg:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.gap { width: 24px; text-align: center; color: var(--muted); }
+
 .empty { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 56px 20px; text-align: center; }
 .empty .badge { width: 72px; height: 72px; }
 .empty .badge svg { width: 32px; height: 32px; }

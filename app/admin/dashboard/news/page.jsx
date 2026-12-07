@@ -20,6 +20,8 @@ import {
   Edit,
   Trash2,
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 
 const statusMeta = {
@@ -27,6 +29,8 @@ const statusMeta = {
   published: { label: 'Published', tone: 'good', icon: CheckCircle2 },
   scheduled: { label: 'Scheduled', tone: 'info', icon: Clock },
 };
+
+const PAGE_SIZE = 10;
 
 const formatDate = (dateString) => {
   if (!dateString) return '—';
@@ -48,6 +52,7 @@ export default function BlogManagementPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [featuredOnly, setFeaturedOnly] = useState(false);
+  const [page, setPage] = useState(1);
 
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'https://puc-backend.vercel.app';
 
@@ -119,6 +124,7 @@ export default function BlogManagementPage() {
     }
 
     setFiltered(data);
+    setPage(1);
   }, [blogs, statusFilter, featuredOnly, searchTerm]);
 
   // Keep the arrows rolling for at least a moment, so a fast reload still shows that it worked.
@@ -178,6 +184,18 @@ export default function BlogManagementPage() {
       </div>
     );
   }
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(Math.max(page, 1), totalPages);
+  const visiblePosts = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+  const pageNumbers = [];
+  for (let i = 1; i <= totalPages; i++) {
+    if (i === 1 || i === totalPages || Math.abs(i - safePage) <= 1) pageNumbers.push(i);
+  }
+  const goTo = (next) => {
+    setPage(next);
+    document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const tiles = [
     { label: 'Total Posts', value: stats.total, icon: FileText, sub: 'Everything in the content library.' },
@@ -278,7 +296,7 @@ export default function BlogManagementPage() {
         </section>
       ) : (
         <ul className={n.list}>
-          {filtered.map((blog) => {
+          {visiblePosts.map((blog) => {
             const statusKey = (blog.status || 'draft').toLowerCase();
             const status = statusMeta[statusKey] || statusMeta['draft'];
             const StatusIcon = status.icon;
@@ -354,6 +372,28 @@ export default function BlogManagementPage() {
             );
           })}
         </ul>
+      )}
+
+      {totalPages > 1 && (
+        <nav className={n.pager} aria-label="Pages">
+          <p className={`${n.count} ${u.muted}`}>
+            {(safePage - 1) * PAGE_SIZE + 1}–{Math.min(safePage * PAGE_SIZE, filtered.length)} of {filtered.length}
+          </p>
+          <div className={n.pages}>
+            <button type="button" className={n.pg} onClick={() => goTo(Math.max(safePage - 1, 1))} disabled={safePage === 1} aria-label="Previous page">
+              <ChevronLeft aria-hidden="true" />
+            </button>
+            {pageNumbers.map((num, i) => (
+              <span key={num} style={{ display: 'contents' }}>
+                {i > 0 && num - pageNumbers[i - 1] > 1 && <span className={n.gap}>…</span>}
+                <button type="button" className={n.pg} onClick={() => goTo(num)} aria-current={num === safePage ? 'page' : undefined} aria-label={`Page ${num}`}>{num}</button>
+              </span>
+            ))}
+            <button type="button" className={n.pg} onClick={() => goTo(Math.min(safePage + 1, totalPages))} disabled={safePage === totalPages} aria-label="Next page">
+              <ChevronRight aria-hidden="true" />
+            </button>
+          </div>
+        </nav>
       )}
     </div>
   );
