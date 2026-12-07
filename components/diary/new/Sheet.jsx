@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Court, DateField, Notes, Notices, Problem, Reference, Status, Time, Title } from './fields';
+import Docket from './Docket';
 import s from './sheet.module.css';
 
 const CLOSE_MS = 260;
 
 // Like a phone's own "new" sheet: it slides up over the screen, with Cancel and Save on top, and can be dragged down to dismiss.
-export default function Sheet({ f, title = 'New diary entry', sub = 'Add a court appearance for your team diary.' }) {
+function MobileSheet({ f, title = 'New diary entry', sub = 'Add a court appearance for your team diary.' }) {
   const router = useRouter();
   const [closing, setClosing] = useState(false);
   const [drag, setDrag] = useState(0);
@@ -73,4 +74,18 @@ export default function Sheet({ f, title = 'New diary entry', sub = 'Add a court
       </form>
     </div>
   );
+}
+
+// Phones get the slide-up sheet; wider screens get the docket.
+export default function Entry(props) {
+  const [wide, setWide] = useState(null);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 820px)');
+    const read = () => setWide(mq.matches);
+    read();
+    mq.addEventListener('change', read);
+    return () => mq.removeEventListener('change', read);
+  }, []);
+  if (wide === null) return null;
+  return wide ? <Docket {...props} /> : <MobileSheet {...props} />;
 }

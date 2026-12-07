@@ -332,7 +332,7 @@ export default function DiaryEntryPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-0 w-full flex-1 flex-col">
+    <div className="mx-auto flex min-h-0 w-full flex-1 flex-col overflow-y-auto overscroll-contain py-1">
       <Sheet f={f} title="Edit diary entry" sub="Update this hearing in the team diary." />
 
       <DiaryConflictModal
