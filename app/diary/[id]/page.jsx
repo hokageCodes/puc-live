@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useParams, usePathname, useRouter } from 'next/navigation';
 import { useLeaveAuth, useLeaveGuard } from '../../../components/leave/LeaveAuthContext';
@@ -21,6 +20,7 @@ import {
   TeammateSemanticConflictMessage,
 } from '../diaryConflictCopy.jsx';
 import { useDiaryDuplicatePreview } from '../useDiaryDuplicatePreview';
+import Sheet from '../../../components/diary/new/Sheet';
 
 export default function DiaryEntryPage() {
   const { isAuthenticated } = useLeaveGuard({
@@ -311,129 +311,29 @@ export default function DiaryEntryPage() {
     </div>
   ) : null;
 
-  return (
-    <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col space-y-6 overflow-y-auto overscroll-contain py-1">
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Edit diary entry</h1>
-          <p className="mt-1 text-sm text-slate-500">Update this hearing in the team diary.</p>
-        </div>
-        <Link href={diaryBase} className="shrink-0 text-sm font-medium text-emerald-600 hover:text-emerald-700">
-          ← Back to calendar
-        </Link>
-      </div>
-      <form onSubmit={onSave} className="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm ring-1 ring-slate-900/[0.04] sm:p-8">
-        <input
-          className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-          placeholder="Matter title"
-          value={form.matterTitle}
-          onChange={(e) => setForm((f) => ({ ...f, matterTitle: e.target.value }))}
-          required
-        />
-        <input
-          className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-          placeholder="Matter reference (optional)"
-          value={form.matterRef}
-          onChange={(e) => setForm((f) => ({ ...f, matterRef: e.target.value }))}
-        />
-        <div className="space-y-2">
-          <label className="block text-xs font-medium text-slate-500">Court</label>
-          <select
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-            value={form.courtSelect}
-            onChange={(e) =>
-              setForm((f) => ({
-                ...f,
-                courtSelect: e.target.value,
-                courtOther: e.target.value === COURT_OTHER_VALUE ? f.courtOther : '',
-              }))
-            }
-            required
-          >
-            <option value="">Select court and location</option>
-            {COURT_DROPDOWN_GROUPS.map((group) => (
-              <optgroup key={group.label} label={group.label}>
-                {group.options.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-            <option value={COURT_OTHER_VALUE}>Others (Tribunals or Arbitration) — type below</option>
-          </select>
-          {form.courtSelect === COURT_OTHER_VALUE && (
-            <input
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-              placeholder="e.g. NICN Lagos, LMDC, arbitral tribunal, or other venue"
-              value={form.courtOther}
-              onChange={(e) => setForm((f) => ({ ...f, courtOther: e.target.value }))}
-            />
-          )}
-        </div>
-        <div className="grid gap-3 md:grid-cols-2">
-          <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500">Date</label>
-            <input
-              type="date"
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-              value={form.appearanceDate}
-              onChange={(e) => setForm((f) => ({ ...f, appearanceDate: e.target.value }))}
-              required
-            />
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-medium text-slate-500">Time (optional)</label>
-            <input
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-              placeholder="e.g. 10:00 or 10:30am"
-              value={form.appearanceTime}
-              onChange={(e) => setForm((f) => ({ ...f, appearanceTime: e.target.value }))}
-            />
-          </div>
-        </div>
-        <div>
-          <label className="mb-1 block text-xs font-medium text-slate-500">Status</label>
-          <select
-            className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-            value={form.status}
-            onChange={(e) => setForm((f) => ({ ...f, status: e.target.value }))}
-            required
-          >
-            <option value="">Please select status</option>
-            <option value="scheduled">Scheduled</option>
-            <option value="held">Held</option>
-            <option value="adjourned">Adjourned</option>
-            <option value="closed">Closed</option>
-          </select>
-        </div>
-        <textarea
-          className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-          rows={5}
-          placeholder="Notes"
-          value={form.notes}
-          onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
-        />
+  const f = {
+    form,
+    set: (name, value) => setForm((prev) => ({ ...prev, [name]: value })),
+    setCourt: (value) =>
+      setForm((prev) => ({
+        ...prev,
+        courtSelect: value,
+        courtOther: value === COURT_OTHER_VALUE ? prev.courtOther : '',
+      })),
+    groups: COURT_DROPDOWN_GROUPS,
+    OTHER: COURT_OTHER_VALUE,
+    statuses: ['scheduled', 'held', 'adjourned', 'closed'],
+    error,
+    submitting: saving,
+    onSubmit: onSave,
+    onDelete,
+    backHref: diaryBase,
+    notices: { duplicate: semanticBlock, team: teamBlock },
+  };
 
-        {error && <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-600">{error}</div>}
-        <div className="flex items-center gap-3">
-          <button
-            type="submit"
-            disabled={saving}
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700 disabled:bg-emerald-300"
-          >
-            {saving ? 'Saving...' : 'Save changes'}
-          </button>
-          <button
-            type="button"
-            disabled={saving}
-            onClick={onDelete}
-            className="rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50"
-          >
-            Delete
-          </button>
-        </div>
-      </form>
+  return (
+    <div className="mx-auto flex min-h-0 w-full flex-1 flex-col">
+      <Sheet f={f} title="Edit diary entry" sub="Update this hearing in the team diary." />
 
       <DiaryConflictModal
         open={Boolean(conflictModal)}

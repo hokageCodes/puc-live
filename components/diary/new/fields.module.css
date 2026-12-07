@@ -1,0 +1,24 @@
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #4b5563; }
+.field input, .field select, .field textarea { width: 100%; padding: 13px 16px; border: 0; border-radius: 14px; background: #f6f9f7; color: #111827; font: inherit; font-size: 17px; line-height: 1.35; box-shadow: inset 0 0 0 1.5px #c9d6d0; outline: none; transition: box-shadow .2s, background .2s; }
+.field select { appearance: none; padding-right: 44px; background-image: linear-gradient(45deg, transparent 50%, #01553d 50%), linear-gradient(135deg, #01553d 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; text-overflow: ellipsis; }
+.field textarea { resize: vertical; min-height: 120px; }
+.field input::placeholder, .field textarea::placeholder { color: #8a9a93; }
+.field input:focus, .field select:focus, .field textarea:focus { background: #fff; box-shadow: inset 0 0 0 2px #01553d, 0 4px 0 -1px #b3c8c0; }
+.field input:invalid:not(:placeholder-shown):not(:focus) { box-shadow: inset 0 0 0 2px #e11d48; }
+
+.heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 20px; color: #01553d; }
+.heading h2 { font-weight: 400; font-size: clamp(28px, 4.4vw, 44px); line-height: 1.05; }
+.heading p { margin-top: 6px; font-size: 16.5px; color: #4b5563; }
+.heading a { font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
+.heading a:focus-visible { outline: 3px solid #01553d; outline-offset: 3px; }
+
+.notices { display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; border-radius: 14px; background: #fff7e6; box-shadow: inset 0 0 0 1px #f3d9a0; font-size: 15.5px; line-height: 1.5; color: #7a4b00; }
+.error { padding: 12px 18px; border-radius: 14px; background: #fff1f2; box-shadow: inset 0 0 0 1px #fecdd3; font-size: 15.5px; color: #9f1239; }
+
+.save { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 32px; border-radius: 999px; background: #01553d; color: #fff; font-size: 18px; cursor: pointer; box-shadow: 0 5px 0 #013d2d; transition: translate .2s, opacity .2s, background .2s; }
+.save svg { width: 20px; height: 20px; }
+.save:hover:not(:disabled) { background: #02694d; translate: 0 -2px; }
+.save:disabled { opacity: .6; cursor: progress; }
+.save:focus-visible { outline: 3px solid #01553d; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .field input, .field select, .field textarea, .save { transition: none; } .save:hover:not(:disabled) { translate: none; } }
