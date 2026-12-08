@@ -9,7 +9,7 @@ import { useLeaveAuth, useLeaveGuard } from '../../../components/leave/LeaveAuth
 import LeaveRequestModal from '../../../components/leave/LeaveRequestModal';
 import { leaveApi } from '../../../utils/api';
 import s from '../../../components/leave/overview/dash.module.css';
-import Bento from '../../../components/leave/overview/Bento';
+import Chooser from '../../../components/leave/overview/Chooser';
 
 function formatDateRange(startDate, endDate) {
   const start = new Date(startDate);
@@ -110,6 +110,7 @@ export default function LeaveDashboardPage() {
         id: req._id,
         type: req.leaveType?.name || 'Leave',
         dates: formatDateRange(req.startDate, req.endDate),
+        startsIn: Math.ceil((new Date(req.startDate) - new Date()) / 86400000),
         day: new Date(req.startDate).getDate(),
         month: new Date(req.startDate).toLocaleDateString('en-GB', { month: 'short' }),
         status: formatStatus(req.status),
@@ -160,8 +161,22 @@ export default function LeaveDashboardPage() {
     );
   }
 
+  // One cell for each of the next 30 days, lit where leave is booked.
+  const booked = Array.from({ length: 30 }, (_, i) => {
+    const day = new Date();
+    day.setHours(0, 0, 0, 0);
+    day.setDate(day.getDate() + i);
+    return myRequests.some((req) => {
+      if (!(req.status === 'approved' || req.status?.startsWith('pending_'))) return false;
+      const start = new Date(req.startDate); start.setHours(0, 0, 0, 0);
+      const end = new Date(req.endDate); end.setHours(0, 0, 0, 0);
+      return day >= start && day <= end;
+    });
+  });
+
   const d = {
     firstName: user?.firstName,
+    booked,
     basePath,
     isApprover,
     openModal: () => setModalOpen(true),
@@ -194,7 +209,7 @@ export default function LeaveDashboardPage() {
 
   return (
     <>
-      <Bento d={d} />
+      <Chooser d={d} />
       <LeaveRequestModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
