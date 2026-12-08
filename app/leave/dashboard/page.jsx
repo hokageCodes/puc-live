@@ -8,8 +8,7 @@ import {
 import { useLeaveAuth, useLeaveGuard } from '../../../components/leave/LeaveAuthContext';
 import LeaveRequestModal from '../../../components/leave/LeaveRequestModal';
 import { leaveApi } from '../../../utils/api';
-import s from '../../../components/leave/overview/dash.module.css';
-import Chooser from '../../../components/leave/overview/Chooser';
+import Welcome from '../../../components/leave/overview/welcome/Welcome';
 
 function formatDateRange(startDate, endDate) {
   const start = new Date(startDate);
@@ -148,8 +147,8 @@ export default function LeaveDashboardPage() {
 
   if (isLoading || !isAuthenticated) {
     return (
-      <div className={s.loading} role="status">
-        <span className={s.spin} aria-hidden="true" />
+      <div className="flex min-h-[50vh] items-center justify-center gap-3 text-sm text-slate-600" role="status">
+        <span className="h-7 w-7 animate-spin rounded-full border-[3px] border-emerald-800 border-t-transparent" aria-hidden="true" />
         Loading your workspace…
       </div>
     );
@@ -157,7 +156,7 @@ export default function LeaveDashboardPage() {
 
   if (error) {
     return (
-      <div className={s.note} role="alert">{error}</div>
+      <div className="rounded-xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700" role="alert">{error}</div>
     );
   }
 
@@ -209,7 +208,9 @@ export default function LeaveDashboardPage() {
 
   return (
     <>
-      <Chooser d={d} />
+      {/* The overview is being built section by section. The other data (balances, upcoming,
+          activity, pending, booked days) stays in `d`, ready for the next sections. */}
+      <Welcome d={d} />
       <LeaveRequestModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
