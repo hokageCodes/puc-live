@@ -1,5 +1,5 @@
 /* The welcome section of the leave overview. A light touch of the mood board: dotted paper, tape, a highlighter stroke. */
-.board { width: fit-content; max-width: 100%; --ink: #01553d; --ink2: #02694d; --ink3: #013d2d; --muted: #5b6573; --text: #0f172a; position: relative; padding: clamp(22px, 3vw, 44px); border-radius: 28px; color: var(--text); background-color: #fff; background-image: radial-gradient(#cfd8d2 1.1px, transparent 1.2px); background-size: 22px 22px; box-shadow: 0 0 0 1px #e3ebe7, 0 24px 40px -30px rgb(1 85 61 / .3); }
+.board { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; flex: 1 1 520px; min-width: 0; max-width: 100%; --ink: #01553d; --ink2: #02694d; --ink3: #013d2d; --muted: #5b6573; --text: #0f172a; position: relative; padding: clamp(22px, 3vw, 44px); border-radius: 28px; color: var(--text); background-color: #fff; background-image: radial-gradient(#cfd8d2 1.1px, transparent 1.2px); background-size: 22px 22px; box-shadow: 0 0 0 1px #e3ebe7, 0 24px 40px -30px rgb(1 85 61 / .3); }
 .eyebrow { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink); }
 .lede { margin-top: 12px; max-width: 46ch; font-size: 17px; line-height: 1.5; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
@@ -12,7 +12,7 @@
 .btn:focus-visible, .ghost:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* Date leaf */
-.leafRow { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; }
+.leafRow { display: flex; flex: 1; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; }
 @media (min-width: 700px) { .leafRow { flex-direction: row; align-items: center; gap: clamp(24px, 4vw, 56px); } }
 .leaf { flex: none; display: flex; flex-direction: column; align-items: center; width: 168px; overflow: hidden; border-radius: 16px; background: #fff; text-align: center; rotate: -2deg; box-shadow: 0 0 0 1px #d3ddd8, 0 8px 0 #c9d6d0, 0 26px 32px -16px rgb(1 55 40 / .5); }
 .leaf b { display: block; padding: 14px 0 0; font-weight: 400; font-size: 84px; line-height: .95; color: var(--ink); }
@@ -22,3 +22,17 @@
 @media (prefers-reduced-motion: reduce) { .btn, .ghost { transition: none; } .btn:hover, .ghost:hover { translate: none; } }
 @media (max-width: 699px) { .leaf { rotate: 0deg; } }
 .title { margin-top: 8px; font-weight: 400; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.02; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
+
+/* Leave balances, one card for each leave type */
+.cards { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.balCard { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px 16px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1.5px #d3ddd8, 0 4px 0 #e3ebe7; }
+.balName { font-size: 14.5px; line-height: 1.25; color: var(--muted); overflow-wrap: anywhere; }
+.balLeft { font-weight: 400; font-size: 40px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.balLeft small { display: block; margin-top: 4px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.balBar { display: flex; height: 8px; background: #e3ebe7; }
+.balBar i { display: block; height: 100%; }
+.balBar i[data-k='used'] { background: var(--ink); }
+.balBar i[data-k='sched'] { background: #8fc9ae; }
+.balNums { font-size: 13px; color: var(--muted); }
+.balNums b { font-weight: 400; color: var(--text); }
+.noBal { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
