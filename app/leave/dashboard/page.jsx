@@ -9,6 +9,7 @@ import { useLeaveAuth, useLeaveGuard } from '../../../components/leave/LeaveAuth
 import LeaveRequestModal from '../../../components/leave/LeaveRequestModal';
 import { leaveApi } from '../../../utils/api';
 import Welcome from '../../../components/leave/overview/welcome/Welcome';
+import Upcoming from '../../../components/leave/overview/upcoming/Calendar';
 
 function formatDateRange(startDate, endDate) {
   const start = new Date(startDate);
@@ -110,6 +111,13 @@ export default function LeaveDashboardPage() {
         type: req.leaveType?.name || 'Leave',
         dates: formatDateRange(req.startDate, req.endDate),
         startsIn: Math.ceil((new Date(req.startDate) - new Date()) / 86400000),
+        days: Math.max(Math.round((new Date(req.endDate) - new Date(req.startDate)) / 86400000) + 1, 1),
+        endDay: new Date(req.endDate).getDate(),
+        endMonth: new Date(req.endDate).toLocaleDateString('en-GB', { month: 'short' }),
+        startWeekday: new Date(req.startDate).toLocaleDateString('en-GB', { weekday: 'long' }),
+        backDay: new Date(new Date(req.endDate).getTime() + 86400000).getDate(),
+        backMonth: new Date(new Date(req.endDate).getTime() + 86400000).toLocaleDateString('en-GB', { month: 'short' }),
+        backWeekday: new Date(new Date(req.endDate).getTime() + 86400000).toLocaleDateString('en-GB', { weekday: 'long' }),
         day: new Date(req.startDate).getDate(),
         month: new Date(req.startDate).toLocaleDateString('en-GB', { month: 'short' }),
         status: formatStatus(req.status),
@@ -210,7 +218,10 @@ export default function LeaveDashboardPage() {
     <>
       {/* The overview is being built section by section. The other data (balances, upcoming,
           activity, pending, booked days) stays in `d`, ready for the next sections. */}
-      <Welcome d={d} />
+      <div className="flex flex-wrap items-stretch gap-5 lg:min-h-[calc(100dvh-8rem)]">
+        <Welcome d={d} />
+        <div className="flex min-w-0 flex-1 basis-[460px] [&>*]:flex-1"><Upcoming d={d} /></div>
+      </div>
       <LeaveRequestModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}

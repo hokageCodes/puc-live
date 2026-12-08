@@ -12,13 +12,13 @@
 .btn:focus-visible, .ghost:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* Date leaf */
-.leafRow { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.leafRow { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 24px; }
 @media (min-width: 700px) { .leafRow { flex-direction: row; align-items: center; gap: clamp(24px, 4vw, 56px); } }
 .leaf { flex: none; display: flex; flex-direction: column; align-items: center; width: 168px; overflow: hidden; border-radius: 16px; background: #fff; text-align: center; rotate: -2deg; box-shadow: 0 0 0 1px #d3ddd8, 0 8px 0 #c9d6d0, 0 26px 32px -16px rgb(1 55 40 / .5); }
 .leaf b { display: block; padding: 14px 0 0; font-weight: 400; font-size: 84px; line-height: .95; color: var(--ink); }
-.leafTop { align-self: stretch; padding: 9px 0; background: linear-gradient(#02694d, #01553d); color: #fff; font-size: 14px; letter-spacing: .24em; text-transform: uppercase; }
+.leafTop { align-self: stretch; padding: 9px 0; background: #01553d; color: #fff; font-size: 14px; letter-spacing: .24em; text-transform: uppercase; }
 .leafDay { padding: 6px 0 16px; font-size: 16px; color: var(--muted); }
 .leafText { min-width: 0; }
 @media (prefers-reduced-motion: reduce) { .btn, .ghost { transition: none; } .btn:hover, .ghost:hover { translate: none; } }
 @media (max-width: 699px) { .leaf { rotate: 0deg; } }
-.title { margin-top: 8px; font-weight: 400; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.02; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
+.title { margin-top: 8px; font-weight: 400; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.02; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
