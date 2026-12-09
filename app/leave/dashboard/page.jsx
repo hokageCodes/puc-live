@@ -8,8 +8,7 @@ import {
 import { useLeaveAuth, useLeaveGuard } from '../../../components/leave/LeaveAuthContext';
 import LeaveRequestModal from '../../../components/leave/LeaveRequestModal';
 import { leaveApi } from '../../../utils/api';
-import Welcome from '../../../components/leave/overview/welcome/Welcome';
-import Upcoming from '../../../components/leave/overview/upcoming/Calendar';
+import Agenda from '../../../components/leave/overview/agenda/Agenda';
 
 function formatDateRange(startDate, endDate) {
   const start = new Date(startDate);
@@ -216,12 +215,8 @@ export default function LeaveDashboardPage() {
 
   return (
     <>
-      {/* The overview is being built section by section. The other data (balances, upcoming,
-          activity, pending, booked days) stays in `d`, ready for the next sections. */}
-      <div className="flex flex-wrap items-stretch gap-5 lg:min-h-[calc(100dvh-8rem)]">
-        <Welcome d={d} />
-        <div className="flex min-w-0 flex-1 basis-[460px] [&>*]:flex-1"><Upcoming d={d} /></div>
-      </div>
+      {/* The overview is the Agenda layout. The rest of the data (activity, pending approvals) stays in `d` for later sections. */}
+      <Agenda d={d} />
       <LeaveRequestModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
